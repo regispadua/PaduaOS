@@ -1,4 +1,4 @@
-# Build do PaduaOS 2.1
+# Build do PaduaOS 2.2 BETA
 
 Scripts e configurações usados para gerar a ISO, sobre o [live-build do Kali](https://gitlab.com/kalilinux/build-scripts/live-build-config).
 
@@ -25,4 +25,4 @@ A ISO sai em `~/paduaos-kali-build/output` (mude a pasta com `PADUAOS_DIR`).
 ## Limitações
 
 - Os caminhos foram generalizados para publicação, e este roteiro **ainda não foi testado a partir de um ambiente limpo**.
-- Ollama, OpenBot, uv e vários pacotes são baixados na versão mais recente. Uma nova geração **não será idêntica** à ISO publicada.
+- Os ambientes Python de IA e visão têm versões fixadas; pacotes do Kali e outros componentes vêm na versão mais recente. Uma nova geração **não será idêntica** à ISO publicada.

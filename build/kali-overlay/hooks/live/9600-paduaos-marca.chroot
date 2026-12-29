@@ -1,0 +1,64 @@
+#!/bin/sh
+# Marca PaduaOS nos temas/menus e repositorios corretos no sistema instalado
+set -e
+U=/usr/share
+
+# 1) O instalador do Debian trocava os repositorios por Debian trixie
+cat > $U/calamares/helpers/calamares-sources-final <<'X'
+#!/bin/sh
+CHROOT=$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e "s#/proc##g")
+cat > $CHROOT/etc/apt/sources.list <<EOF
+# Repositorio do PaduaOS (Kali rolling), somente software livre e firmware
+deb http://http.kali.org/kali/ kali-rolling main contrib non-free-firmware
+EOF
+exit 0
+X
+chmod 0755 $U/calamares/helpers/calamares-sources-final
+
+mkdir -p $U/paduaos
+printf '%s\n' "PaduaOS e baseado no Kali Linux e no Debian." \
+  "Temas visuais derivados de kali-themes (Kali Devel Team, GPL-3.0+)." \
+  "Licencas originais em /usr/share/doc/." > $U/paduaos/CREDITOS.txt
+
+# 2) Temas renomeados
+W=$(find $U/wallpapers/PaduaOS -type f \( -name '*.png' -o -name '*.jpg' \) | head -1)
+for p in "Dark:Escuro" "Light:Claro"; do
+  t=${p%:*}; n=${p#*:}; l=$(echo $t | tr A-Z a-z)
+  sed "s/^Name\(\[[^]]*\]\)\{0,1\}=.*/Name=PaduaOS $n/; s/^ColorScheme=Kali.*/ColorScheme=PaduaOS$t/" $U/color-schemes/Kali$t.colors > $U/color-schemes/PaduaOS$t.colors
+  d=$U/plasma/look-and-feel/org.paduaos.$l.desktop
+  rm -rf $d; cp -r $U/plasma/look-and-feel/org.kali.kali$l.desktop $d
+  printf '{"KPackageStructure":"Plasma/LookAndFeel","KPlugin":{"Id":"org.paduaos.%s.desktop","Name":"PaduaOS %s","Description":"PaduaOS %s","License":"GPL-3.0+","Authors":[{"Name":"PaduaOS"}]}}\n' $l $n $n > $d/metadata.json
+  sed -i "s/^ColorScheme=.*/ColorScheme=PaduaOS$t/; s/^library=org.kali.*/library=org.kde.breeze/; s/^theme=Kali.*/theme=Breeze/; s/^name=kali.*/name=paduaos/; s/^Image=.*/Image=PaduaOS/" $d/contents/defaults
+  for i in $d/contents/previews/*; do cp "$W" "$i"; done
+  sed "s/Kali-$t/PaduaOS-$t/g; s/Kali$t/PaduaOS$t/g" $U/konsole/Kali-$t.profile > $U/konsole/PaduaOS-$t.profile
+  sed "s/^Description=.*/Description=PaduaOS $n/" $U/konsole/Kali-$t.colorscheme > $U/konsole/PaduaOS-$t.colorscheme
+done
+rm -rf $U/plasma/desktoptheme/paduaos; cp -r $U/plasma/desktoptheme/kali $U/plasma/desktoptheme/paduaos
+printf '{"KPlugin":{"Id":"paduaos","Name":"PaduaOS","Description":"Tema PaduaOS","License":"GPL-3.0+","EnabledByDefault":true,"Authors":[{"Name":"PaduaOS"}]},"X-Plasma-API":"5.0"}\n' > $U/plasma/desktoptheme/paduaos/metadata.json
+
+# 3) Padroes do sistema apontando para os novos nomes
+for f in /etc/xdg/kdeglobals /etc/xdg/kwinrc /etc/xdg/plasmarc /etc/xdg/konsolerc; do
+  sed -i 's/KaliDark/PaduaOSDark/g; s/KaliLight/PaduaOSLight/g; s/Name=Kali-Dark/Name=PaduaOS Escuro/; s/Kali-Dark/PaduaOS-Dark/g; s/Kali-Light/PaduaOS-Light/g; s/org\.kali\.kalidark/org.paduaos.dark/g; s/org\.kali\.kalilight/org.paduaos.light/g; s/^library=org\.kali\.kali/library=org.kde.breeze/; s/^theme=Kali/theme=Breeze/; s/^name=kali/name=paduaos/' $f
+done
+
+# 4) Remove itens com a marca antiga e impede que atualizacoes os tragam de volta
+C=/etc/dpkg/dpkg.cfg.d/paduaos-marca
+: > $C
+for g in "$U/wallpapers/Kali*" "$U/plasma/look-and-feel/org.kali.*" "$U/plasma/desktoptheme/kali*" \
+  "$U/color-schemes/Kali*" "$U/konsole/Kali-*" \
+  "/usr/lib/x86_64-linux-gnu/qt6/plugins/org.kde.kdecoration3/org.kali.kali.so" "$U/plymouth/themes/kali"; do
+  echo "path-exclude=$g" >> $C; rm -rf $g
+done
+for a in bugs docs forums tools www tweaks nethunter; do
+  for g in $U/applications/kali-$a.desktop $U/kali-menu/applications/kali-$a.desktop; do
+    echo "path-exclude=$g" >> $C; rm -f $g
+  done
+done
+for f in $U/desktop-directories/kali-kali-offsec-links.directory; do
+  [ -f $f ] && sed -i 's/^Name\(\[[^]]*\]\)\{0,1\}=.*/Name\1=Links/' $f
+done
+
+# 5) Pagina inicial do navegador
+printf '%s\n' '<!doctype html><meta charset="utf-8"><title>PaduaOS</title><body style="background:#0b1220;color:#e6f4ff;font-family:sans-serif;text-align:center;padding-top:20vh"><h1>PaduaOS IA &amp; Security</h1><p><a style="color:#5ed3ff" href="https://github.com/regispadua/PaduaOS">github.com/regispadua/PaduaOS</a></p></body>' > $U/paduaos/inicio.html
+sed -i 's#file:///usr/share/kali-defaults/web/homepage.html#file:///usr/share/paduaos/inicio.html#' $U/firefox-esr/distribution/policies.json
+echo "[paduaos-marca] concluido"

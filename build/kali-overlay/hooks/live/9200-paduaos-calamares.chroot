@@ -14,3 +14,5 @@ grep -q -- '- try_remove:' "$pk"
 pc=/etc/calamares/modules/partition.conf
 sed -i 's/^initialSwapChoice:.*/initialSwapChoice: file/' $pc
 grep -q '^initialSwapChoice: file' $pc
+# Fuso e formatos brasileiros no sistema instalado
+printf -- '---\nregion: "America"\nzone: "Sao_Paulo"\nlocaleGenPath: /etc/locale.gen\n' > /etc/calamares/modules/locale.conf

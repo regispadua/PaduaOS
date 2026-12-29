@@ -8,12 +8,12 @@ windowSize: 880px,620px
 windowPlacement: center
 
 strings:
-    productName:         "PaduaOS 2.1"
+    productName:         "PaduaOS 2.2 Beta"
     shortProductName:    "PaduaOS"
-    version:             "2.1"
-    shortVersion:        "2.1"
-    versionedName:       "PaduaOS 2.1 IA & Security"
-    shortVersionedName:  "PaduaOS 2.1"
+    version:             "2.2 Beta"
+    shortVersion:        "2.2 Beta"
+    versionedName:       "PaduaOS 2.2 Beta IA & Security"
+    shortVersionedName:  "PaduaOS 2.2 Beta"
     bootloaderEntryName: "PaduaOS"
     productUrl:          ""
     supportUrl:          ""

@@ -3,7 +3,7 @@
 # Baixa os modelos do Ollama na primeira execucao e, opcionalmente, instala o driver NVIDIA.
 set -u
 
-VER="2.1"
+VER="2.2 Beta"
 PROFILE=""
 AUTO=0
 SKIP_MODELS=0
@@ -94,8 +94,8 @@ if [ ! -d /run/systemd/system ]; then
   warn "O systemd nao parece estar ativo nesta sessao. Inicie ollama e Open WebUI manualmente."
 else
   msg "Ativando os servicos Ollama e Open WebUI..."
-  "${SUDO[@]}" systemctl enable --now ollama.service open-webui.service 2>/dev/null || {
-    "${SUDO[@]}" systemctl start ollama.service open-webui.service || warn "Nao foi possivel iniciar os servicos agora."
+  "${SUDO[@]}" systemctl enable --now ollama.service 2>/dev/null || {
+    "${SUDO[@]}" systemctl start ollama.service || warn "Nao foi possivel iniciar os servicos agora."
   }
 fi
 
@@ -125,7 +125,7 @@ if [ "$SKIP_DRIVER" -eq 0 ] && [ -d /run/systemd/system ]; then
     if [ "$AUTO" -eq 1 ] || [ ! -t 0 ]; then
       printf 'GPU NVIDIA sem driver ativo. Use "sudo apt-get install nvidia-driver" se quiser aceleracao por GPU.\n'
     else
-      printf '\nGPU NVIDIA detectada sem driver proprietario ativo.\n'
+      printf '\nGPU NVIDIA detectada sem driver proprietario ativo (software nao livre, fora da ISO).\n'
       printf 'O Ollama funciona sem ela (em CPU), mas fica bem mais rapido com o driver.\n'
       printf 'O driver pode ser instalado agora; e preciso reiniciar depois.\n'
       read -r -p "Instalar o driver NVIDIA agora? [s/N] " ans
@@ -200,6 +200,10 @@ if [ "$SKIP_MODELS" -eq 0 ]; then
   else
     msg "Modelos do perfil ${PROFILE} prontos."
   fi
+fi
+
+if [ -t 0 ] && [ "$AUTO" -eq 0 ] && [ ! -x /opt/open-webui/venv/bin/open-webui ]; then
+  /usr/local/bin/paduaos-instalar-openwebui || warn "O Open WebUI nao foi instalado."
 fi
 
 # ---------------------------------------------------------------------------

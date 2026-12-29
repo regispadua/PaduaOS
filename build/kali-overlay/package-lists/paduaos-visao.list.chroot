@@ -13,8 +13,5 @@ gstreamer1.0-plugins-good
 gstreamer1.0-plugins-bad
 gstreamer1.0-libav
 btop
-## Placa NVIDIA (driver ja instalado)
+## Cabecalhos do kernel (para o driver de video, se o usuario quiser instalar)
 linux-headers-amd64
-nvidia-kernel-dkms
-nvidia-driver
-nvidia-smi

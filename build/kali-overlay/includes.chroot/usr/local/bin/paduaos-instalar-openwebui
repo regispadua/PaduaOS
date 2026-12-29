@@ -1,0 +1,20 @@
+#!/bin/bash
+# Instala o Open WebUI (licenca propria, nao open source) a pedido do usuario
+set -e
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+[ "$(id -u)" = 0 ] || exec sudo "$0" "$@"
+echo "O Open WebUI nao faz parte da ISO. Licenca propria, com restricao de marca:"
+echo "https://github.com/open-webui/open-webui/blob/main/LICENSE"
+read -r -p "Aceita a licenca e quer instalar (baixa varios GB)? [s/N] " r
+[[ $r == [sS] ]] || exit 0
+export UV_PYTHON_INSTALL_DIR=/opt/open-webui/python UV_CACHE_DIR=/var/cache/paduaos-uv
+trap 'rm -rf "$UV_CACHE_DIR" /opt/open-webui/venv.tmp' EXIT
+V=/opt/open-webui/venv.tmp
+uv venv --relocatable --python 3.12.16 $V
+uv pip install --python $V/bin/python --index-url https://download.pytorch.org/whl/cpu torch==2.16.0+cpu
+uv pip install --python $V/bin/python --constraint /usr/share/paduaos/pins/openwebui.txt open-webui==0.14.3
+rm -rf /opt/open-webui/venv && mv $V /opt/open-webui/venv
+chmod -R a+rX /opt/open-webui
+systemctl enable open-webui.service
+systemctl restart ollama.service open-webui.service
+echo "Pronto. Abra http://127.0.0.1:8080 (a primeira conta criada e a do administrador)."

@@ -1,0 +1,14 @@
+#!/bin/bash
+# Instala o OpenBot (PolyForm Noncommercial, nao open source) a pedido do usuario
+set -e
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+[ "$(id -u)" = 0 ] || exec sudo "$0" "$@"
+echo "O OpenBot nao faz parte da ISO. Uso somente nao comercial (PolyForm Noncommercial):"
+echo "https://github.com/openbot-hub/openbot/blob/main/LICENSE"
+read -r -p "Aceita a licenca e quer instalar? [s/N] " r
+[[ $r == [sS] ]] || exit 0
+T=$(mktemp); trap 'rm -f "$T"' EXIT
+curl -fL --retry 3 -o "$T" https://github.com/openbot-hub/openbot/releases/download/v0.97.0/OpenBot-0.97.0-x86_64.AppImage
+echo "75f657ed64533549fa8fd6e173531097342db86cebaa7acc1393aadab986aaf1  $T" | sha256sum -c -
+install -m 0755 "$T" /opt/openbot/OpenBot.AppImage
+echo "Pronto. Abra o OpenBot pelo atalho."

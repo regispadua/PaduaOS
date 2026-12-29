@@ -1,4 +1,5 @@
 [Unit]
+ConditionPathExists=/opt/open-webui/venv/bin/open-webui
 Description=Open WebUI - interface de conversa com modelos locais
 Documentation=https://docs.openwebui.com
 After=network-online.target ollama.service

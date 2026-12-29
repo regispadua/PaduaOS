@@ -1,4 +1,4 @@
-# PaduaOS 2.1 - tema do menu GRUB (UEFI)
+# PaduaOS 2.2 Beta - tema do menu GRUB (UEFI)
 title-text: ""
 desktop-image: "../splash.png"
 desktop-color: "#080A0E"
@@ -16,7 +16,7 @@ terminal-border: "0"
   align = "center"
   color = "#FFFFFF"
   font = "Sans 20"
-  text = "PaduaOS 2.1"
+  text = "PaduaOS 2.2 Beta"
 }
 
 + label {

@@ -1,0 +1,18 @@
+#!/bin/bash
+# Retira da imagem o que nao e software livre. Firmware redistribuivel permanece.
+set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive
+# pacote vazio no lugar do cliente Oracle (proprietario), exigido pelo metasploit-framework
+d=$(mktemp -d); mkdir -p $d/p/DEBIAN
+printf 'Package: paduaos-oracle-stub\nVersion: 1.0\nArchitecture: all\nMaintainer: PaduaOS\nProvides: oracle-instantclient-basic (= 99.0)\nConflicts: oracle-instantclient-basic\nReplaces: oracle-instantclient-basic\nDescription: substituto vazio do cliente Oracle proprietario\n' > $d/p/DEBIAN/control
+dpkg-deb -b $d/p $d/stub.deb
+dpkg-query -W -f='${Package} ${db:Status-Status}\n' | awk '$2=="installed"{print $1}' | xargs apt-mark manual >/dev/null
+L=$(dpkg-query -W -f='${Package}\t${Section}\t${db:Status-Status}\n' | awk -F'\t' '$3=="installed" && ($2 ~ /^non-free\// || ($2 ~ /^contrib\// && $1 ~ /nvidia|glx/) || $1=="burpsuite") {print $1}')
+apt-get install -y --purge $d/stub.deb $(printf '%s- ' $L)
+rm -rf $d
+dpkg -s metasploit-framework set >/dev/null
+apt-get check
+resto=$(dpkg-query -W -f='${Package}\t${Section}\t${db:Status-Status}\n' | awk -F'\t' '$3=="installed" && $2 ~ /^non-free\//')
+[ -z "$resto" ] || { echo "[paduaos-livre] ainda ha nao livres: $resto"; exit 1; }
+printf '%s\n' $L > /usr/share/paduaos/removidos-nao-livres.txt
+echo "[paduaos-livre] removidos: $(echo $L)"

@@ -2,8 +2,7 @@
 # Launcher do OpenBot (AppImage) com fallback sem FUSE.
 APPIMAGE="/opt/openbot/OpenBot.AppImage"
 if [ ! -x "$APPIMAGE" ]; then
-  echo "OpenBot nao encontrado em $APPIMAGE" >&2
-  exit 1
+  exec konsole --hold -e /usr/local/bin/paduaos-instalar-openbot
 fi
 export APPIMAGE_EXTRACT_AND_RUN="${APPIMAGE_EXTRACT_AND_RUN:-1}"
 exec "$APPIMAGE" "$@"
