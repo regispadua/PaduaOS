@@ -86,16 +86,7 @@ Kali Linux Rolling · Linux 7.3.7 · KDE Plasma 6.7.4 · Firefox ESR 153 · inst
 
 ## Download e instalação
 
-A ISO é grande e é publicada **em partes** na página de [Releases](../../releases).
-
-> Versão protótipo: o boot foi testado em máquina virtual; a instalação e o uso em placa NVIDIA ainda estão em validação.
-
-1. Baixe todas as partes e o arquivo `SHA256SUMS`.
-2. Junte as partes:
-   - Windows: `cmd /c copy /b paduaos.iso.part-* paduaos.iso`
-   - Linux: `cat paduaos.iso.part-* > paduaos.iso`
-3. Confira a integridade: `sha256sum paduaos.iso` (Windows: `Get-FileHash paduaos.iso`).
-4. Grave no pendrive ou abra em uma máquina virtual (modo UEFI).
+> **Download temporariamente indisponível.** A ISO 2.0 foi retirada do ar porque o instalador falha antes de terminar. Uma versão corrigida será publicada depois que os testes forem concluídos.
 
 ## Uso responsável
 
