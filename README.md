@@ -42,7 +42,9 @@
 |---|---|
 | ![Kit LGPD](assets/telas/kit-lgpd.jpg) | ![Instalador](assets/telas/instalador.jpg) |
 
-![Tela de inicialização](assets/telas/inicializacao.jpg)
+| Menu de inicialização | Menu de aplicativos |
+|---|---|
+| ![Menu de inicialização](assets/telas/menu-de-boot.jpg) | ![Menu de aplicativos](assets/telas/menu-de-aplicativos.jpg) |
 
 <sub>Capturas feitas em máquina virtual durante o desenvolvimento.</sub>
 
