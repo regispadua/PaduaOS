@@ -4,46 +4,51 @@
 
 <h1 align="center">PaduaOS IA &amp; Security</h1>
 
-<p align="center"><b>IA local e cibersegurança no mesmo sistema, pronto para ligar e usar.</b></p>
+<h3 align="center">Sua inteligência artificial. Seu laboratório de segurança. No seu computador.</h3>
+
+<p align="center">Um Linux livre e gratuito que já vem com IA local e ferramentas de cibersegurança: ligue pelo pendrive e comece.</p>
 
 <p align="center">
+  <img alt="Preço" src="https://img.shields.io/badge/pre%C3%A7o-gratuito-16a34a">
   <img alt="Base" src="https://img.shields.io/badge/base-Kali%20Rolling-1f6feb">
   <img alt="Desktop" src="https://img.shields.io/badge/desktop-KDE%20Plasma%206.7-00b4d8">
   <img alt="Arquitetura" src="https://img.shields.io/badge/arch-amd64-444">
-  <img alt="Status" src="https://img.shields.io/badge/vers%C3%A3o%202.1-em%20prepara%C3%A7%C3%A3o-orange">
+  <img alt="Status" src="https://img.shields.io/badge/vers%C3%A3o%202.1-em%20finaliza%C3%A7%C3%A3o-orange">
 </p>
+
+<p align="center"><a href="#download-e-instalação"><b>Baixar</b></a> · <a href="#veja-funcionando"><b>Ver telas</b></a> · <a href="#o-que-vem-pronto"><b>O que vem pronto</b></a></p>
 
 ![PaduaOS](assets/banner.jpg)
 
-> **Versão 2.1 em preparação.** O download volta depois que a instalação for testada até o fim.
+## Por que o PaduaOS
 
-## Veja o sistema
+| 🧠 IA que é sua | 🛡️ Segurança de verdade | ⚖️ Pensado para a LGPD |
+|---|---|---|
+| Modelos rodando na sua máquina, com chat no navegador. Os serviços de IA só aceitam acesso local. | Nmap, Metasploit, Burp Suite, Wireshark e o conjunto padrão de ferramentas do Kali. | Modelos de aviso, consentimento e registro de tratamento, além de anonimização de vídeo. |
+
+- **Sem montar nada:** IA e ferramentas já instaladas.
+- **Experimente sem risco:** rode pelo pendrive sem alterar o disco.
+- **Instalação em português:** com assistente gráfico. No nosso teste em máquina virtual, levou cerca de 12 minutos.
+
+## Veja funcionando
 
 ![Área de trabalho do PaduaOS](assets/telas/area-de-trabalho.jpg)
 
-| Inicialização | Instalador gráfico |
+| Chat com IA local (Open WebUI) | Monitor do sistema (btop) |
 |---|---|
-| ![Tela de inicialização](assets/telas/inicializacao.jpg) | ![Assistente de instalação](assets/telas/instalador.jpg) |
+| ![Chat local](assets/telas/chat-local.jpg) | ![btop](assets/telas/monitor-btop.jpg) |
 
-<sub>Capturas da versão 2.0 em máquina virtual. A 2.1 pode ter diferenças.</sub>
+| Kit LGPD | Instalador gráfico |
+|---|---|
+| ![Kit LGPD](assets/telas/kit-lgpd.jpg) | ![Instalador](assets/telas/instalador.jpg) |
 
-## Por que conferir
+![Tela de inicialização](assets/telas/inicializacao.jpg)
 
-- **IA que roda na sua máquina:** Ollama e Open WebUI já instalados, com acesso apenas local (`127.0.0.1`).
-- **Assistente no desktop:** OpenBot a um clique.
-- **Arsenal de segurança:** o conjunto padrão de ferramentas do Kali.
-- **Live ou instalado:** experimente sem instalar; instale com o assistente gráfico.
+<sub>Capturas feitas em máquina virtual durante o desenvolvimento.</sub>
 
-```mermaid
-flowchart LR
-  U[Você] --> D[KDE Plasma]
-  D --> B[OpenBot]
-  D --> W[Open WebUI 0.14.3]
-  W --> O[Ollama]
-  D --> S[Ferramentas de segurança]
-```
+## O que vem pronto
 
-## Inteligência artificial
+### Inteligência artificial
 
 | Software | Para que serve |
 |---|---|
@@ -55,7 +60,7 @@ flowchart LR
 
 > Os modelos não vêm na ISO. Baixe-os depois de instalar (requer internet e espaço em disco).
 
-## Visão computacional (YOLO)
+### Visão computacional (YOLO)
 
 | Software | Para que serve |
 |---|---|
@@ -69,7 +74,7 @@ flowchart LR
 | btop | Monitor de CPU, memória e processos |
 | Anonimizar vídeo e kit LGPD | Desfoca pessoas e traz modelos de base legal |
 
-## Cibersegurança
+### Cibersegurança
 
 | Área | Exemplos incluídos |
 |---|---|
@@ -83,11 +88,11 @@ flowchart LR
 
 Outras ferramentas do Kali podem ser instaladas depois, pelo gerenciador de pacotes.
 
-## Base do sistema
+### Base do sistema
 
 Kali Linux Rolling · Linux 7.3.7 · KDE Plasma 6.7.4 · Firefox ESR 153 · instalador Calamares
 
-## Requisitos sugeridos
+## Requisitos
 
 | Item | Mínimo | Recomendado |
 |---|---|---|
@@ -98,7 +103,11 @@ Kali Linux Rolling · Linux 7.3.7 · KDE Plasma 6.7.4 · Firefox ESR 153 · inst
 
 ## Download e instalação
 
-> **Download temporariamente indisponível.** A ISO 2.0 foi retirada do ar porque o instalador falha antes de terminar. A versão 2.1, mais enxuta, será publicada depois que os testes forem concluídos.
+> **A ISO 2.1 está em finalização.** O link para baixar o arquivo completo (cerca de 11 GB, pelo Google Drive) aparece aqui em breve.
+
+1. Baixe a ISO.
+2. Grave em um pendrive de no mínimo 16 GB.
+3. Ligue o computador pelo pendrive e escolha experimentar ou instalar.
 
 ### Pendrive para instalação
 
