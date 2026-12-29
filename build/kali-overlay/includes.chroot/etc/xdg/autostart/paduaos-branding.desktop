@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=PaduaOS Branding
+Comment=Aplica o wallpaper e a identidade visual da PaduaOS
+Exec=/usr/local/bin/paduaos-apply-branding.sh
+OnlyShowIn=KDE;
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

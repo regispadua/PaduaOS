@@ -1,0 +1,16 @@
+#!/bin/bash
+# Ativa a marca PaduaOS no instalador; falha o build se a configuracao mudar de lugar.
+set -euo pipefail
+conf=/etc/calamares/settings.conf
+[ -f "$conf" ] || { echo "[paduaos] $conf nao encontrado" >&2; exit 1; }
+sed -i 's/^branding:.*/branding: paduaos/' "$conf"
+grep -qx 'branding: paduaos' "$conf"
+# Remocao tolerante: pacotes live ausentes nao podem abortar a instalacao.
+pk=/etc/calamares/modules/packages.conf
+[ -f "$pk" ] || { echo "[paduaos] $pk nao encontrado" >&2; exit 1; }
+sed -i 's/^\([[:space:]]*\)- remove:/\1- try_remove:/' "$pk"
+grep -q -- '- try_remove:' "$pk"
+# Swap em arquivo ja selecionado
+pc=/etc/calamares/modules/partition.conf
+sed -i 's/^initialSwapChoice:.*/initialSwapChoice: file/' $pc
+grep -q '^initialSwapChoice: file' $pc

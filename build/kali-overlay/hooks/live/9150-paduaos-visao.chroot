@@ -1,0 +1,98 @@
+#!/bin/sh
+# YOLO com video e audio: ambiente CPU pronto, NVIDIA instalado sob demanda, mais kit LGPD
+set -e
+V=/opt/paduaos-visao
+export UV_PYTHON_INSTALL_DIR=/opt/open-webui/python UV_CACHE_DIR=/tmp/uv-cache
+PKGS="ultralytics supervision onnx librosa soundfile sounddevice faster-whisper jupyterlab"
+for t in cpu:cpu:onnxruntime; do
+  n=${t%%:*}; r=${t#*:}; idx=${r%%:*}; ort=${r#*:}
+  /usr/local/bin/uv venv --python 3.12 $V/$n
+  TORCH="torch torchvision torchaudio"
+  [ $n = gpu ] && TORCH="torch==2.14.1+cu126 torchvision==0.29.1+cu126 torchaudio==2.11.0+cu126"
+  /usr/local/bin/uv pip install --python $V/$n/bin/python --index https://download.pytorch.org/whl/$idx --index-strategy unsafe-best-match $TORCH $PKGS $ort
+  $V/$n/bin/python -c "import torch, ultralytics, cv2, librosa; print('[paduaos-visao] $n ok', torch.__version__); assert '$n' != 'gpu' or torch.version.cuda.startswith('12')"
+done
+# Modelo base ja incluido (funciona sem internet)
+mkdir -p $V/modelos && (cd $V/modelos && $V/cpu/bin/python -c "from ultralytics import YOLO; YOLO('yolo11n.pt')")
+[ -s $V/modelos/yolo11n.pt ] || { echo "[paduaos-visao] modelo nao baixado"; exit 1; }
+rm -rf /tmp/uv-cache
+
+cat > /usr/local/bin/paduaos-yolo-instalar-gpu <<'X'
+#!/bin/bash
+# Baixa o PyTorch CUDA e monta o ambiente YOLO NVIDIA (requer root e internet)
+set -e
+V=/opt/paduaos-visao
+export UV_PYTHON_INSTALL_DIR=/opt/open-webui/python UV_CACHE_DIR=/var/cache/paduaos-uv
+trap 'rm -rf "$UV_CACHE_DIR"' EXIT
+rm -rf $V/gpu $V/gpu.tmp
+/usr/local/bin/uv venv --relocatable --python 3.12 $V/gpu.tmp
+/usr/local/bin/uv pip install --python $V/gpu.tmp/bin/python --index https://download.pytorch.org/whl/cu126 --index-strategy unsafe-best-match \
+  torch==2.14.1+cu126 torchvision==0.29.1+cu126 torchaudio==2.11.0+cu126 ultralytics supervision onnx librosa soundfile sounddevice faster-whisper jupyterlab onnxruntime-gpu
+mv $V/gpu.tmp $V/gpu
+echo "YOLO NVIDIA instalado."
+X
+
+cat > /usr/local/bin/paduaos-yolo <<'X'
+#!/bin/bash
+# uso: paduaos-yolo cpu|gpu
+M=${1:-cpu}
+if [ "$M" = gpu ] && ! nvidia-smi >/dev/null 2>&1; then
+  echo "Placa NVIDIA nao detectada. Use o atalho YOLO (CPU)."; read -rp "Enter para fechar"; exit 1
+fi
+if [ "$M" = gpu ] && [ ! -d /opt/paduaos-visao/gpu ]; then
+  echo "O YOLO NVIDIA sera baixado agora (varios GB, requer internet)."
+  read -rp "Continuar? [s/N] " r; [[ $r == [sS] ]] || exit 0
+  sudo /usr/local/bin/paduaos-yolo-instalar-gpu || { read -rp "Falhou. Enter para fechar"; exit 1; }
+fi
+mkdir -p "$HOME/yolo" && cd "$HOME/yolo" || exit 1
+[ -f yolo11n.pt ] || cp /opt/paduaos-visao/modelos/yolo11n.pt .
+. /opt/paduaos-visao/$M/bin/activate
+echo "Ambiente YOLO ($M). Exemplos: yolo predict model=yolo11n.pt source=0 | jupyter lab"
+exec bash --norc
+X
+
+cat > /usr/local/bin/paduaos-anonimizar <<'X'
+#!/opt/paduaos-visao/cpu/bin/python
+# Desfoca pessoas detectadas em um video e gera copia sem audio
+import os, subprocess, sys
+import cv2
+from ultralytics import YOLO
+
+def aviso(msg, tipo="--msgbox"):
+    subprocess.run(["kdialog", tipo, msg])
+
+src = sys.argv[1] if len(sys.argv) > 1 else subprocess.run(
+    ["kdialog", "--getopenfilename", os.path.expanduser("~")], capture_output=True, text=True).stdout.strip()
+if not src:
+    sys.exit(0)
+dst = os.path.splitext(src)[0] + "-anonimizado.mp4"
+if os.path.exists(dst):
+    aviso(f"Ja existe: {dst}", "--error"); sys.exit(1)
+cap = cv2.VideoCapture(src)
+size = (int(cap.get(3)), int(cap.get(4)))
+out = cv2.VideoWriter(dst, cv2.VideoWriter_fourcc(*"mp4v"), cap.get(5) or 30, size)
+model, n = YOLO("/opt/paduaos-visao/modelos/yolo11n.pt"), 0
+while True:
+    ok, frame = cap.read()
+    if not ok:
+        break
+    for x1, y1, x2, y2 in model(frame, classes=[0], conf=0.15, verbose=False)[0].boxes.xyxy.int().tolist():
+        roi = frame[y1:y2, x1:x2]
+        if roi.size:
+            frame[y1:y2, x1:x2] = cv2.GaussianBlur(roi, (0, 0), 25)
+    out.write(frame); n += 1
+out.release(); cap.release()
+if not n:
+    os.remove(dst); aviso("Nao foi possivel ler o video.", "--error"); sys.exit(1)
+aviso(f"Copia gerada: {dst}\n\nRevise o video antes de compartilhar: a deteccao pode falhar.")
+X
+chmod 0755 /usr/local/bin/paduaos-yolo-instalar-gpu /usr/local/bin/paduaos-yolo /usr/local/bin/paduaos-anonimizar
+
+atalho() { # arquivo nome comando
+  printf '[Desktop Entry]\nType=Application\nName=%s\nExec=%s\nIcon=paduaos\nCategories=Development;\n' "$2" "$3" > /usr/share/applications/$1.desktop
+  install -Dm755 /usr/share/applications/$1.desktop /etc/skel/Desktop/$1.desktop
+}
+atalho paduaos-yolo-cpu "YOLO (CPU)" "konsole -e /usr/local/bin/paduaos-yolo cpu"
+atalho paduaos-yolo-gpu "YOLO (NVIDIA)" "konsole -e /usr/local/bin/paduaos-yolo gpu"
+atalho paduaos-anonimizar "Anonimizar video" "/usr/local/bin/paduaos-anonimizar"
+atalho paduaos-lgpd "LGPD - Base legal" "xdg-open /usr/share/paduaos/lgpd"

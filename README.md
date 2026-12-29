@@ -105,9 +105,9 @@ Kali Linux Rolling · Linux 7.3.7 · KDE Plasma 6.7.4 · Firefox ESR 153 · inst
 
 ## Download e instalação
 
-### [⬇ Baixar o PaduaOS 2.1 (ISO completa)](https://is.gd/PaduaOS21)
+### [⬇ Baixar o PaduaOS 2.1 (ISO completa)](https://drive.google.com/file/d/1_8a6P4MMTW5R3jmX2cJiqRfnxG79s1dq/view?usp=sharing)
 
-Arquivo único `paduaos-ia-security-v2.1-amd64.iso`, cerca de 10,8 GB, hospedado no Google Drive. [Link direto do Drive](https://drive.google.com/file/d/1_8a6P4MMTW5R3jmX2cJiqRfnxG79s1dq/view?usp=sharing), caso o link curto não abra.
+Arquivo único `paduaos-ia-security-v2.1-amd64.iso`, cerca de 10,8 GB, hospedado no Google Drive.
 
 > O Google Drive não verifica vírus em arquivos grandes e mostra um aviso. Confirme em **Fazer download mesmo assim** e depois confira o arquivo.
 
@@ -135,6 +135,10 @@ Testada em máquina virtual. Placa NVIDIA, câmera, microfone e computador físi
 - A gravação **apaga todo o pendrive**. Faça cópia do que precisar antes.
 - Grave o arquivo como imagem, com uma ferramenta como [Rufus](https://rufus.ie) ou [balenaEtcher](https://etcher.balena.io), e não apenas copiando o arquivo.
 - Se o computador não iniciar pelo pendrive, desative o **Secure Boot** na BIOS/UEFI.
+
+## Como a ISO é construída
+
+Os scripts e as configurações estão na pasta [build](build).
 
 ## Uso responsável
 

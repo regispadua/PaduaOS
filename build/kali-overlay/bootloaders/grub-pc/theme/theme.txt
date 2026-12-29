@@ -1,0 +1,66 @@
+# PaduaOS 2.1 - tema do menu GRUB (UEFI)
+title-text: ""
+desktop-image: "../splash.png"
+desktop-color: "#080A0E"
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "0"
+
++ label {
+  top = 28%
+  left = 0
+  width = 100%
+  height = 44
+  align = "center"
+  color = "#FFFFFF"
+  font = "Sans 20"
+  text = "PaduaOS 2.1"
+}
+
++ label {
+  top = 34%
+  left = 0
+  width = 100%
+  height = 30
+  align = "center"
+  color = "#FACC15"
+  font = "Sans 12"
+  text = "IA & Security  |  Inteligencia Artificial  +  Ciberseguranca"
+}
+
++ boot_menu {
+  left = 22%
+  width = 56%
+  top = 42%
+  height = 44%
+  item_color = "#D7DEE8"
+  selected_item_color = "#FACC15"
+  item_height = 34
+  item_padding = 4
+  item_spacing = 4
+  icon_width = 0
+  icon_height = 0
+  selected_item_pixmap_style = "select_*.png"
+}
+
++ vbox {
+  top = 100%-58
+  left = 22%
+  + hbox {
+    top = 0
+    left = 0
+    + label {text = "Enter: " font = "Sans 10" color = "white" align = "left"}
+    + label {text = "Selecionar        " font = "Sans 10" color = "#9CA3AF" align = "left"}
+    + label {text = "E: " font = "Sans 10" color = "white" align = "left"}
+    + label {text = "Editar        " font = "Sans 10" color = "#9CA3AF" align = "left"}
+    + label {text = "C: " font = "Sans 10" color = "white" align = "left"}
+    + label {text = "Linha de comando GRUB" font = "Sans 10" color = "#9CA3AF" align = "left"}
+  }
+  + hbox {
+    top = 0
+    left = 0
+    + label {text = "Use as setas para escolher. O sistema live inicia sem alterar o disco." font = "Sans 10" color = "#6B7280" align = "left"}
+  }
+}

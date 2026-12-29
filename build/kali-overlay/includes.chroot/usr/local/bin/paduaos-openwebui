@@ -1,0 +1,19 @@
+#!/bin/bash
+# Abre a interface do Open WebUI quando o servico local estiver pronto.
+set -u
+URL="http://127.0.0.1:8080"
+if command -v systemctl >/dev/null 2>&1 && ! systemctl is-active --quiet open-webui 2>/dev/null; then
+  if command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null; then
+    sudo systemctl start ollama open-webui >/dev/null 2>&1 || true
+  fi
+fi
+for _ in $(seq 1 60); do
+  if curl -fsS --max-time 2 "$URL/health" >/dev/null 2>&1; then
+    xdg-open "$URL" >/dev/null 2>&1 &
+    exit 0
+  fi
+  sleep 2
+done
+echo "O Open WebUI ainda esta iniciando. Aguarde alguns instantes e abra $URL no navegador." >&2
+command -v kdialog >/dev/null 2>&1 && kdialog --msgbox "O Open WebUI ainda esta iniciando. Aguarde e tente novamente, ou abra $URL no navegador." "PaduaOS IA" || true
+exit 1

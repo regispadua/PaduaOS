@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Configurar IA da PaduaOS
+Name[pt_BR]=Configurar IA da PaduaOS
+GenericName=Assistente de configuracao de IA
+Comment=Baixa modelos do Ollama e prepara o ambiente de IA local
+Exec=konsole -e /usr/local/bin/paduaos-ia-setup
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Utility;Settings;
+Keywords=IA;AI;Ollama;Modelos;PaduaOS;
+StartupNotify=true

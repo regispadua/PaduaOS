@@ -1,0 +1,223 @@
+#!/bin/bash
+# PaduaOS IA & Security - assistente de configuracao da IA local
+# Baixa os modelos do Ollama na primeira execucao e, opcionalmente, instala o driver NVIDIA.
+set -u
+
+VER="2.1"
+PROFILE=""
+AUTO=0
+SKIP_MODELS=0
+SKIP_DRIVER=0
+OLLAMA_URL="http://127.0.0.1:11434"
+WEBUI_URL="http://127.0.0.1:8080"
+
+msg()  { printf '\n\033[1;36m[PaduaOS IA]\033[0m %s\n' "$*"; }
+warn() { printf '\n\033[1;33m[ATENCAO]\033[0m %s\n' "$*"; }
+err()  { printf '\n\033[1;31m[ERRO]\033[0m %s\n' "$*" >&2; }
+
+usage() {
+  cat <<'EOF'
+Uso: paduaos-ia-setup [opcoes]
+
+  -p, --profile leve|equilibrado|completo   escolhe o perfil de modelos
+  -y, --auto                                usa o perfil sugerido pela memoria RAM
+      --skip-models                         nao baixa modelos agora
+      --skip-driver                         nao oferece instalar driver NVIDIA
+  -h, --help                                mostra esta ajuda
+
+Os modelos ficam guardados fora da ISO, em /usr/share/ollama.
+O script pode ser executado novamente quando quiser.
+EOF
+}
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -p|--profile) PROFILE="${2:-}"; shift 2 ;;
+    -y|--auto) AUTO=1; shift ;;
+    --skip-models) SKIP_MODELS=1; shift ;;
+    --skip-driver) SKIP_DRIVER=1; shift ;;
+    -h|--help) usage; exit 0 ;;
+    *) err "Opcao desconhecida: $1"; usage; exit 2 ;;
+  esac
+done
+
+if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then :; else
+  msg()  { printf '\n[PaduaOS IA] %s\n' "$*"; }
+  warn() { printf '\n[ATENCAO] %s\n' "$*"; }
+  err()  { printf '\n[ERRO] %s\n' "$*" >&2; }
+fi
+
+mem_mb() {
+  awk '/^MemTotal:/ {printf "%d", $2/1024}' /proc/meminfo 2>/dev/null || echo 0
+}
+
+suggest_profile() {
+  local m; m=$(mem_mb)
+  if [ "$m" -lt 7500 ]; then echo leve
+  elif [ "$m" -lt 23000 ]; then echo equilibrado
+  else echo completo
+  fi
+}
+
+models_for() {
+  case "$1" in
+    leve)        echo "llama3.2:3b" ;;
+    equilibrado) echo "qwen2.5:7b nomic-embed-text" ;;
+    completo)    echo "qwen2.5:14b qwen2.5-coder:7b nomic-embed-text" ;;
+    *) return 1 ;;
+  esac
+}
+
+if [ "$(id -u)" -eq 0 ]; then
+  SUDO=()
+else
+  if ! command -v sudo >/dev/null 2>&1; then
+    err "sudo nao esta instalado e voce nao e root."
+    exit 1
+  fi
+  SUDO=(sudo)
+fi
+
+msg "PaduaOS IA & Security ${VER} - configuracao da IA local"
+printf 'Memoria RAM detectada: %s MiB\n' "$(mem_mb)"
+if command -v lspci >/dev/null 2>&1 && lspci 2>/dev/null | grep -qi 'vga\|3d'; then
+  printf 'Placa de video: %s\n' "$(lspci 2>/dev/null | grep -i 'vga\|3d' | head -1 | cut -d: -f3- | sed 's/^ //')"
+fi
+if command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi >/dev/null 2>&1; then
+  printf 'GPU NVIDIA ativa: %s\n' "$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1)"
+fi
+
+# ---------------------------------------------------------------------------
+# 1. Servicos
+# ---------------------------------------------------------------------------
+if [ ! -d /run/systemd/system ]; then
+  warn "O systemd nao parece estar ativo nesta sessao. Inicie ollama e Open WebUI manualmente."
+else
+  msg "Ativando os servicos Ollama e Open WebUI..."
+  "${SUDO[@]}" systemctl enable --now ollama.service open-webui.service 2>/dev/null || {
+    "${SUDO[@]}" systemctl start ollama.service open-webui.service || warn "Nao foi possivel iniciar os servicos agora."
+  }
+fi
+
+wait_ollama() {
+  local i
+  for i in $(seq 1 60); do
+    if curl -fsS --max-time 2 "$OLLAMA_URL/api/tags" >/dev/null 2>&1; then return 0; fi
+    sleep 1
+  done
+  return 1
+}
+
+if ! wait_ollama; then
+  warn "O Ollama ainda nao respondeu em $OLLAMA_URL. Tentando iniciar novamente..."
+  if [ -d /run/systemd/system ]; then "${SUDO[@]}" systemctl restart ollama.service || true; fi
+  if ! wait_ollama; then
+    err "O servico Ollama nao respondeu. Verifique com: systemctl status ollama"
+  fi
+fi
+
+# ---------------------------------------------------------------------------
+# 2. Driver NVIDIA (opcional, apenas se houver GPU NVIDIA sem driver ativo)
+# ---------------------------------------------------------------------------
+if [ "$SKIP_DRIVER" -eq 0 ] && [ -d /run/systemd/system ]; then
+  if command -v lspci >/dev/null 2>&1 && lspci 2>/dev/null | grep -qi 'nvidia' \
+     && ! (command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi >/dev/null 2>&1); then
+    if [ "$AUTO" -eq 1 ] || [ ! -t 0 ]; then
+      printf 'GPU NVIDIA sem driver ativo. Use "sudo apt-get install nvidia-driver" se quiser aceleracao por GPU.\n'
+    else
+      printf '\nGPU NVIDIA detectada sem driver proprietario ativo.\n'
+      printf 'O Ollama funciona sem ela (em CPU), mas fica bem mais rapido com o driver.\n'
+      printf 'O driver pode ser instalado agora; e preciso reiniciar depois.\n'
+      read -r -p "Instalar o driver NVIDIA agora? [s/N] " ans
+      case "${ans:-N}" in
+        s|S|sim|SIM|y|Y)
+          msg "Instalando driver NVIDIA (pode demorar e baixar bastante)..."
+          "${SUDO[@]}" apt-get update && "${SUDO[@]}" apt-get install -y nvidia-driver firmware-misc-nonfree \
+            || warn "A instalacao do driver falhou. O Ollama continua funcionando em CPU."
+          printf 'Se o driver foi instalado, reinicie o computador antes de usar a GPU.\n'
+          ;;
+        *) printf 'Ok, seguindo sem instalar o driver NVIDIA.\n' ;;
+      esac
+    fi
+  fi
+fi
+
+# ---------------------------------------------------------------------------
+# 3. Escolha do perfil e download dos modelos
+# ---------------------------------------------------------------------------
+if [ "$SKIP_MODELS" -eq 0 ]; then
+  SUGGESTED="$(suggest_profile)"
+  if [ -z "$PROFILE" ]; then
+    if [ "$AUTO" -eq 1 ] || [ ! -t 0 ]; then
+      PROFILE="$SUGGESTED"
+    else
+      cat <<EOF
+
+Escolha o perfil de modelos para o seu computador:
+  1) Leve         - llama3.2:3b                         (~2 GB)  indicado para 8 GB de RAM
+  2) Equilibrado  - qwen2.5:7b + nomic-embed-text       (~5 GB)  indicado para 16 GB de RAM
+  3) Completo     - qwen2.5:14b + qwen2.5-coder:7b + nomic-embed-text (~14 GB) indicado para 32 GB ou GPU
+
+Sugestao para esta maquina: ${SUGGESTED}
+EOF
+      if [ "$SUGGESTED" = leve ]; then DEF=1; elif [ "$SUGGESTED" = equilibrado ]; then DEF=2; else DEF=3; fi
+      read -r -p "Digite 1, 2 ou 3 [padrao ${DEF}]: " opt
+      case "${opt:-$DEF}" in
+        1|leve|leve) PROFILE=leve ;;
+        2|equilibrado) PROFILE=equilibrado ;;
+        3|completo) PROFILE=completo ;;
+        *) warn "Opcao invalida, usando o perfil sugerido (${SUGGESTED})."; PROFILE="$SUGGESTED" ;;
+      esac
+    fi
+  fi
+  case "$PROFILE" in
+    leve|equilibrado|completo) ;;
+    *) err "Perfil invalido: $PROFILE"; exit 2 ;;
+  esac
+
+  MODELS="$(models_for "$PROFILE")"
+  avail_kb=$(df -Pk / 2>/dev/null | awk 'NR==2 {print $4}')
+  avail_gb=$(( ${avail_kb:-0} / 1024 / 1024 ))
+  printf '\nPerfil escolhido: %s\nModelos: %s\nEspaco livre em /: aproximadamente %s GiB\n' "$PROFILE" "$MODELS" "$avail_gb"
+
+  if [ "$AUTO" -eq 0 ] && [ -t 0 ]; then
+    read -r -p "Baixar os modelos agora? [S/n] " go
+    case "${go:-S}" in n|N|nao|NAO) SKIP_MODELS=1 ;; esac
+  fi
+fi
+
+if [ "$SKIP_MODELS" -eq 0 ]; then
+  FAILED=""
+  for model in $MODELS; do
+    msg "Baixando o modelo ${model}. Isso pode levar alguns minutos..."
+    if ! ollama pull "$model"; then
+      err "Falha ao baixar ${model}."
+      FAILED="${FAILED} ${model}"
+    fi
+  done
+  if [ -n "$FAILED" ]; then
+    warn "Modelos com falha:${FAILED}. Verifique a internet e rode novamente: paduaos-ia-setup --profile ${PROFILE}"
+  else
+    msg "Modelos do perfil ${PROFILE} prontos."
+  fi
+fi
+
+# ---------------------------------------------------------------------------
+# 4. Resumo
+# ---------------------------------------------------------------------------
+cat <<EOF
+
+============================================================
+ PaduaOS IA & Security ${VER} - IA local
+============================================================
+ Ollama API : ${OLLAMA_URL}
+ Open WebUI : ${WEBUI_URL}
+ OpenBot    : menu Aplicativos > Desenvolvimento > OpenBot
+ Modelos    : ${PROFILE:-nao alterado}
+ Para baixar/atualizar modelos depois: paduaos-ia-setup
+------------------------------------------------------------
+ No primeiro acesso ao Open WebUI, crie a conta de administrador.
+ O uso de modelos e ferramentas e de responsabilidade do usuario.
+ Use as ferramentas de seguranca somente em sistemas autorizados.
+============================================================
+EOF

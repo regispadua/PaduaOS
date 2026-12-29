@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OpenBot
+Name[pt_BR]=OpenBot
+GenericName=Equipe de agentes de IA
+Comment=Execute agentes de IA no seu computador
+Exec=/usr/local/bin/paduaos-openbot
+Icon=applications-development
+Terminal=false
+Categories=Development;Utility;Network;
+Keywords=IA;AI;Agentes;OpenBot;PaduaOS;
+StartupNotify=true

@@ -1,0 +1,13 @@
+#!/bin/sh
+# Textos do menu de boot da ISO
+set -e
+for f in boot/grub/theme/theme.txt boot/grub/live-theme/theme.txt; do
+  [ -f "$f" ] && sed -i 's/^title-text: .*/title-text: ""/' "$f"
+done
+for f in boot/grub/grub.cfg boot/grub/loopback.cfg isolinux/live.cfg; do
+  [ -f "$f" ] && sed -i 's/Live system/PaduaOS Live/g; s# *(check kali.org/prst)##g' "$f"
+done
+for f in boot/grub/grub.cfg boot/grub/install_start.cfg; do
+  [ -f "$f" ] && sed -i 's/Start installer with speech synthesis/Instalar PaduaOS com leitor de voz/g; s/Start installer/Instalar PaduaOS/g; s/Advanced install options\.\.\./Opcoes avancadas de instalacao.../g' "$f"
+done
+exit 0

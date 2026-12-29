@@ -1,0 +1,6 @@
+#!/bin/sh
+# Roda depois do kali-hacks: remove atalhos com "Kali" no nome e os links externos dos favoritos
+grep -l '^Name=.*[Kk][Aa][Ll][Ii]' /usr/share/applications/*.desktop /etc/skel/Desktop/*.desktop 2>/dev/null | while read -r f; do rm -f "$f"; echo "[paduaos] removido: $f"; done
+f=/etc/xdg/kicker-extra-favoritesrc
+[ -f "$f" ] && sed -i 's/;\(kali-[a-z-]*\|offsec-training\|exploit-database\|vulnhub\)\.desktop//g' "$f"
+exit 0

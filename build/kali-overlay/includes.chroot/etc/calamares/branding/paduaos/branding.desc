@@ -1,0 +1,40 @@
+---
+componentName:   paduaos
+
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 880px,620px
+windowPlacement: center
+
+strings:
+    productName:         "PaduaOS 2.1"
+    shortProductName:    "PaduaOS"
+    version:             "2.1"
+    shortVersion:        "2.1"
+    versionedName:       "PaduaOS 2.1 IA & Security"
+    shortVersionedName:  "PaduaOS 2.1"
+    bootloaderEntryName: "PaduaOS"
+    productUrl:          ""
+    supportUrl:          ""
+    knownIssuesUrl:      ""
+    releaseNotesUrl:     ""
+    donateUrl:           ""
+
+sidebar: widget
+navigation: widget
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "logo.png"
+    productWelcome:      "welcome.jpg"
+
+slideshow:               "show.qml"
+
+style:
+   SidebarBackground:    "#0B1118"
+   SidebarText:          "#F8FAFC"
+   SidebarTextCurrent:   "#0B1118"
+   SidebarBackgroundCurrent: "#FACC15"
+
+slideshowAPI: 2

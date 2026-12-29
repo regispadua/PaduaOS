@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=PaduaOS Chat Local (Open WebUI)
+Name[pt_BR]=PaduaOS Chat Local (Open WebUI)
+GenericName=Assistente de IA local
+Comment=Converse com modelos locais via Ollama
+Exec=/usr/local/bin/paduaos-openwebui
+Icon=internet-chat
+Terminal=false
+Categories=Network;Utility;Development;
+Keywords=IA;AI;Chat;Ollama;Open WebUI;PaduaOS;
+StartupNotify=true

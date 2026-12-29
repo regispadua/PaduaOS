@@ -1,0 +1,102 @@
+#!/bin/sh
+# Identidade visual PaduaOS em todas as telas do sistema
+set -e
+ICON=/usr/share/paduaos/paduaos-icon.png
+WALL=/usr/share/paduaos/paduaos-wallpaper.jpg
+[ -f $ICON ] && [ -f $WALL ] || { echo "[paduaos-marca] faltam imagens"; exit 1; }
+scale() { ffmpeg -loglevel error -y -i "$1" -vf "scale=$3:$4" -frames:v 1 "$2"; }
+
+# 1. Nome do sistema (ID=kali fica, as ferramentas dependem dele)
+# o live-build deixa /etc/os-release como copia separada: ajustar os dois
+for F in /usr/lib/os-release /etc/os-release; do
+[ -L $F ] && continue
+sed -i -e 's/^PRETTY_NAME=.*/PRETTY_NAME="PaduaOS IA \& Security"/' -e 's/^NAME=.*/NAME="PaduaOS"/' \
+  -e '/^\(HOME\|SUPPORT\|BUG_REPORT\)_URL=/d' -e '/^LOGO=/d' $F
+echo 'LOGO=paduaos' >> $F
+done
+echo 'PaduaOS IA & Security \n \l' > /etc/issue
+echo 'PaduaOS IA & Security' > /etc/issue.net
+: > /etc/motd
+
+# 2. Animacao de inicializacao (Plymouth)
+P=/usr/share/plymouth/themes
+rm -rf $P/paduaos; cp -a $P/kali $P/paduaos
+mv $P/paduaos/kali.plymouth $P/paduaos/paduaos.plymouth
+sed -i 's/^Name=.*/Name=PaduaOS/; s/^Description=.*/Description=PaduaOS/; s#themes/kali#themes/paduaos#g; s#/kali.script#/paduaos.script#' $P/paduaos/paduaos.plymouth
+mv $P/paduaos/kali.script $P/paduaos/paduaos.script
+sed -i 's/^LOGO_RIGHT_OFFSET_RATIO = .*/LOGO_RIGHT_OFFSET_RATIO = 0;/; s/^LOGO_TOP_OFFSET_RATIO = .*/LOGO_TOP_OFFSET_RATIO = 0;/' $P/paduaos/paduaos.script
+blank() { ffmpeg -loglevel error -y -f lavfi -i "color=c=black@0.0:s=$2,format=rgba" -frames:v 1 "$1"; }
+for s in "" _small; do
+  if [ -z "$s" ]; then px=300; c=400x400; o=380x60; else px=240; c=320x320; o=304x48; fi
+  scale $ICON $P/paduaos/kali-logo$s.png $px $px
+  scale $ICON $P/paduaos/kali-logo-fade$s.png $px $px
+  blank $P/paduaos/kali-logo-container$s.png $c
+  blank $P/paduaos/outline$s.png $o
+done
+plymouth-set-default-theme -R paduaos
+
+# 3. Icones de menu e distribuicao
+B64=$(base64 -w0 /usr/share/pixmaps/paduaos-logo.png)
+find /usr/share/icons /usr/share/pixmaps \( -name 'start-here.*' -o -name 'start-here-kde*' -o -name 'start-here-symbolic.*' \
+  -o -name 'distributor-logo.*' -o -name 'distributor-logo-kali*' -o -name 'distributor-logo-symbolic.*' \
+  -o -name 'kali-menu*' -o -name 'kali-logo*' -o -name 'kali-panel-menu*' \) \( -type f -o -type l \) | while read -r f; do
+  case "$f" in
+    *.svg) rm -f "$f"; printf '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><image width="256" height="256" href="data:image/png;base64,%s"/></svg>\n' "$B64" > "$f" ;;
+    *.png) rm -f "$f"; cp /usr/share/pixmaps/paduaos-logo.png "$f" ;;
+  esac
+done
+cp $ICON /etc/skel/.face; rm -f /etc/skel/.face.icon; cp $ICON /etc/skel/.face.icon
+
+# 4. Atalho do instalador
+D=/usr/share/applications/calamares-install-debian.desktop
+[ -f $D ] || { echo "[paduaos-marca] atalho do instalador nao encontrado"; exit 1; }
+sed -i '/^\(Name\|GenericName\|Comment\)\[/d; s/^Name=.*/Name=Instalar PaduaOS/; s/^GenericName=.*/GenericName=Instalador/; s/^Comment=.*/Comment=Instalar o PaduaOS no computador/; s/^Icon=.*/Icon=paduaos/' $D
+
+# 5. Sem tela de boas-vindas do KDE/Kali e sem splash do Kali
+rm -f /usr/lib/x86_64-linux-gnu/qt6/plugins/kf6/kded/kded_plasma_welcome.so
+mkdir -p /etc/xdg /etc/skel/.config
+for d in /etc/xdg /etc/skel/.config; do
+  printf '[KSplash]\nEngine=none\nTheme=None\n' > $d/ksplashrc
+  printf '[Greeter]\nWallpaperPlugin=org.kde.image\n[Greeter][Wallpaper][org.kde.image][General]\nImage=file://%s\n' $WALL > $d/kscreenlockerrc
+done
+printf '[General]\nLogoPath=%s\nName=PaduaOS IA & Security\nWebsite=\n' $ICON > /etc/xdg/kcm-about-distrorc
+
+# 6. Telas de login
+printf '[General]\nbackground=%s\ntype=image\n' $WALL > /usr/share/sddm/themes/breeze/theme.conf.user
+L=/etc/lightdm/lightdm-gtk-greeter.conf
+[ -f $L ] && sed -i "/^#\?background *=/d; s#^\[greeter\]#[greeter]\nbackground = $WALL#" $L
+
+# 7. Menu de boot do sistema instalado
+T=/boot/grub/themes/kali
+if [ -d $T ]; then
+  scale $WALL $T/grub-16x9.png 1920 1080
+  scale $WALL $T/grub-4x3.png 1600 1200
+fi
+mkdir -p /etc/default/grub.d
+echo 'GRUB_DISTRIBUTOR="PaduaOS"' > /etc/default/grub.d/zz-paduaos.cfg
+# 8. Usuario do modo Live: paduaos (senha padrao: paduaos)
+C=/etc/live/config.conf.d/kali.conf
+U=/usr/lib/live/config/0031-kali-user-setup
+sed -i 's/^LIVE_USERNAME=.*/LIVE_USERNAME="paduaos"/; s/^LIVE_USER_FULLNAME=.*/LIVE_USER_FULLNAME="PaduaOS Live"/' $C
+sed -i 's/^\( *\)echo kali$/\1echo paduaos/; s/^usermod -p .* kali$/echo paduaos:paduaos | chpasswd/' $U
+grep -q 'LIVE_USERNAME="paduaos"' $C && grep -q "echo paduaos" $U && grep -q "paduaos:paduaos" $U || { echo "[paduaos-marca] usuario live nao ajustado"; exit 1; }
+# 9. Remover atalhos com "Kali" no nome (ocultar nao basta: os favoritos continuam mostrando)
+grep -ril '^Name[^=]*=.*kali' /usr/share/applications /usr/share/desktop-directories /etc/skel/Desktop 2>/dev/null | while read -r f; do
+  case "$f" in *.desktop) grep -q '^Name=.*[Kk][Aa][Ll][Ii]' "$f" || continue
+    rm -f "$f"; echo "[paduaos-marca] removido: $f" ;; esac
+done
+for f in /usr/share/desktop-directories/kali-kali-offsec-links.directory; do [ -f "$f" ] && sed -i 's/^Name\(\[[^]]*\]\)\?=.*Kali.*/Name\1=Links/' "$f"; done
+# 10. Modo Live em portugues do Brasil, sem bloqueio de tela e sem o obexd (consome CPU)
+printf 'LIVE_LOCALES="pt_BR.UTF-8"\nLIVE_KEYBOARD_LAYOUTS="br"\nLIVE_TIMEZONE="America/Sao_Paulo"\n' > /etc/live/config.conf.d/zz-paduaos.conf
+cat > /usr/lib/live/config/9000-paduaos <<'X'
+#!/bin/sh
+H=/home/paduaos
+if [ -d $H ]; then
+  mkdir -p $H/.config/systemd/user
+  printf '[Daemon]\nAutolock=false\nLockOnResume=false\n[Greeter]\nWallpaperPlugin=org.kde.image\n' > $H/.config/kscreenlockerrc
+  ln -sf /dev/null $H/.config/systemd/user/obex.service
+  chown -R paduaos:paduaos $H/.config
+fi
+X
+chmod 0755 /usr/lib/live/config/9000-paduaos
+echo "[paduaos-marca] identidade aplicada"

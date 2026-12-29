@@ -1,0 +1,116 @@
+#!/bin/bash
+# Instala a camada de IA da PaduaOS dentro do chroot do live-build:
+#   Ollama (binarios oficiais), Open WebUI (venv Python 3.12 via uv) e OpenBot (AppImage).
+set -euo pipefail
+exec > >(tee -a /var/log/paduaos-ai-build.log) 2>&1
+export DEBIAN_FRONTEND=noninteractive
+export UV_PYTHON_INSTALL_DIR=/opt/open-webui/python
+export UV_CACHE_DIR=/tmp/uv-cache
+OPENWEBUI_VERSION="${OPENWEBUI_VERSION:-0.14.3}"
+
+echo "[paduaos-ai] inicio $(date -u '+%F %T UTC')"
+
+# ---------------------------------------------------------------------------
+# Ollama
+# ---------------------------------------------------------------------------
+if [ ! -x /usr/bin/ollama ]; then
+  echo "[paduaos-ai] baixando Ollama..."
+  curl -fL --retry 3 --retry-delay 5 --connect-timeout 30 \
+    -o /tmp/ollama-linux-amd64.tar.zst \
+    https://ollama.com/download/ollama-linux-amd64.tar.zst
+  tar --zstd -xf /tmp/ollama-linux-amd64.tar.zst -C /usr
+  rm -f /tmp/ollama-linux-amd64.tar.zst
+fi
+/usr/bin/ollama --version || true
+
+getent group ollama >/dev/null || groupadd --system ollama
+if ! id ollama >/dev/null 2>&1; then
+  useradd --system --gid ollama --home-dir /usr/share/ollama \
+    --no-create-home --shell /usr/sbin/nologin ollama
+fi
+install -d -o ollama -g ollama -m 0755 /usr/share/ollama
+install -d -o ollama -g ollama -m 0755 /usr/share/ollama/.ollama
+install -d -o ollama -g ollama -m 0755 /usr/share/ollama/.ollama/models
+
+# ---------------------------------------------------------------------------
+# OpenBot (AppImage oficial)
+# ---------------------------------------------------------------------------
+echo "[paduaos-ai] baixando OpenBot..."
+install -d -m 0755 /opt/openbot
+curl -fL --retry 3 --retry-delay 5 --connect-timeout 30 \
+  -o /opt/openbot/OpenBot.AppImage \
+  https://openbot.run/download/linux/latest
+chmod 0755 /opt/openbot/OpenBot.AppImage
+sha256sum /opt/openbot/OpenBot.AppImage > /opt/openbot/OpenBot.AppImage.sha256
+
+# ---------------------------------------------------------------------------
+# uv + Python 3.12 + Open WebUI (nativo, sem conteiner)
+# ---------------------------------------------------------------------------
+echo "[paduaos-ai] instalando uv..."
+if [ ! -x /usr/local/bin/uv ]; then
+  curl -fL --retry 3 --retry-delay 5 --connect-timeout 30 \
+    -o /tmp/uv.tar.gz \
+    https://github.com/astral-sh/uv/releases/latest/download/uv-x86_64-unknown-linux-gnu.tar.gz
+  rm -rf /tmp/uvdist && mkdir -p /tmp/uvdist
+  tar -xzf /tmp/uv.tar.gz -C /tmp/uvdist
+  uvbin=$(find /tmp/uvdist -type f -name uv | head -1)
+  install -m 0755 "$uvbin" /usr/local/bin/uv
+  uvxbin=$(find /tmp/uvdist -type f -name uvx | head -1 || true)
+  [ -n "${uvxbin:-}" ] && install -m 0755 "$uvxbin" /usr/local/bin/uvx || true
+  rm -rf /tmp/uv.tar.gz /tmp/uvdist
+fi
+/usr/local/bin/uv --version
+
+echo "[paduaos-ai] preparando Python 3.12 e o ambiente do Open WebUI..."
+install -d -m 0755 /opt/open-webui
+if [ ! -x /opt/open-webui/venv/bin/python ]; then
+  /usr/local/bin/uv python install 3.12
+  /usr/local/bin/uv venv --python 3.12 /opt/open-webui/venv
+  # Instala o PyTorch de CPU primeiro para evitar bibliotecas CUDA gigantes no ISO.
+  /usr/local/bin/uv pip install --python /opt/open-webui/venv/bin/python \
+    --index-url https://download.pytorch.org/whl/cpu torch
+  /usr/local/bin/uv pip install --python /opt/open-webui/venv/bin/python \
+    "open-webui==${OPENWEBUI_VERSION}"
+fi
+
+getent group openwebui >/dev/null || groupadd --system openwebui
+if ! id openwebui >/dev/null 2>&1; then
+  useradd --system --gid openwebui --home-dir /opt/open-webui \
+    --no-create-home --shell /usr/sbin/nologin openwebui
+fi
+install -d -o openwebui -g openwebui -m 0755 /var/lib/open-webui
+install -d -o openwebui -g openwebui -m 0755 /var/lib/open-webui/cache
+install -d -o openwebui -g openwebui -m 0755 /var/lib/open-webui/cache/huggingface
+chmod -R a+rX /opt/open-webui
+
+rm -rf /tmp/uv-cache /root/.cache/uv /root/.cache/pip /tmp/pip-* /tmp/uv-* 2>/dev/null || true
+
+# ---------------------------------------------------------------------------
+# Servicos, atalhos e metadados
+# ---------------------------------------------------------------------------
+systemctl enable ollama.service open-webui.service 2>/dev/null || {
+  mkdir -p /etc/systemd/system/multi-user.target.wants
+  ln -sf /etc/systemd/system/ollama.service /etc/systemd/system/multi-user.target.wants/ollama.service
+  ln -sf /etc/systemd/system/open-webui.service /etc/systemd/system/multi-user.target.wants/open-webui.service
+}
+
+for d in /usr/local/bin/paduaos-* /usr/share/applications/paduaos-*.desktop; do
+  [ -e "$d" ] && chmod 0755 "$d" || true
+done
+
+install -d -m 0755 /etc/skel/Desktop
+for f in /usr/share/applications/paduaos-openwebui.desktop \
+         /usr/share/applications/paduaos-openbot.desktop \
+         /usr/share/applications/paduaos-ia-setup.desktop; do
+  cp -f "$f" /etc/skel/Desktop/
+done
+chmod 0755 /etc/skel/Desktop/*.desktop
+
+{
+  echo "PADUAOS_IA_VERSION=${OPENWEBUI_VERSION}"
+  echo "OPENWEBUI_VERSION=${OPENWEBUI_VERSION}"
+  echo "OPENBOT_SHA256=$(cut -d' ' -f1 /opt/openbot/OpenBot.AppImage.sha256)"
+  echo "OLLAMA_VERSION=$(/usr/bin/ollama --version 2>/dev/null | head -1 || echo desconhecida)"
+} > /etc/paduaos-ia-release
+
+echo "[paduaos-ai] fim $(date -u '+%F %T UTC')"
