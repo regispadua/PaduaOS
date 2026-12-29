@@ -100,6 +100,13 @@ Kali Linux Rolling · Linux 7.3.7 · KDE Plasma 6.7.4 · Firefox ESR 153 · inst
 
 > **Download temporariamente indisponível.** A ISO 2.0 foi retirada do ar porque o instalador falha antes de terminar. A versão 2.1, mais enxuta, será publicada depois que os testes forem concluídos.
 
+### Pendrive para instalação
+
+- **Tamanho mínimo: 16 GB** (a ISO 2.1 tem cerca de 11 GB). Recomendado: 32 GB, USB 3.0 ou superior.
+- A gravação **apaga todo o pendrive**. Faça cópia do que precisar antes.
+- Grave o arquivo como imagem, com uma ferramenta como [Rufus](https://rufus.ie) ou [balenaEtcher](https://etcher.balena.io), e não apenas copiando o arquivo.
+- Se o computador não iniciar pelo pendrive, desative o **Secure Boot** na BIOS/UEFI.
+
 ## Uso responsável
 
 Use as ferramentas de segurança **somente** em sistemas próprios ou com autorização formal por escrito. O uso indevido é de responsabilidade de quem o pratica.
