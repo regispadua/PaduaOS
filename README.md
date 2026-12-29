@@ -13,7 +13,7 @@
   <img alt="Base" src="https://img.shields.io/badge/base-Kali%20Rolling-1f6feb">
   <img alt="Desktop" src="https://img.shields.io/badge/desktop-KDE%20Plasma%206.7-00b4d8">
   <img alt="Arquitetura" src="https://img.shields.io/badge/arch-amd64-444">
-  <img alt="Status" src="https://img.shields.io/badge/vers%C3%A3o%202.1-em%20finaliza%C3%A7%C3%A3o-orange">
+  <img alt="Status" src="https://img.shields.io/badge/vers%C3%A3o%202.1-dispon%C3%ADvel-brightgreen">
 </p>
 
 <p align="center"><a href="#download-e-instalação"><b>Baixar</b></a> · <a href="#veja-funcionando"><b>Ver telas</b></a> · <a href="#o-que-vem-pronto"><b>O que vem pronto</b></a></p>
@@ -105,7 +105,25 @@ Kali Linux Rolling · Linux 7.3.7 · KDE Plasma 6.7.4 · Firefox ESR 153 · inst
 
 ## Download e instalação
 
-> **A ISO 2.1 está em finalização.** O link para baixar o arquivo completo (cerca de 11 GB, pelo Google Drive) aparece aqui em breve.
+### [⬇ Baixar o PaduaOS 2.1 (ISO completa)](https://is.gd/PaduaOS21)
+
+Arquivo único `paduaos-ia-security-v2.1-amd64.iso`, cerca de 10,8 GB, hospedado no Google Drive. [Link direto do Drive](https://drive.google.com/file/d/1_8a6P4MMTW5R3jmX2cJiqRfnxG79s1dq/view?usp=sharing), caso o link curto não abra.
+
+> O Google Drive não verifica vírus em arquivos grandes e mostra um aviso. Confirme em **Fazer download mesmo assim** e depois confira o arquivo.
+
+**Confira o download** (Windows, PowerShell):
+
+```powershell
+Get-FileHash .\paduaos-ia-security-v2.1-amd64.iso
+```
+
+O resultado (SHA256) deve ser igual a este, em maiúsculas ou minúsculas:
+
+```text
+668160a67a1aa7494e7e13815c3b06e7bd057911464ec6ae4c3bf12b11ece0be
+```
+
+Testada em máquina virtual. Placa NVIDIA, câmera, microfone e computador físico ainda não foram testados.
 
 1. Baixe a ISO.
 2. Grave em um pendrive de no mínimo 16 GB.
