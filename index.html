@@ -42,6 +42,8 @@ footer{border-top:1px solid var(--line);padding:36px 20px}
 .dots button{width:11px;height:11px;margin:12px 5px;border:0;border-radius:50%;background:var(--line);cursor:pointer}
 .dots button.on{background:var(--ac)}
 .doc{text-align:left}.doc p{margin:0 0 10px}.doc ol,.doc ul{margin:0 0 12px 20px;color:var(--mut)}
+.four{grid-template-columns:repeat(4,1fr);gap:14px}.four .card{display:flex;flex-direction:column;padding:18px;font-size:15px}.four .card a{margin-top:auto}
+@media(max-width:900px){.four{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.four{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -96,7 +98,7 @@ footer{border-top:1px solid var(--line);padding:36px 20px}
 <section id="lgpd">
 <h2>Kit LGPD incluído</h2>
 <p>Modelos de apoio para quem trata imagem e voz. Veja um trecho de cada documento que acompanha o sistema.</p>
-<div class="grid two">
+<div class="grid four">
 <div class="card doc"><h3>Guia: leia primeiro</h3><p><b>Antes de gravar</b></p><ol><li>Defina a finalidade e a base legal.</li><li>Avise as pessoas (aviso de privacidade).</li><li>Colete apenas o necessário e defina o prazo de descarte.</li><li>Anonimize e restrinja o acesso.</li><li>Avalie a necessidade de relatório de impacto (RIPD).</li></ol><p><b>Atenção:</b> biometria é dado sensível. Vale o art. 11, que não admite legítimo interesse.</p><a href="https://github.com/regispadua/PaduaOS/blob/main/build/kali-overlay/includes.chroot/usr/share/paduaos/lgpd/1-leia-primeiro.md">Ver documento completo</a></div>
 <div class="card doc"><h3>Aviso de gravação</h3><p>Este local/projeto capta <b>imagem e voz</b>.</p><ul><li>Responsável (controlador): [nome]</li><li>Finalidade: [descrever]</li><li>Base legal: [artigo da LGPD]</li><li>Prazo de guarda: [prazo]</li></ul><a href="https://github.com/regispadua/PaduaOS/blob/main/build/kali-overlay/includes.chroot/usr/share/paduaos/lgpd/2-aviso-de-privacidade.md">Ver documento completo</a></div>
 <div class="card doc"><h3>Termo de consentimento</h3><p>Eu, [nome], autorizo [controlador] a captar e tratar minha imagem e voz para [finalidade específica], por [prazo].</p><p>Posso revogar este consentimento a qualquer momento pelo contato [canal], sem prejuízo ao tratamento já realizado.</p><a href="https://github.com/regispadua/PaduaOS/blob/main/build/kali-overlay/includes.chroot/usr/share/paduaos/lgpd/3-termo-de-consentimento.md">Ver documento completo</a></div>
