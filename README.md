@@ -1,3 +1,5 @@
+<p align="center"><b>Distribuição Linux livre, em português, para IA e cibersegurança</b><br><a href="https://regispadua.github.io/PaduaOS/">Site oficial do PaduaOS</a> · <a href="https://regispadua.github.io/PaduaOS/programas.html">Programas incluídos</a></p>
+
 <div align="center">
 
 <img src="assets/logo.png" width="170" alt="Logo PaduaOS">

@@ -55,18 +55,19 @@ footer{border-top:1px solid var(--line);padding:36px 20px}
 nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PaduaOS IA & Security", "operatingSystem": "Linux", "applicationCategory": "OperatingSystem", "softwareVersion": "2.2 BETA", "inLanguage": "pt-BR", "url": "https://regispadua.github.io/PaduaOS/", "description": "Linux gratuito em português com IA local (Ollama), detecção com YOLO, ferramentas de cibersegurança e modelos de LGPD. Baixe a ISO e teste pelo pendrive.", "image": "https://regispadua.github.io/PaduaOS/assets/telas/area-de-trabalho.jpg", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "Detecção de pessoas e veículos com YOLO no PaduaOS", "description": "Demonstração de visão computacional detectando pessoas e veículos em vídeo.", "thumbnailUrl": "https://regispadua.github.io/PaduaOS/assets/videos/yolo-deteccao.jpg", "uploadDate": "2026-12-30T10:00:00-03:00", "contentUrl": "https://regispadua.github.io/PaduaOS/assets/videos/yolo-deteccao.mp4"}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Desfoque de pessoas em vídeo, com revisão obrigatória", "description": "Demonstração de desfoque de pessoas com ajustes reforçados de detecção.", "thumbnailUrl": "https://regispadua.github.io/PaduaOS/assets/videos/anonimizado.jpg", "uploadDate": "2026-12-30T10:00:00-03:00", "contentUrl": "https://regispadua.github.io/PaduaOS/assets/videos/anonimizado.mp4?v=2"}]</script>
 </head>
 <body>
 <nav><a href="#videos">Vídeos</a><a href="#telas">Telas</a><a href="#lgpd">LGPD</a><a href="#dentro">O que vem dentro</a><a href="programas.html">Programas</a><a href="#requisitos">Requisitos</a><a href="#baixar"><b>Baixar</b></a></nav>
 <header><div class="w">
-<img src="assets/logo.png" width="150" alt="Logo PaduaOS">
+<img src="assets/logo.png" width="150" alt="Logotipo do PaduaOS">
 <h1>PaduaOS IA &amp; Security</h1>
-<h2>Analise imagem e voz no seu próprio computador.</h2>
-<p>Linux livre e gratuito, em português, com visão computacional, IA local e modelos de apoio à LGPD. Inclui ferramentas de cibersegurança. Versão BETA para laboratório e avaliação.</p>
+<h2>Distribuição Linux livre, em português, para IA e cibersegurança</h2>
+<p>Analise imagem e voz no seu próprio computador. O PaduaOS é um Linux gratuito com visão computacional, IA local e modelos de apoio à LGPD. Inclui ferramentas de cibersegurança. Versão BETA para laboratório e avaliação.</p>
 <p>Vem na ISO: Ollama, detecção com YOLO e ferramentas de segurança. Com internet, você adiciona os modelos de conversa, o Open WebUI e o OpenBot.</p>
 <span class="tag">Gratuito</span><span class="tag">Projeto GPL-3.0</span><span class="tag">Versão 2.2 BETA</span><span class="tag">PC 64 bits</span><br>
 <a class="btn" href="#baixar">Baixar o PaduaOS</a><a class="btn alt" href="#videos">Ver funcionando</a>
-<img class="shot" src="assets/telas/area-de-trabalho.jpg" alt="Área de trabalho do PaduaOS" style="margin-top:30px">
+<img class="shot" src="assets/telas/area-de-trabalho.jpg" alt="Área de trabalho do PaduaOS, distribuição Linux com KDE Plasma" style="margin-top:30px">
 </div></header>
 <main class="w">
 <section>
@@ -82,11 +83,11 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 <section id="videos">
 <h2>Veja em ação</h2>
 <h3>Detecção de pessoas e veículos</h3>
-<video src="assets/videos/yolo-deteccao.mp4" controls autoplay muted loop playsinline preload="metadata"></video>
+<video src="assets/videos/yolo-deteccao.mp4" poster="assets/videos/yolo-deteccao.jpg" title="Detecção de pessoas e veículos com YOLO no PaduaOS" controls autoplay muted loop playsinline preload="metadata"></video>
 <h3 style="margin-top:34px">Desfoque de pessoas, com revisão obrigatória</h3>
 <div class="grid two">
 <figure><video src="assets/videos/original.mp4" controls muted playsinline preload="metadata"></video><figcaption>Vídeo original</figcaption></figure>
-<figure><video src="assets/videos/anonimizado.mp4?v=2" controls muted playsinline preload="metadata"></video><figcaption>Vídeo anonimizado. Demonstração com ajustes reforçados de detecção.</figcaption></figure>
+<figure><video src="assets/videos/anonimizado.mp4?v=2" poster="assets/videos/anonimizado.jpg" title="Desfoque de pessoas em vídeo, com revisão obrigatória" controls muted playsinline preload="metadata"></video><figcaption>Vídeo anonimizado. Demonstração com ajustes reforçados de detecção.</figcaption></figure>
 </div>
 <small>A detecção automática pode falhar: revise o vídeo antes de compartilhar. Cena: <a href="https://commons.wikimedia.org/wiki/File:DiagonalCrosswalkYongeDundas.webm">Diagonal Crosswalk Yonge Dundas</a>, Wikimedia Commons, CC0. Trecho recortado.</small>
 </section>
@@ -95,13 +96,13 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 <p>Identidade própria, do primeiro segundo ao uso diário.</p>
 <div class="car">
 <div class="track" tabindex="0" aria-label="Telas do PaduaOS">
-<figure><img class="shot" src="assets/telas/area-de-trabalho.jpg" alt="Área de trabalho"><figcaption>Área de trabalho</figcaption></figure>
-<figure><img class="shot" src="assets/telas/menu-de-boot.jpg" alt="Menu de inicialização"><figcaption>Menu de inicialização</figcaption></figure>
-<figure><img class="shot" src="assets/telas/inicializacao.jpg" alt="Tela de abertura"><figcaption>Tela de abertura</figcaption></figure>
-<figure><img class="shot" src="assets/telas/instalador.jpg" alt="Instalador"><figcaption>Instalador em português</figcaption></figure>
-<figure><img class="shot" src="assets/telas/menu-de-aplicativos.jpg" alt="Menu de aplicativos"><figcaption>Menu de aplicativos</figcaption></figure>
-<figure><img class="shot" src="assets/telas/monitor-btop.jpg" alt="Monitor do sistema"><figcaption>Monitor do sistema</figcaption></figure>
-<figure><img class="shot" src="assets/telas/kit-lgpd.jpg" alt="Kit LGPD"><figcaption>Kit LGPD: modelos para validar com o seu jurídico</figcaption></figure>
+<figure><img loading="lazy" class="shot" src="assets/telas/area-de-trabalho.jpg" alt="Área de trabalho KDE Plasma do PaduaOS"><figcaption>Área de trabalho</figcaption></figure>
+<figure><img loading="lazy" class="shot" src="assets/telas/menu-de-boot.jpg" alt="Menu de inicialização do PaduaOS pelo pendrive"><figcaption>Menu de inicialização</figcaption></figure>
+<figure><img loading="lazy" class="shot" src="assets/telas/inicializacao.jpg" alt="Tela de abertura do PaduaOS Linux"><figcaption>Tela de abertura</figcaption></figure>
+<figure><img loading="lazy" class="shot" src="assets/telas/instalador.jpg" alt="Instalador do PaduaOS em português"><figcaption>Instalador em português</figcaption></figure>
+<figure><img loading="lazy" class="shot" src="assets/telas/menu-de-aplicativos.jpg" alt="Menu de aplicativos do PaduaOS com ferramentas de IA e segurança"><figcaption>Menu de aplicativos</figcaption></figure>
+<figure><img loading="lazy" class="shot" src="assets/telas/monitor-btop.jpg" alt="Monitor do sistema btop no PaduaOS"><figcaption>Monitor do sistema</figcaption></figure>
+<figure><img loading="lazy" class="shot" src="assets/telas/kit-lgpd.jpg" alt="Modelos do kit LGPD incluídos no PaduaOS"><figcaption>Kit LGPD: modelos para validar com o seu jurídico</figcaption></figure>
 </div>
 <button class="arr prev" type="button" aria-label="Foto anterior">&#10094;</button>
 <button class="arr next" type="button" aria-label="Próxima foto">&#10095;</button>
@@ -143,6 +144,10 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 <tr><td>Disco</td><td>60 GB</td><td>120 GB ou mais</td></tr>
 <tr><td>Pendrive</td><td>16 GB</td><td>32 GB, USB 3.0</td></tr>
 <tr><td>Processador</td><td>64 bits, 4 núcleos</td><td>8 núcleos</td></tr></table>
+</section>
+<section id="perguntas">
+<h2>Perguntas frequentes</h2>
+<div class="grid two"><div class="card"><h3>O que é o PaduaOS?</h3><p>Uma distribuição Linux livre, em português, baseada em Debian e Kali, que reúne ferramentas de inteligência artificial, visão computacional e cibersegurança.</p></div><div class="card"><h3>O PaduaOS é gratuito?</h3><p>Sim. O download e o uso são gratuitos. Cada programa mantém a sua própria licença.</p></div><div class="card"><h3>Posso testar sem instalar?</h3><p>Sim. Grave a ISO em um pendrive, inicie o computador por ele e escolha experimentar.</p></div><div class="card"><h3>A inteligência artificial roda no próprio computador?</h3><p>Sim. O Ollama vem na ISO e executa os modelos na sua máquina. Os modelos de conversa são baixados pela internet.</p></div></div>
 </section>
 <section id="baixar">
 <h2>Baixe e teste</h2>
