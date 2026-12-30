@@ -53,12 +53,13 @@ footer{border-top:1px solid var(--line);padding:36px 20px}
 .four{grid-template-columns:repeat(4,1fr);gap:14px}.four .card{display:flex;flex-direction:column;padding:18px;font-size:15px}.four .card a{margin-top:auto}
 @media(max-width:900px){.four{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.four{grid-template-columns:1fr}}
 nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
+.contato{max-width:620px;margin:24px auto 0;text-align:left}.contato label{display:block;margin-bottom:14px}.contato input,.contato textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font:inherit}.contato .btn{border:0;cursor:pointer;font:700 17px "Segoe UI",system-ui,sans-serif;display:block;margin:6px auto}.contato output{display:block;text-align:center}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PaduaOS IA & Security", "operatingSystem": "Linux", "applicationCategory": "OperatingSystem", "softwareVersion": "2.2 BETA", "inLanguage": "pt-BR", "url": "https://regispadua.github.io/PaduaOS/", "description": "Linux gratuito em português com IA local (Ollama), detecção com YOLO, ferramentas de cibersegurança e modelos de LGPD. Baixe a ISO e teste pelo pendrive.", "image": "https://regispadua.github.io/PaduaOS/assets/telas/area-de-trabalho.jpg", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "Detecção de pessoas e veículos com YOLO no PaduaOS", "description": "Demonstração de visão computacional detectando pessoas e veículos em vídeo.", "thumbnailUrl": "https://regispadua.github.io/PaduaOS/assets/videos/yolo-deteccao.jpg", "uploadDate": "2026-12-30T10:00:00-03:00", "contentUrl": "https://regispadua.github.io/PaduaOS/assets/videos/yolo-deteccao.mp4"}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Desfoque de pessoas em vídeo, com revisão obrigatória", "description": "Demonstração de desfoque de pessoas com ajustes reforçados de detecção.", "thumbnailUrl": "https://regispadua.github.io/PaduaOS/assets/videos/anonimizado.jpg", "uploadDate": "2026-12-30T10:00:00-03:00", "contentUrl": "https://regispadua.github.io/PaduaOS/assets/videos/anonimizado.mp4?v=2"}]</script>
 </head>
 <body>
-<nav><a href="#videos">Vídeos</a><a href="#telas">Telas</a><a href="#lgpd">LGPD</a><a href="#dentro">O que vem dentro</a><a href="programas.html">Programas</a><a href="#requisitos">Requisitos</a><a href="#baixar"><b>Baixar</b></a></nav>
+<nav><a href="#videos">Vídeos</a><a href="#telas">Telas</a><a href="#lgpd">LGPD</a><a href="#dentro">O que vem dentro</a><a href="programas.html">Programas</a><a href="#requisitos">Requisitos</a><a href="#baixar"><b>Baixar</b></a><a href="#contato">Contato</a></nav>
 <header><div class="w">
 <img src="assets/logo.png" width="150" alt="Logotipo do PaduaOS">
 <h1>PaduaOS IA &amp; Security</h1>
@@ -165,6 +166,22 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 <small>A gravação apaga o pendrive: copie antes o que quiser guardar. Se o computador não iniciar por ele, desative o Secure Boot. Versão BETA: valide antes de usar em produção.</small>
 <a class="btn alt" href="https://github.com/regispadua/PaduaOS">Ver o projeto no GitHub</a>
 </section>
+<section id="contato">
+<h2>Fale comigo</h2>
+<p>Tirou uma dúvida ou quer dar uma sugestão? Envie sua mensagem.</p>
+<form class="card contato" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="2526fac4-18c0-4211-88c2-651cd0a3b73d">
+<input type="hidden" name="subject" value="Contato pelo site do PaduaOS">
+<input type="hidden" name="from_name" value="Site PaduaOS">
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+<label>Nome<input name="name" required maxlength="80" autocomplete="name"></label>
+<label>Seu e-mail<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+<label>Mensagem<textarea name="message" rows="5" required maxlength="2000"></textarea></label>
+<button class="btn" type="submit">Enviar</button>
+<output aria-live="polite"></output>
+<small>Os dados são usados somente para responder o seu contato e enviados pelo serviço <a href="https://web3forms.com/privacy">Web3Forms</a>. Não informe senhas nem dados sensíveis.</small>
+</form>
+</section>
 </main>
 <footer>
 <small><b>Uso responsável:</b> utilize as ferramentas de segurança somente em sistemas próprios ou com autorização formal por escrito.</small>
@@ -185,6 +202,14 @@ const box=document.getElementById('telas');
 ['mouseleave','focusout','touchend'].forEach(e=>box.addEventListener(e,()=>hold=false));
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const r=t.getBoundingClientRect();if(!hold&&r.top<innerHeight&&r.bottom>0)go(i+1)},5000);
 mark()})();
+</script>
+<script>
+(()=>{const f=document.querySelector('form.contato'),o=f.querySelector('output'),b=f.querySelector('button');
+f.addEventListener('submit',async e=>{e.preventDefault();b.disabled=true;o.textContent='Enviando...';
+try{const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});const j=await r.json();
+if(!j.success)throw 0;f.reset();o.textContent='Mensagem enviada. Obrigado!'}
+catch{o.textContent='Não foi possível enviar agora. Tente novamente em instantes.'}
+b.disabled=false})})();
 </script>
 </body>
 </html>
