@@ -4,7 +4,11 @@
 
 # PaduaOS IA &amp; Security
 
-### Linux livre e gratuito para quem cria com Inteligência Artificial e protege o que cria
+### Analise imagem e voz no seu próprio computador.
+
+Linux livre e gratuito, em português, com visão computacional, IA local e modelos de apoio à LGPD. Inclui ferramentas de cibersegurança. Versão BETA para laboratório e avaliação.
+
+Vem na ISO: Ollama, detecção com YOLO e ferramentas de segurança. Com internet, você adiciona os modelos de conversa, o Open WebUI e o OpenBot.
 
 <a href="LICENSE"><img alt="Licença GPL-3.0" src="https://img.shields.io/badge/projeto%20livre-GPL--3.0-2563eb?style=for-the-badge"></a>
 <img alt="Gratuito" src="https://img.shields.io/badge/uso-gratuito-16a34a?style=for-the-badge">
@@ -167,6 +171,9 @@ Linux 7.3 · KDE Plasma 6.7 · Firefox ESR · Instalador Calamares · Base Kali 
 |:---:|:---:|:---:|
 | Faça o download da ISO | Use [Rufus](https://rufus.ie) ou [balenaEtcher](https://etcher.balena.io)<br>em um pendrive de 16 GB ou mais | Inicie pelo pendrive e escolha<br>experimentar ou instalar |
 
+Modo Live: usuário <b>paduaos</b>, senha <b>paduaos</b>.<br>
+Por padrão, o Ollama e o Open WebUI aceitam acesso somente do próprio computador, e o Open WebUI exige login.
+
 <sub>A gravação apaga o pendrive: copie antes o que quiser guardar. Se o computador não iniciar por ele, desative o Secure Boot.<br>
 Versão BETA: valide antes de usar em produção.</sub>
 
@@ -180,6 +187,8 @@ Versão BETA: valide antes de usar em produção.</sub>
 
 Os scripts, as configurações e os textos do projeto são publicados sob a licença **[GPL-3.0](LICENSE)**: use, estude, modifique e compartilhe.<br>
 Veja como a ISO é construída na pasta **[build](build)**.
+
+Encontrou uma falha de segurança? Veja como relatar em **[SECURITY.md](SECURITY.md)**.
 
 **Gostou? Deixe uma ⭐ e compartilhe.**
 
