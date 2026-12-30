@@ -10,13 +10,16 @@ for t in cpu:cpu:onnxruntime; do
   TORCH="torch==2.16.0+cpu torchvision==0.29.2+cpu torchaudio==2.11.1+cpu"
   [ $n = gpu ] && TORCH="torch==2.14.1+cu126 torchvision==0.29.1+cu126 torchaudio==2.11.0+cu126"
   /usr/local/bin/uv pip install --python $V/$n/bin/python --index https://download.pytorch.org/whl/$idx --index-strategy unsafe-best-match --constraint /usr/share/paduaos/pins/visao.txt $TORCH $PKGS $ort
+  # telemetria do YOLO desligada por padrao
+  u=$V/$n/lib/python3.12/site-packages/ultralytics/utils/__init__.py
+  sed -i 's/"sync": True,/"sync": False,/' $u; grep -q '"sync": False,' $u
   $V/$n/bin/python -c "import torch, ultralytics, cv2, librosa; print('[paduaos-visao] $n ok', torch.__version__); assert '$n' != 'gpu' or torch.version.cuda.startswith('12')"
 done
 # Modelo base ja incluido (funciona sem internet)
 mkdir -p $V/modelos && (cd $V/modelos && $V/cpu/bin/python -c "from ultralytics import YOLO; YOLO('yolo11n.pt')")
 [ -s $V/modelos/yolo11n.pt ] || { echo "[paduaos-visao] modelo nao baixado"; exit 1; }
 echo "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1  $V/modelos/yolo11n.pt" | sha256sum -c -
-rm -rf /tmp/uv-cache
+rm -rf /tmp/uv-cache /root/.config/Ultralytics
 
 cat > /usr/local/bin/paduaos-yolo-instalar-gpu <<'X'
 #!/bin/bash
@@ -29,6 +32,8 @@ rm -rf $V/gpu $V/gpu.tmp
 /usr/local/bin/uv venv --relocatable --python 3.12 $V/gpu.tmp
 /usr/local/bin/uv pip install --python $V/gpu.tmp/bin/python --index https://download.pytorch.org/whl/cu126 --index-strategy unsafe-best-match \
   torch==2.14.1+cu126 torchvision==0.29.1+cu126 torchaudio==2.11.0+cu126 ultralytics supervision onnx librosa soundfile sounddevice faster-whisper jupyterlab onnxruntime-gpu
+u=$V/gpu.tmp/lib/python3.12/site-packages/ultralytics/utils/__init__.py
+sed -i 's/"sync": True,/"sync": False,/' $u; grep -q '"sync": False,' $u
 mv $V/gpu.tmp $V/gpu
 echo "YOLO NVIDIA instalado."
 X

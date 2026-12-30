@@ -1,0 +1,10 @@
+#!/bin/bash
+# Roda depois do kali-hacks: kernel liberado para atualizacoes e firewall ativado
+set -euo pipefail
+apt-mark showhold | xargs -r apt-mark unhold
+[ -z "$(apt-mark showhold)" ] || { echo "[paduaos-seguranca] ainda ha pacotes travados"; exit 1; }
+sed -i 's/^ENABLED=.*/ENABLED=yes/' /etc/ufw/ufw.conf
+grep -q '^ENABLED=yes' /etc/ufw/ufw.conf
+grep -q '^DEFAULT_INPUT_POLICY="DROP"' /etc/default/ufw
+systemctl enable ufw.service
+echo "[paduaos-seguranca] ok"

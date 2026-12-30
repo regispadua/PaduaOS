@@ -14,7 +14,7 @@ Vem na ISO: Ollama, detecção com YOLO e ferramentas de segurança. Com interne
 
 <a href="LICENSE"><img alt="Licença GPL-3.0" src="https://img.shields.io/badge/projeto%20livre-GPL--3.0-2563eb?style=for-the-badge"></a>
 <img alt="Gratuito" src="https://img.shields.io/badge/uso-gratuito-16a34a?style=for-the-badge">
-<img alt="Versão 2.2 BETA" src="https://img.shields.io/badge/vers%C3%A3o-2.2%20BETA-f97316?style=for-the-badge">
+<img alt="Versão 2.3 BETA" src="https://img.shields.io/badge/vers%C3%A3o-2.3%20BETA-f97316?style=for-the-badge">
 <img alt="64 bits" src="https://img.shields.io/badge/pc-64%20bits-475569?style=for-the-badge">
 
 <br><br>
@@ -163,11 +163,13 @@ Linux 7.3 · KDE Plasma 6.7 · Firefox ESR · Instalador Calamares · Base Kali 
 
 ## 🚀 Baixe e teste
 
-<a href="https://drive.google.com/file/d/1j94HcoUMox4aWkYO5VO3ajSASpYbiCYE/view?usp=sharing"><img alt="Baixar PaduaOS 2.2 BETA" src="https://img.shields.io/badge/%E2%AC%87%20Baixar%20PaduaOS%202.2%20BETA-cerca%20de%209%2C4%20GB-00b4d8?style=for-the-badge"></a>
+<a href="https://drive.google.com/file/d/1bal8dk0KvT3Js3YmGHWAjDYZt1CvB5zI/view?usp=sharing"><img alt="Baixar PaduaOS 2.3 BETA" src="https://img.shields.io/badge/%E2%AC%87%20Baixar%20PaduaOS%202.3%20BETA-cerca%20de%209%2C4%20GB-00b4d8?style=for-the-badge"></a>
 
 **Código de conferência (SHA256)**
 
-`82de3189e3f8a35c3692529d8e0ddcde9d56769bfbe317e1f958ab291615fc23`
+`34f4497798cd36ef79f0365b053a1ee608b4234ea58d95a1dac05db06e99e81f`
+
+<sub>Assinatura do código: <a href="assets/assinatura/paduaos-ia-security-v2.3-beta-amd64.iso.sha256">arquivo SHA256</a>, <a href="assets/assinatura/paduaos-ia-security-v2.3-beta-amd64.iso.sha256.asc">assinatura</a> e <a href="assets/assinatura/paduaos-chave-publica.asc">chave pública</a>.<br>Impressão digital da chave: 63CD 9305 067C 8E26 DE4A  FCF0 C2D9 44FB A555 0077</sub>
 
 | 1️⃣<br>Baixe | 2️⃣<br>Grave | 3️⃣<br>Ligue |
 |:---:|:---:|:---:|
@@ -176,19 +178,14 @@ Linux 7.3 · KDE Plasma 6.7 · Firefox ESR · Instalador Calamares · Base Kali 
 Modo Live: usuário <b>paduaos</b>, senha <b>paduaos</b>.<br>
 Por padrão, o Ollama e o Open WebUI aceitam acesso somente do próprio computador, e o Open WebUI exige login.
 
-**Antes de usar, três cuidados**
+**Proteção já ligada**
 
-A senha para testar pelo pendrive é conhecida por todos: não guarde nada importante nesse modo.<br>
-O sistema não vem com a barreira de proteção contra acessos da rede (firewall) ativada: evite redes públicas, como as de cafés e aeroportos.<br>
-O programa que reconhece pessoas e veículos (YOLO) envia ao fabricante informações sobre o uso. Para desligar, digite no terminal do YOLO:<br>
-`yolo settings sync=False`
+O firewall vem ativado e bloqueia conexões que chegam pela rede. Se um programa precisar receber conexões, libere só a porta necessária: `sudo ufw allow NUMERO_DA_PORTA`<br>
+A senha para testar pelo pendrive é conhecida por todos: não guarde nada importante nesse modo.
 
-**Instalou no computador? Libere as atualizações**
+**Instalou no computador? Mantenha atualizado**
 
-Depois da instalação, o núcleo do sistema (kernel) fica travado e não recebe correções de segurança. Para liberar, abra o terminal, cole o comando abaixo, tecle Enter e digite a sua senha:<br>
-`apt-mark showhold | xargs -r sudo apt-mark unhold`
-
-Depois, pelo menos uma vez por semana, atualize o sistema:<br>
+Pelo menos uma vez por semana, atualize o sistema:<br>
 `sudo apt update && sudo apt full-upgrade`<br>
 A base é o Kali Rolling, que muda com frequência: leia a lista antes de confirmar e cancele se ela for remover programas que você usa.
 

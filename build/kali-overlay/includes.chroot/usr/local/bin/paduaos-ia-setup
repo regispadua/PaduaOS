@@ -3,7 +3,7 @@
 # Baixa os modelos do Ollama na primeira execucao e, opcionalmente, instala o driver NVIDIA.
 set -u
 
-VER="2.2 Beta"
+VER="2.3 Beta"
 PROFILE=""
 AUTO=0
 SKIP_MODELS=0

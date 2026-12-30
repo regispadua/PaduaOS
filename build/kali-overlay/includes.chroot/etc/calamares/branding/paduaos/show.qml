@@ -23,7 +23,7 @@ Presentation
             anchors.horizontalCenter: background1.horizontalCenter
             anchors.top: background1.bottom
             anchors.topMargin: 10
-            text: qsTr("PaduaOS 2.2 Beta: inteligência artificial local e ferramentas de segurança no mesmo sistema.")
+            text: qsTr("PaduaOS 2.3 Beta: inteligência artificial local e ferramentas de segurança no mesmo sistema.")
             wrapMode: Text.WordWrap
             width: 467
             horizontalAlignment: Text.Center

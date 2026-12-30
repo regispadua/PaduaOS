@@ -72,6 +72,6 @@ for f in /usr/share/applications/paduaos-openwebui.desktop \
 done
 chmod 0755 /etc/skel/Desktop/*.desktop
 
-printf 'PADUAOS_IA_VERSION=2.2-beta\nOLLAMA_VERSION=0.40.26\nUV_VERSION=0.14.0\n' > /etc/paduaos-ia-release
+printf 'PADUAOS_IA_VERSION=2.3-beta\nOLLAMA_VERSION=0.40.26\nUV_VERSION=0.14.0\n' > /etc/paduaos-ia-release
 
 echo "[paduaos-ai] fim $(date -u '+%F %T UTC')"

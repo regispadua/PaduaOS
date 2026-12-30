@@ -2,3 +2,4 @@
 *.chroot text eol=lf
 *.binary text eol=lf
 build/kali-overlay/** text=auto eol=lf
+assets/assinatura/* -text

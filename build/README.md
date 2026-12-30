@@ -1,4 +1,4 @@
-# Build do PaduaOS 2.2 BETA
+# Build do PaduaOS 2.3 BETA
 
 Scripts e configurações usados para gerar a ISO, sobre o [live-build do Kali](https://gitlab.com/kalilinux/build-scripts/live-build-config).
 
