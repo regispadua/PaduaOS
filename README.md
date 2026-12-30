@@ -198,4 +198,4 @@ Encontrou uma falha de segurança? Veja como relatar em **[SECURITY.md](SECURITY
 
 <sub><b>Uso responsável:</b> utilize as ferramentas de segurança somente em sistemas próprios ou com autorização formal por escrito.</sub>
 
-<sub><b>Licenças:</b> cada programa mantém sua própria licença e marca. A ISO é composta majoritariamente por software livre e inclui firmware proprietário redistribuível, para o funcionamento do hardware; Open WebUI e OpenBot são opcionais e têm licenças próprias (OpenBot: uso não comercial). PaduaOS é um projeto independente, sem vínculo com OffSec, Kali Linux, Debian, Ollama, Open WebUI ou OpenBot.</sub>
+<sub><b>Licenças:</b> cada programa mantém sua própria licença e marca. A ISO é composta majoritariamente por software livre e inclui firmware proprietário redistribuível, para o funcionamento do hardware; Open WebUI e OpenBot são opcionais e têm licenças próprias (OpenBot: uso não comercial). A detecção usa o Ultralytics YOLO, sob licença AGPL-3.0. Veja <a href="THIRD-PARTY-NOTICES.md">licenças e código-fonte</a>. PaduaOS é um projeto independente, sem vínculo com OffSec, Kali Linux, Debian, Ollama, Open WebUI ou OpenBot.</sub>
