@@ -188,6 +188,10 @@ O programa que reconhece pessoas e veículos (YOLO) envia ao fabricante informa�
 Depois da instalação, o núcleo do sistema (kernel) fica travado e não recebe correções de segurança. Para liberar, abra o terminal, cole o comando abaixo, tecle Enter e digite a sua senha:<br>
 `apt-mark showhold | xargs -r sudo apt-mark unhold`
 
+Depois, pelo menos uma vez por semana, atualize o sistema:<br>
+`sudo apt update && sudo apt full-upgrade`<br>
+A base é o Kali Rolling, que muda com frequência: leia a lista antes de confirmar e cancele se ela for remover programas que você usa.
+
 <sub>A gravação apaga o pendrive: copie antes o que quiser guardar. Se o computador não iniciar por ele, desative o Secure Boot.<br>
 Versão BETA: valide antes de usar em produção.</sub>
 

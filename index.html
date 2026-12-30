@@ -162,7 +162,7 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 </div>
 <p style="margin-top:22px">Modo Live: usuário <b>paduaos</b>, senha <b>paduaos</b>.<br>Por padrão, o Ollama e o Open WebUI aceitam acesso somente do próprio computador, e o Open WebUI exige login.</p>
 <div class="card" style="max-width:760px;margin:22px auto"><h3>Antes de usar, três cuidados</h3><p>A senha para testar pelo pendrive é conhecida por todos: não guarde nada importante nesse modo.</p><p style="margin-top:10px">O sistema não vem com a barreira de proteção contra acessos da rede (firewall) ativada: evite redes públicas, como as de cafés e aeroportos.</p><p style="margin-top:10px">O programa que reconhece pessoas e veículos (YOLO) envia ao fabricante informações sobre o uso. Para desligar, digite no terminal do YOLO:</p><code style="margin-top:8px">yolo settings sync=False</code></div>
-<div class="card" style="max-width:760px;margin:22px auto"><h3>Instalou no computador? Libere as atualizações</h3><p>Depois da instalação, o núcleo do sistema (kernel) fica travado e não recebe correções de segurança. Para liberar, abra o terminal, cole o comando abaixo, tecle Enter e digite a sua senha:</p><code style="margin-top:8px">apt-mark showhold | xargs -r sudo apt-mark unhold</code></div>
+<div class="card" style="max-width:760px;margin:22px auto"><h3>Instalou no computador? Libere as atualizações</h3><p>Depois da instalação, o núcleo do sistema (kernel) fica travado e não recebe correções de segurança. Para liberar, abra o terminal, cole o comando abaixo, tecle Enter e digite a sua senha:</p><code style="margin-top:8px">apt-mark showhold | xargs -r sudo apt-mark unhold</code><p style="margin-top:14px">Depois, pelo menos uma vez por semana, atualize o sistema:</p><code style="margin-top:8px">sudo apt update &amp;&amp; sudo apt full-upgrade</code><p style="margin-top:10px">A base é o Kali Rolling, que muda com frequência: leia a lista antes de confirmar e cancele se ela for remover programas que você usa.</p></div>
 <small>A gravação apaga o pendrive: copie antes o que quiser guardar. Se o computador não iniciar por ele, desative o Secure Boot. Versão BETA: valide antes de usar em produção.</small>
 <a class="btn alt" href="https://github.com/regispadua/PaduaOS">Ver o projeto no GitHub</a>
 </section>
@@ -186,6 +186,7 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 </main>
 <footer>
 <small><b>Uso responsável:</b> utilize as ferramentas de segurança somente em sistemas próprios ou com autorização formal por escrito.</small>
+<small>Encontrou uma falha de segurança? <a href="https://github.com/regispadua/PaduaOS/blob/main/SECURITY.md">Veja como relatar</a>.</small>
 <small>Cada programa mantém sua própria licença e marca. A ISO é composta majoritariamente por software livre e inclui firmware proprietário redistribuível, para o funcionamento do hardware; Open WebUI e OpenBot são opcionais e têm licenças próprias (OpenBot: uso não comercial). A detecção usa o Ultralytics YOLO, sob licença AGPL-3.0. <a href="https://github.com/regispadua/PaduaOS/blob/main/THIRD-PARTY-NOTICES.md">Licenças e código-fonte</a>. PaduaOS é um projeto independente, sem vínculo com OffSec, Kali Linux, Debian, Ollama, Open WebUI ou OpenBot.</small>
 </footer>
 <script>

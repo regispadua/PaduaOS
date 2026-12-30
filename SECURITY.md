@@ -4,6 +4,8 @@
 
 Use o relato privado do GitHub: [Relatar uma vulnerabilidade](https://github.com/regispadua/PaduaOS/security/advisories/new). Não abra uma issue pública para falhas de segurança.
 
+O recebimento do relato é confirmado em até 7 dias.
+
 Informe:
 
 - versão do PaduaOS;
