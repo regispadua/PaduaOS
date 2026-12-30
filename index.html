@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PaduaOS IA &amp; Security: Linux livre para IA e cibersegurança</title>
+<meta name="description" content="Distribuição Linux gratuita em português com IA local, visão computacional e cibersegurança.">
+<meta property="og:title" content="PaduaOS IA &amp; Security">
+<meta property="og:description" content="Linux gratuito com IA local, visão computacional e cibersegurança.">
+<meta property="og:image" content="https://regispadua.github.io/PaduaOS/assets/telas/area-de-trabalho.jpg">
+<link rel="icon" href="assets/logo.png">
+<style>
+:root{--bg:#06101c;--card:#0d1b2c;--line:#1b3350;--txt:#e6f0fa;--mut:#9db3ca;--ac:#22d3ee}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:17px/1.6 "Segoe UI",system-ui,Arial,sans-serif;text-align:center}
+a{color:var(--ac)}img,video{max-width:100%;display:block;margin:0 auto;border-radius:14px}
+nav{position:sticky;top:0;z-index:9;background:rgba(6,16,28,.92);border-bottom:1px solid var(--line);padding:12px}
+nav a{margin:0 12px;text-decoration:none;color:var(--txt);white-space:nowrap}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}section{padding:64px 0}
+header{padding:56px 0;background:radial-gradient(ellipse at 50% 0,#0e3350,transparent 70%)}
+h1{font-size:clamp(34px,7vw,62px);line-height:1.1;margin:12px 0}h2{font-size:clamp(26px,4.5vw,38px);margin-bottom:12px}h3{margin:0 0 8px}
+p{color:var(--mut);max-width:720px;margin:0 auto 18px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:3px 14px;margin:4px;font-size:14px}
+.btn{display:inline-block;background:var(--ac);color:#04121f;font-weight:700;text-decoration:none;padding:15px 34px;border-radius:40px;margin:14px 6px}
+.btn.alt{background:none;color:var(--txt);border:1px solid var(--line)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:28px}
+.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card p{margin:0}.ico{font-size:34px}figure figcaption{color:var(--mut);font-size:15px;margin-top:8px}
+.shot{border:1px solid var(--line)}
+table{width:100%;max-width:760px;margin:24px auto;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:10px}
+code{display:inline-block;word-break:break-all;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+small{color:var(--mut);display:block;max-width:760px;margin:14px auto}
+footer{border-top:1px solid var(--line);padding:36px 20px}
+</style>
+</head>
+<body>
+<nav><a href="#videos">Vídeos</a><a href="#telas">Telas</a><a href="#dentro">O que vem dentro</a><a href="#requisitos">Requisitos</a><a href="#baixar"><b>Baixar</b></a></nav>
+<header><div class="w">
+<img src="assets/logo.png" width="150" alt="Logo PaduaOS">
+<h1>PaduaOS IA &amp; Security</h1>
+<p>Distribuição Linux livre e gratuita, em português, para quem cria com Inteligência Artificial e protege o que cria.</p>
+<span class="tag">Gratuito</span><span class="tag">Projeto GPL-3.0</span><span class="tag">Versão 2.2 BETA</span><span class="tag">PC 64 bits</span><br>
+<a class="btn" href="#baixar">Baixar o PaduaOS</a><a class="btn alt" href="#videos">Ver funcionando</a>
+<img class="shot" src="assets/telas/area-de-trabalho.jpg" alt="Área de trabalho do PaduaOS" style="margin-top:30px">
+</div></header>
+<main class="w">
+<section>
+<h2>Um pendrive. Um laboratório completo.</h2>
+<p>Ligue pelo pendrive, experimente sem instalar e, se gostar, instale em poucos cliques.</p>
+<div class="grid">
+<div class="card"><div class="ico">🧠</div><h3>IA na sua máquina</h3><p>Modelos de linguagem rodando no seu computador, sem mensalidade.</p></div>
+<div class="card"><div class="ico">👁️</div><h3>Visão computacional</h3><p>YOLO para detectar pessoas e veículos em vídeo.</p></div>
+<div class="card"><div class="ico">🛡️</div><h3>Cibersegurança</h3><p>Nmap, Metasploit, Wireshark e muito mais para o seu laboratório.</p></div>
+<div class="card"><div class="ico">⚖️</div><h3>Privacidade e LGPD</h3><p>Anonimização de vídeo e modelos de base legal.</p></div>
+</div>
+</section>
+<section id="videos">
+<h2>Veja em ação</h2>
+<h3>Detecção de pessoas e veículos</h3>
+<video src="assets/videos/yolo-deteccao.mp4" controls autoplay muted loop playsinline preload="metadata"></video>
+<div class="grid two">
+<figure><video src="assets/videos/original.mp4" controls muted playsinline preload="metadata"></video><figcaption>Vídeo original</figcaption></figure>
+<figure><video src="assets/videos/anonimizado.mp4" controls muted playsinline preload="metadata"></video><figcaption>Vídeo anonimizado</figcaption></figure>
+</div>
+<small>A detecção automática pode falhar: revise o vídeo antes de compartilhar. Cena: <a href="https://commons.wikimedia.org/wiki/File:DiagonalCrosswalkYongeDundas.webm">Diagonal Crosswalk Yonge Dundas</a>, Wikimedia Commons, CC0. Trecho recortado.</small>
+</section>
+<section id="telas">
+<h2>Conheça o sistema</h2>
+<p>Identidade própria, do primeiro segundo ao uso diário.</p>
+<div class="grid two">
+<figure><img class="shot" loading="lazy" src="assets/telas/menu-de-boot.jpg" alt="Menu de inicialização"><figcaption>Menu de inicialização</figcaption></figure>
+<figure><img class="shot" loading="lazy" src="assets/telas/inicializacao.jpg" alt="Tela de abertura"><figcaption>Tela de abertura</figcaption></figure>
+<figure><img class="shot" loading="lazy" src="assets/telas/instalador.jpg" alt="Instalador"><figcaption>Instalador em português</figcaption></figure>
+<figure><img class="shot" loading="lazy" src="assets/telas/menu-de-aplicativos.jpg" alt="Menu de aplicativos"><figcaption>Menu de aplicativos</figcaption></figure>
+<figure><img class="shot" loading="lazy" src="assets/telas/monitor-btop.jpg" alt="Monitor do sistema"><figcaption>Monitor do sistema</figcaption></figure>
+<figure><img class="shot" loading="lazy" src="assets/telas/kit-lgpd.jpg" alt="Kit LGPD"><figcaption>Kit LGPD: modelos para validar com o seu jurídico</figcaption></figure>
+</div>
+</section>
+<section id="dentro">
+<h2>O que vem dentro</h2>
+<div class="grid">
+<div class="card"><h3>Inteligência artificial</h3><p>Ollama incluído. Open WebUI e OpenBot instalados por atalho, com internet.</p></div>
+<div class="card"><h3>Visão, vídeo e áudio</h3><p>Ultralytics YOLO, PyTorch, OpenCV, Supervision, faster-whisper, JupyterLab, VLC, Audacity, FFmpeg.</p></div>
+<div class="card"><h3>Base do sistema</h3><p>Linux 7.3, KDE Plasma 6.7, Firefox ESR, instalador Calamares. Base Kali Rolling / Debian.</p></div>
+</div>
+<table><tr><th>Área</th><th>Ferramentas de segurança</th></tr>
+<tr><td>Reconhecimento</td><td>Nmap, theHarvester, Recon-ng, Amass</td></tr>
+<tr><td>Web</td><td>sqlmap, ffuf, Feroxbuster, Nuclei</td></tr>
+<tr><td>Exploração</td><td>Metasploit, SET</td></tr>
+<tr><td>Pós-exploração</td><td>NetExec, Evil-WinRM, Impacket, PowerShell Empire</td></tr>
+<tr><td>Senhas</td><td>John the Ripper, Hashcat, Hydra</td></tr>
+<tr><td>Redes e Wi-Fi</td><td>Wireshark, Aircrack-ng, Kismet, Ettercap, Responder</td></tr>
+<tr><td>Forense</td><td>Autopsy, Sleuth Kit, Binwalk, Radare2</td></tr></table>
+</section>
+<section id="requisitos">
+<h2>Requisitos</h2>
+<table><tr><th>Item</th><th>Mínimo</th><th>Recomendado</th></tr>
+<tr><td>Memória</td><td>8 GB</td><td>16 GB ou mais</td></tr>
+<tr><td>Disco</td><td>60 GB</td><td>120 GB ou mais</td></tr>
+<tr><td>Pendrive</td><td>16 GB</td><td>32 GB, USB 3.0</td></tr>
+<tr><td>Processador</td><td>64 bits, 4 núcleos</td><td>8 núcleos</td></tr></table>
+</section>
+<section id="baixar">
+<h2>Baixe e teste</h2>
+<a class="btn" href="https://drive.google.com/file/d/1j94HcoUMox4aWkYO5VO3ajSASpYbiCYE/view?usp=sharing">⬇ Baixar PaduaOS 2.2 BETA (cerca de 9,4 GB)</a>
+<p style="margin-top:14px">Código de conferência (SHA256)</p>
+<code>82de3189e3f8a35c3692529d8e0ddcde9d56769bfbe317e1f958ab291615fc23</code>
+<div class="grid">
+<div class="card"><h3>1. Baixe</h3><p>Faça o download da ISO.</p></div>
+<div class="card"><h3>2. Grave</h3><p>Use <a href="https://rufus.ie">Rufus</a> ou <a href="https://etcher.balena.io">balenaEtcher</a> em um pendrive de 16 GB ou mais.</p></div>
+<div class="card"><h3>3. Ligue</h3><p>Inicie pelo pendrive e escolha experimentar ou instalar.</p></div>
+</div>
+<small>A gravação apaga o pendrive: copie antes o que quiser guardar. Se o computador não iniciar por ele, desative o Secure Boot. Versão BETA: valide antes de usar em produção.</small>
+<a class="btn alt" href="https://github.com/regispadua/PaduaOS">Ver o projeto no GitHub</a>
+</section>
+</main>
+<footer>
+<small><b>Uso responsável:</b> utilize as ferramentas de segurança somente em sistemas próprios ou com autorização formal por escrito.</small>
+<small>Cada programa mantém sua própria licença e marca. A ISO é composta majoritariamente por software livre e inclui firmware proprietário redistribuível, para o funcionamento do hardware; Open WebUI e OpenBot são opcionais e têm licenças próprias (OpenBot: uso não comercial). PaduaOS é um projeto independente, sem vínculo com OffSec, Kali Linux, Debian, Ollama, Open WebUI ou OpenBot.</small>
+</footer>
+</body>
+</html>
