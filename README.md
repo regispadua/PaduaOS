@@ -158,6 +158,7 @@ Linux 7.3 · KDE Plasma 6.7 · Firefox ESR · Instalador Calamares · Base Kali 
 | Disco | 60 GB | 120 GB ou mais |
 | Pendrive | 16 GB | 32 GB, USB 3.0 |
 | Processador | 64 bits, 4 núcleos | 8 núcleos |
+| Placa de vídeo | Vídeo integrado do processador | GPU dedicada, para melhor desempenho |
 
 <br>
 
