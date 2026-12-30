@@ -174,6 +174,13 @@ Linux 7.3 · KDE Plasma 6.7 · Firefox ESR · Instalador Calamares · Base Kali 
 Modo Live: usuário <b>paduaos</b>, senha <b>paduaos</b>.<br>
 Por padrão, o Ollama e o Open WebUI aceitam acesso somente do próprio computador, e o Open WebUI exige login.
 
+**Antes de usar, três cuidados**
+
+A senha para testar pelo pendrive é conhecida por todos: não guarde nada importante nesse modo.<br>
+O sistema não vem com a barreira de proteção contra acessos da rede (firewall) ativada: evite redes públicas, como as de cafés e aeroportos.<br>
+O programa que reconhece pessoas e veículos (YOLO) envia ao fabricante informações sobre o uso. Para desligar, digite no terminal do YOLO:<br>
+`yolo settings sync=False`
+
 <sub>A gravação apaga o pendrive: copie antes o que quiser guardar. Se o computador não iniciar por ele, desative o Secure Boot.<br>
 Versão BETA: valide antes de usar em produção.</sub>
 
