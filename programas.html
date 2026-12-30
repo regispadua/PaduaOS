@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programas do PaduaOS e sites oficiais</title>
+<meta name="description" content="Lista dos principais programas do PaduaOS, por categoria, com o link do site oficial de cada projeto.">
+<link rel="canonical" href="https://regispadua.github.io/PaduaOS/programas.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="PaduaOS">
+<meta property="og:title" content="Programas do PaduaOS e sites oficiais">
+<meta property="og:description" content="Lista dos principais programas do PaduaOS, por categoria, com o link do site oficial de cada projeto.">
+<meta property="og:url" content="https://regispadua.github.io/PaduaOS/programas.html">
+<meta property="og:image" content="https://regispadua.github.io/PaduaOS/assets/telas/area-de-trabalho.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.png">
+<style>
+:root{--bg:#06101c;--card:#0d1b2c;--line:#1b3350;--txt:#e6f0fa;--mut:#9db3ca;--ac:#22d3ee}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:17px/1.6 "Segoe UI",system-ui,Arial,sans-serif;text-align:center}
+a{color:var(--ac)}img,video{max-width:100%;display:block;margin:0 auto;border-radius:14px}
+nav{position:sticky;top:0;z-index:9;background:rgba(6,16,28,.92);border-bottom:1px solid var(--line);padding:12px}
+nav a{margin:0 12px;text-decoration:none;color:var(--txt);white-space:nowrap}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}section{padding:64px 0}
+header{padding:56px 0;background:radial-gradient(ellipse at 50% 0,#0e3350,transparent 70%)}
+h1{font-size:clamp(34px,7vw,62px);line-height:1.1;margin:12px 0}h2{font-size:clamp(26px,4.5vw,38px);margin-bottom:12px}h3{margin:0 0 8px}
+p{color:var(--mut);max-width:720px;margin:0 auto 18px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:3px 14px;margin:4px;font-size:14px}
+.btn{display:inline-block;background:var(--ac);color:#04121f;font-weight:700;text-decoration:none;padding:15px 34px;border-radius:40px;margin:14px 6px}
+.btn.alt{background:none;color:var(--txt);border:1px solid var(--line)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:28px}
+.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card p{margin:0}.ico{font-size:34px}figure figcaption{color:var(--mut);font-size:15px;margin-top:8px}
+.shot{border:1px solid var(--line)}
+table{width:100%;max-width:760px;margin:24px auto;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:10px}
+code{display:inline-block;word-break:break-all;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+small{color:var(--mut);display:block;max-width:760px;margin:14px auto}
+footer{border-top:1px solid var(--line);padding:36px 20px}
+.car{position:relative;max-width:900px;margin:24px auto 0}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;scroll-snap-align:center;padding:0 2px}
+.track img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#000}
+.arr{position:absolute;top:calc(50% - 40px);width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(6,16,28,.8);color:var(--txt);font-size:20px;cursor:pointer}
+.arr.prev{left:10px}.arr.next{right:10px}.arr:hover{background:var(--ac);color:#04121f}
+.dots button{width:11px;height:11px;margin:12px 5px;border:0;border-radius:50%;background:var(--line);cursor:pointer}
+.dots button.on{background:var(--ac)}
+.doc{text-align:left}.doc p{margin:0 0 10px}.doc ol,.doc ul{margin:0 0 12px 20px;color:var(--mut)}
+.four{grid-template-columns:repeat(4,1fr);gap:14px}.four .card{display:flex;flex-direction:column;padding:18px;font-size:15px}.four .card a{margin-top:auto}
+@media(max-width:900px){.four{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.four{grid-template-columns:1fr}}
+nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
+</style>
+</head>
+<body>
+<nav><a href="./">Início</a><a href="programas.html"><b>Programas</b></a><a href="./#requisitos">Requisitos</a><a href="./#baixar">Baixar</a></nav>
+<header><div class="w"><h1>Programas do PaduaOS</h1><p>O PaduaOS não foi criado do zero: ele reúne, sobre a base Debian e Kali, projetos mantidos por outras equipes e comunidades. Aqui estão os principais, com o site oficial de cada um.</p></div></header>
+<main class="w">
+<section style="padding:28px 0"><h2>Inteligência artificial</h2><div class="grid"><div class="card"><h3><a href="https://ollama.com" rel="noopener">Ollama</a></h3><p>Roda modelos de linguagem no próprio computador</p></div><div class="card"><h3><a href="https://openwebui.com" rel="noopener">Open WebUI</a></h3><p>Tela de conversa com os modelos (opcional, instalado por atalho com internet)</p></div><div class="card"><h3><a href="https://github.com/openbot-hub/openbot" rel="noopener">OpenBot</a></h3><p>Agentes de IA (opcional, instalado por atalho com internet)</p></div></div></section>
+<section style="padding:28px 0"><h2>Visão, vídeo e áudio</h2><div class="grid"><div class="card"><h3><a href="https://docs.ultralytics.com" rel="noopener">Ultralytics YOLO</a></h3><p>Detecta pessoas, veículos e objetos</p></div><div class="card"><h3><a href="https://pytorch.org" rel="noopener">PyTorch</a></h3><p>Base para treinar e executar modelos de IA</p></div><div class="card"><h3><a href="https://opencv.org" rel="noopener">OpenCV</a></h3><p>Tratamento de imagem e vídeo</p></div><div class="card"><h3><a href="https://github.com/roboflow/supervision" rel="noopener">Supervision</a></h3><p>Desenha e conta as detecções</p></div><div class="card"><h3><a href="https://github.com/SYSTRAN/faster-whisper" rel="noopener">faster-whisper</a></h3><p>Transforma fala em texto</p></div><div class="card"><h3><a href="https://jupyter.org" rel="noopener">JupyterLab</a></h3><p>Cadernos para programar e analisar dados</p></div><div class="card"><h3><a href="https://ffmpeg.org" rel="noopener">FFmpeg</a></h3><p>Converte e edita vídeo e áudio</p></div><div class="card"><h3><a href="https://www.videolan.org/vlc/" rel="noopener">VLC</a></h3><p>Reprodutor de mídia</p></div><div class="card"><h3><a href="https://www.audacityteam.org" rel="noopener">Audacity</a></h3><p>Editor de áudio</p></div><div class="card"><h3><a href="https://sourceforge.net/projects/sox/" rel="noopener">SoX</a></h3><p>Processa áudio pelo terminal</p></div><div class="card"><h3><a href="https://guvcview.sourceforge.net" rel="noopener">Guvcview</a></h3><p>Captura pela webcam</p></div></div></section>
+<section style="padding:28px 0"><h2>Cibersegurança: reconhecimento e web</h2><div class="grid"><div class="card"><h3><a href="https://nmap.org" rel="noopener">Nmap</a></h3><p>Mapeia redes e portas</p></div><div class="card"><h3><a href="https://github.com/laramies/theHarvester" rel="noopener">theHarvester</a></h3><p>Coleta informações públicas sobre um domínio</p></div><div class="card"><h3><a href="https://github.com/lanmaster53/recon-ng" rel="noopener">Recon-ng</a></h3><p>Reconhecimento em fontes abertas</p></div><div class="card"><h3><a href="https://github.com/owasp-amass/amass" rel="noopener">Amass</a></h3><p>Descobre subdomínios e ativos expostos</p></div><div class="card"><h3><a href="https://sqlmap.org" rel="noopener">sqlmap</a></h3><p>Testa injeção de SQL</p></div><div class="card"><h3><a href="https://github.com/ffuf/ffuf" rel="noopener">ffuf</a></h3><p>Procura páginas e parâmetros escondidos</p></div><div class="card"><h3><a href="https://github.com/epi052/feroxbuster" rel="noopener">Feroxbuster</a></h3><p>Procura diretórios em sites</p></div><div class="card"><h3><a href="https://github.com/projectdiscovery/nuclei" rel="noopener">Nuclei</a></h3><p>Verifica vulnerabilidades conhecidas</p></div></div></section>
+<section style="padding:28px 0"><h2>Cibersegurança: exploração e senhas</h2><div class="grid"><div class="card"><h3><a href="https://www.metasploit.com" rel="noopener">Metasploit Framework</a></h3><p>Testes de invasão autorizados</p></div><div class="card"><h3><a href="https://github.com/trustedsec/social-engineer-toolkit" rel="noopener">SET</a></h3><p>Simulações de engenharia social</p></div><div class="card"><h3><a href="https://www.netexec.wiki" rel="noopener">NetExec</a></h3><p>Avalia redes Windows e Active Directory</p></div><div class="card"><h3><a href="https://github.com/Hackplayers/evil-winrm" rel="noopener">Evil-WinRM</a></h3><p>Acesso remoto a Windows em testes</p></div><div class="card"><h3><a href="https://github.com/fortra/impacket" rel="noopener">Impacket</a></h3><p>Protocolos de rede do Windows em Python</p></div><div class="card"><h3><a href="https://github.com/BC-SECURITY/Empire" rel="noopener">PowerShell Empire</a></h3><p>Simulação de pós-exploração</p></div><div class="card"><h3><a href="https://www.openwall.com/john/" rel="noopener">John the Ripper</a></h3><p>Auditoria de senhas</p></div><div class="card"><h3><a href="https://hashcat.net/hashcat/" rel="noopener">Hashcat</a></h3><p>Auditoria de senhas com placa de vídeo ou processador</p></div><div class="card"><h3><a href="https://github.com/vanhauser-thc/thc-hydra" rel="noopener">Hydra</a></h3><p>Testa senhas em serviços de rede</p></div></div></section>
+<section style="padding:28px 0"><h2>Redes, Wi-Fi e perícia</h2><div class="grid"><div class="card"><h3><a href="https://www.wireshark.org" rel="noopener">Wireshark</a></h3><p>Analisa o tráfego da rede</p></div><div class="card"><h3><a href="https://www.aircrack-ng.org" rel="noopener">Aircrack-ng</a></h3><p>Auditoria de redes Wi-Fi</p></div><div class="card"><h3><a href="https://www.kismetwireless.net" rel="noopener">Kismet</a></h3><p>Detecta redes e dispositivos sem fio</p></div><div class="card"><h3><a href="https://www.ettercap-project.org" rel="noopener">Ettercap</a></h3><p>Testes de interceptação em rede local</p></div><div class="card"><h3><a href="https://github.com/lgandx/Responder" rel="noopener">Responder</a></h3><p>Testa protocolos de resolução de nomes</p></div><div class="card"><h3><a href="https://www.autopsy.com" rel="noopener">Autopsy</a></h3><p>Perícia em discos</p></div><div class="card"><h3><a href="https://www.sleuthkit.org" rel="noopener">The Sleuth Kit</a></h3><p>Análise de sistemas de arquivos</p></div><div class="card"><h3><a href="https://github.com/ReFirmLabs/binwalk" rel="noopener">Binwalk</a></h3><p>Inspeciona firmware</p></div><div class="card"><h3><a href="https://rada.re" rel="noopener">Radare2</a></h3><p>Engenharia reversa</p></div></div></section>
+<section style="padding:28px 0"><h2>Base do sistema</h2><div class="grid"><div class="card"><h3><a href="https://www.debian.org" rel="noopener">Debian</a></h3><p>Base do sistema</p></div><div class="card"><h3><a href="https://www.kali.org" rel="noopener">Kali Linux</a></h3><p>Repositório das ferramentas de segurança</p></div><div class="card"><h3><a href="https://kde.org/plasma-desktop/" rel="noopener">KDE Plasma</a></h3><p>Área de trabalho</p></div><div class="card"><h3><a href="https://www.mozilla.org/firefox/enterprise/" rel="noopener">Firefox ESR</a></h3><p>Navegador</p></div><div class="card"><h3><a href="https://calamares.io" rel="noopener">Calamares</a></h3><p>Instalador</p></div><div class="card"><h3><a href="https://github.com/aristocratos/btop" rel="noopener">btop</a></h3><p>Monitor do sistema</p></div></div></section>
+</main>
+<footer>
+<small><b>Uso responsável:</b> utilize as ferramentas de segurança somente em sistemas próprios ou com autorização formal por escrito.</small>
+<small>Cada programa mantém sua própria licença e marca. A ISO é composta majoritariamente por software livre e inclui firmware proprietário redistribuível, para o funcionamento do hardware; Open WebUI e OpenBot são opcionais e têm licenças próprias (OpenBot: uso não comercial). A detecção usa o Ultralytics YOLO, sob licença AGPL-3.0. <a href="https://github.com/regispadua/PaduaOS/blob/main/THIRD-PARTY-NOTICES.md">Licenças e código-fonte</a>. PaduaOS é um projeto independente, sem vínculo com OffSec, Kali Linux, Debian, Ollama, Open WebUI ou OpenBot.</small>
+</footer>
+</body>
+</html>

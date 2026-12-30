@@ -181,6 +181,11 @@ O sistema não vem com a barreira de proteção contra acessos da rede (firewall
 O programa que reconhece pessoas e veículos (YOLO) envia ao fabricante informações sobre o uso. Para desligar, digite no terminal do YOLO:<br>
 `yolo settings sync=False`
 
+**Instalou no computador? Libere as atualizações**
+
+Depois da instalação, o núcleo do sistema (kernel) fica travado e não recebe correções de segurança. Para liberar, abra o terminal, cole o comando abaixo, tecle Enter e digite a sua senha:<br>
+`apt-mark showhold | xargs -r sudo apt-mark unhold`
+
 <sub>A gravação apaga o pendrive: copie antes o que quiser guardar. Se o computador não iniciar por ele, desative o Secure Boot.<br>
 Versão BETA: valide antes de usar em produção.</sub>
 

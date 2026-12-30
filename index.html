@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PaduaOS IA &amp; Security: Linux livre para IA e cibersegurança</title>
-<meta name="description" content="Distribuição Linux gratuita em português com IA local, visão computacional e cibersegurança.">
-<meta property="og:title" content="PaduaOS IA &amp; Security">
-<meta property="og:description" content="Analise imagem e voz no seu próprio computador.">
+<title>PaduaOS: distribuição Linux livre para IA e cibersegurança</title>
+<meta name="description" content="Linux gratuito em português com IA local (Ollama), detecção com YOLO, ferramentas de cibersegurança e modelos de LGPD. Baixe a ISO e teste pelo pendrive.">
+<link rel="canonical" href="https://regispadua.github.io/PaduaOS/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="PaduaOS">
+<meta property="og:title" content="PaduaOS: distribuição Linux livre para IA e cibersegurança">
+<meta property="og:description" content="Linux gratuito em português com IA local (Ollama), detecção com YOLO, ferramentas de cibersegurança e modelos de LGPD. Baixe a ISO e teste pelo pendrive.">
+<meta property="og:url" content="https://regispadua.github.io/PaduaOS/">
 <meta property="og:image" content="https://regispadua.github.io/PaduaOS/assets/telas/area-de-trabalho.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.png">
 <style>
 :root{--bg:#06101c;--card:#0d1b2c;--line:#1b3350;--txt:#e6f0fa;--mut:#9db3ca;--ac:#22d3ee}
@@ -46,9 +53,10 @@ footer{border-top:1px solid var(--line);padding:36px 20px}
 @media(max-width:900px){.four{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.four{grid-template-columns:1fr}}
 nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PaduaOS IA & Security", "operatingSystem": "Linux", "applicationCategory": "OperatingSystem", "softwareVersion": "2.2 BETA", "inLanguage": "pt-BR", "url": "https://regispadua.github.io/PaduaOS/", "description": "Linux gratuito em português com IA local (Ollama), detecção com YOLO, ferramentas de cibersegurança e modelos de LGPD. Baixe a ISO e teste pelo pendrive.", "image": "https://regispadua.github.io/PaduaOS/assets/telas/area-de-trabalho.jpg", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
 </head>
 <body>
-<nav><a href="#videos">Vídeos</a><a href="#telas">Telas</a><a href="#lgpd">LGPD</a><a href="#dentro">O que vem dentro</a><a href="#requisitos">Requisitos</a><a href="#baixar"><b>Baixar</b></a></nav>
+<nav><a href="#videos">Vídeos</a><a href="#telas">Telas</a><a href="#lgpd">LGPD</a><a href="#dentro">O que vem dentro</a><a href="programas.html">Programas</a><a href="#requisitos">Requisitos</a><a href="#baixar"><b>Baixar</b></a></nav>
 <header><div class="w">
 <img src="assets/logo.png" width="150" alt="Logo PaduaOS">
 <h1>PaduaOS IA &amp; Security</h1>
@@ -125,6 +133,7 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 <tr><td>Senhas</td><td>John the Ripper, Hashcat, Hydra</td></tr>
 <tr><td>Redes e Wi-Fi</td><td>Wireshark, Aircrack-ng, Kismet, Ettercap, Responder</td></tr>
 <tr><td>Forense</td><td>Autopsy, Sleuth Kit, Binwalk, Radare2</td></tr></table>
+<a class="btn alt" href="programas.html">Ver todos os programas e sites oficiais</a>
 </section>
 <section id="requisitos">
 <h2>Requisitos</h2>
@@ -146,6 +155,7 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 </div>
 <p style="margin-top:22px">Modo Live: usuário <b>paduaos</b>, senha <b>paduaos</b>.<br>Por padrão, o Ollama e o Open WebUI aceitam acesso somente do próprio computador, e o Open WebUI exige login.</p>
 <div class="card" style="max-width:760px;margin:22px auto"><h3>Antes de usar, três cuidados</h3><p>A senha para testar pelo pendrive é conhecida por todos: não guarde nada importante nesse modo.</p><p style="margin-top:10px">O sistema não vem com a barreira de proteção contra acessos da rede (firewall) ativada: evite redes públicas, como as de cafés e aeroportos.</p><p style="margin-top:10px">O programa que reconhece pessoas e veículos (YOLO) envia ao fabricante informações sobre o uso. Para desligar, digite no terminal do YOLO:</p><code style="margin-top:8px">yolo settings sync=False</code></div>
+<div class="card" style="max-width:760px;margin:22px auto"><h3>Instalou no computador? Libere as atualizações</h3><p>Depois da instalação, o núcleo do sistema (kernel) fica travado e não recebe correções de segurança. Para liberar, abra o terminal, cole o comando abaixo, tecle Enter e digite a sua senha:</p><code style="margin-top:8px">apt-mark showhold | xargs -r sudo apt-mark unhold</code></div>
 <small>A gravação apaga o pendrive: copie antes o que quiser guardar. Se o computador não iniciar por ele, desative o Secure Boot. Versão BETA: valide antes de usar em produção.</small>
 <a class="btn alt" href="https://github.com/regispadua/PaduaOS">Ver o projeto no GitHub</a>
 </section>
