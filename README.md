@@ -59,9 +59,9 @@
 
 ![Área de trabalho do PaduaOS](assets/telas/area-de-trabalho.jpg)
 
-| Chat com IA local (Open WebUI) | Monitor do sistema (btop) |
+| Tela de inicialização | Monitor do sistema (btop) |
 |---|---|
-| ![Chat local](assets/telas/chat-local.jpg) | ![btop](assets/telas/monitor-btop.jpg) |
+| ![Tela de inicialização](assets/telas/inicializacao.jpg) | ![btop](assets/telas/monitor-btop.jpg) |
 
 | Kit LGPD | Instalador gráfico |
 |---|---|
@@ -71,7 +71,7 @@
 |---|---|
 | ![Menu de inicialização](assets/telas/menu-de-boot.jpg) | ![Menu de aplicativos](assets/telas/menu-de-aplicativos.jpg) |
 
-<sub>Capturas da versão 2.1, feitas em máquina virtual.</sub>
+<sub>Capturas da versão 2.2 BETA, feitas em máquina virtual.</sub>
 
 ## O que vem pronto
 
