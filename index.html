@@ -32,6 +32,15 @@ table{width:100%;max-width:760px;margin:24px auto;border-collapse:collapse}td,th
 code{display:inline-block;word-break:break-all;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
 small{color:var(--mut);display:block;max-width:760px;margin:14px auto}
 footer{border-top:1px solid var(--line);padding:36px 20px}
+.car{position:relative;max-width:900px;margin:24px auto 0}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;scroll-snap-align:center;padding:0 2px}
+.track img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#000}
+.arr{position:absolute;top:calc(50% - 40px);width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(6,16,28,.8);color:var(--txt);font-size:20px;cursor:pointer}
+.arr.prev{left:10px}.arr.next{right:10px}.arr:hover{background:var(--ac);color:#04121f}
+.dots button{width:11px;height:11px;margin:12px 5px;border:0;border-radius:50%;background:var(--line);cursor:pointer}
+.dots button.on{background:var(--ac)}
 </style>
 </head>
 <body>
@@ -68,14 +77,20 @@ footer{border-top:1px solid var(--line);padding:36px 20px}
 <section id="telas">
 <h2>Conheça o sistema</h2>
 <p>Identidade própria, do primeiro segundo ao uso diário.</p>
-<div class="grid two">
-<figure><img class="shot" loading="lazy" src="assets/telas/menu-de-boot.jpg" alt="Menu de inicialização"><figcaption>Menu de inicialização</figcaption></figure>
-<figure><img class="shot" loading="lazy" src="assets/telas/inicializacao.jpg" alt="Tela de abertura"><figcaption>Tela de abertura</figcaption></figure>
-<figure><img class="shot" loading="lazy" src="assets/telas/instalador.jpg" alt="Instalador"><figcaption>Instalador em português</figcaption></figure>
-<figure><img class="shot" loading="lazy" src="assets/telas/menu-de-aplicativos.jpg" alt="Menu de aplicativos"><figcaption>Menu de aplicativos</figcaption></figure>
-<figure><img class="shot" loading="lazy" src="assets/telas/monitor-btop.jpg" alt="Monitor do sistema"><figcaption>Monitor do sistema</figcaption></figure>
-<figure><img class="shot" loading="lazy" src="assets/telas/kit-lgpd.jpg" alt="Kit LGPD"><figcaption>Kit LGPD: modelos para validar com o seu jurídico</figcaption></figure>
+<div class="car">
+<div class="track" tabindex="0" aria-label="Telas do PaduaOS">
+<figure><img class="shot" src="assets/telas/area-de-trabalho.jpg" alt="Área de trabalho"><figcaption>Área de trabalho</figcaption></figure>
+<figure><img class="shot" src="assets/telas/menu-de-boot.jpg" alt="Menu de inicialização"><figcaption>Menu de inicialização</figcaption></figure>
+<figure><img class="shot" src="assets/telas/inicializacao.jpg" alt="Tela de abertura"><figcaption>Tela de abertura</figcaption></figure>
+<figure><img class="shot" src="assets/telas/instalador.jpg" alt="Instalador"><figcaption>Instalador em português</figcaption></figure>
+<figure><img class="shot" src="assets/telas/menu-de-aplicativos.jpg" alt="Menu de aplicativos"><figcaption>Menu de aplicativos</figcaption></figure>
+<figure><img class="shot" src="assets/telas/monitor-btop.jpg" alt="Monitor do sistema"><figcaption>Monitor do sistema</figcaption></figure>
+<figure><img class="shot" src="assets/telas/kit-lgpd.jpg" alt="Kit LGPD"><figcaption>Kit LGPD: modelos para validar com o seu jurídico</figcaption></figure>
 </div>
+<button class="arr prev" type="button" aria-label="Foto anterior">&#10094;</button>
+<button class="arr next" type="button" aria-label="Próxima foto">&#10095;</button>
+</div>
+<div class="dots"></div>
 </section>
 <section id="dentro">
 <h2>O que vem dentro</h2>
@@ -119,5 +134,21 @@ footer{border-top:1px solid var(--line);padding:36px 20px}
 <small><b>Uso responsável:</b> utilize as ferramentas de segurança somente em sistemas próprios ou com autorização formal por escrito.</small>
 <small>Cada programa mantém sua própria licença e marca. A ISO é composta majoritariamente por software livre e inclui firmware proprietário redistribuível, para o funcionamento do hardware; Open WebUI e OpenBot são opcionais e têm licenças próprias (OpenBot: uso não comercial). PaduaOS é um projeto independente, sem vínculo com OffSec, Kali Linux, Debian, Ollama, Open WebUI ou OpenBot.</small>
 </footer>
+<script>
+(()=>{const t=document.querySelector('.track'),d=document.querySelector('.dots'),n=t.children.length;
+let i=0,hold=false;
+const go=k=>{i=(k+n)%n;t.scrollTo({left:i*t.clientWidth,behavior:'smooth'});mark()};
+const mark=()=>[...d.children].forEach((b,k)=>b.classList.toggle('on',k===i));
+for(let k=0;k<n;k++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Foto '+(k+1));b.onclick=()=>go(k);d.appendChild(b)}
+document.querySelector('.prev').onclick=()=>go(i-1);
+document.querySelector('.next').onclick=()=>go(i+1);
+t.onkeydown=e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(i-1)}if(e.key==='ArrowRight'){e.preventDefault();go(i+1)}};
+let s;t.addEventListener('scroll',()=>{clearTimeout(s);s=setTimeout(()=>{i=Math.round(t.scrollLeft/t.clientWidth);mark()},120)});
+const box=document.getElementById('telas');
+['mouseenter','touchstart','focusin'].forEach(e=>box.addEventListener(e,()=>hold=true,{passive:true}));
+['mouseleave','focusout','touchend'].forEach(e=>box.addEventListener(e,()=>hold=false));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const r=t.getBoundingClientRect();if(!hold&&r.top<innerHeight&&r.bottom>0)go(i+1)},5000);
+mark()})();
+</script>
 </body>
 </html>
