@@ -41,10 +41,11 @@ footer{border-top:1px solid var(--line);padding:36px 20px}
 .arr.prev{left:10px}.arr.next{right:10px}.arr:hover{background:var(--ac);color:#04121f}
 .dots button{width:11px;height:11px;margin:12px 5px;border:0;border-radius:50%;background:var(--line);cursor:pointer}
 .dots button.on{background:var(--ac)}
+.doc{text-align:left}.doc p{margin:0 0 10px}.doc ol,.doc ul{margin:0 0 12px 20px;color:var(--mut)}
 </style>
 </head>
 <body>
-<nav><a href="#videos">Vídeos</a><a href="#telas">Telas</a><a href="#dentro">O que vem dentro</a><a href="#requisitos">Requisitos</a><a href="#baixar"><b>Baixar</b></a></nav>
+<nav><a href="#videos">Vídeos</a><a href="#telas">Telas</a><a href="#lgpd">LGPD</a><a href="#dentro">O que vem dentro</a><a href="#requisitos">Requisitos</a><a href="#baixar"><b>Baixar</b></a></nav>
 <header><div class="w">
 <img src="assets/logo.png" width="150" alt="Logo PaduaOS">
 <h1>PaduaOS IA &amp; Security</h1>
@@ -91,6 +92,17 @@ footer{border-top:1px solid var(--line);padding:36px 20px}
 <button class="arr next" type="button" aria-label="Próxima foto">&#10095;</button>
 </div>
 <div class="dots"></div>
+</section>
+<section id="lgpd">
+<h2>Kit LGPD incluído</h2>
+<p>Modelos de apoio para quem trata imagem e voz. Veja um trecho de cada documento que acompanha o sistema.</p>
+<div class="grid two">
+<div class="card doc"><h3>Guia: leia primeiro</h3><p><b>Antes de gravar</b></p><ol><li>Defina a finalidade e a base legal.</li><li>Avise as pessoas (aviso de privacidade).</li><li>Colete apenas o necessário e defina o prazo de descarte.</li><li>Anonimize e restrinja o acesso.</li><li>Avalie a necessidade de relatório de impacto (RIPD).</li></ol><p><b>Atenção:</b> biometria é dado sensível. Vale o art. 11, que não admite legítimo interesse.</p><a href="https://github.com/regispadua/PaduaOS/blob/main/build/kali-overlay/includes.chroot/usr/share/paduaos/lgpd/1-leia-primeiro.md">Ver documento completo</a></div>
+<div class="card doc"><h3>Aviso de gravação</h3><p>Este local/projeto capta <b>imagem e voz</b>.</p><ul><li>Responsável (controlador): [nome]</li><li>Finalidade: [descrever]</li><li>Base legal: [artigo da LGPD]</li><li>Prazo de guarda: [prazo]</li></ul><a href="https://github.com/regispadua/PaduaOS/blob/main/build/kali-overlay/includes.chroot/usr/share/paduaos/lgpd/2-aviso-de-privacidade.md">Ver documento completo</a></div>
+<div class="card doc"><h3>Termo de consentimento</h3><p>Eu, [nome], autorizo [controlador] a captar e tratar minha imagem e voz para [finalidade específica], por [prazo].</p><p>Posso revogar este consentimento a qualquer momento pelo contato [canal], sem prejuízo ao tratamento já realizado.</p><a href="https://github.com/regispadua/PaduaOS/blob/main/build/kali-overlay/includes.chroot/usr/share/paduaos/lgpd/3-termo-de-consentimento.md">Ver documento completo</a></div>
+<div class="card doc"><h3>Registro de tratamento</h3><p>Planilha (CSV) com as colunas:</p><ul><li>Projeto, finalidade, dados e titulares</li><li>Base legal, armazenamento e acesso</li><li>Prazo e compartilhamento</li><li>Medidas de segurança</li></ul><a href="https://github.com/regispadua/PaduaOS/blob/main/build/kali-overlay/includes.chroot/usr/share/paduaos/lgpd/4-registro-de-tratamento.csv">Ver documento completo</a></div>
+</div>
+<small>Valide os modelos com o jurídico ou o encarregado (DPO) antes do uso.</small>
 </section>
 <section id="dentro">
 <h2>O que vem dentro</h2>
