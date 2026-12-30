@@ -3,8 +3,12 @@ set -euo pipefail
 SRC=/opt/kali-live
 DST="${PADUAOS_DIR:-$HOME/paduaos-kali-build}"
 if [ ! -d "$DST/.git" ]; then
-  rm -rf "$DST"
-  cp -a "$SRC" "$DST"
+  if [ -e "$DST" ] && { [ ! -d "$DST" ] || [ -n "$(ls -A "$DST")" ]; }; then
+    echo "ERRO: $DST ja existe e nao e um projeto de build. Nada foi apagado." >&2
+    exit 1
+  fi
+  mkdir -p "$DST"
+  cp -a "$SRC/." "$DST/"
 fi
 cd "$DST"
 # Host keyring + debian-cd symlink required by Kali auto/config
