@@ -56,7 +56,7 @@ O PaduaOS é uma **distribuição Linux** em português que reúne inteligência
 
 <br>
 
-### Anonimização de vídeo
+### Desfoque de pessoas, com revisão obrigatória
 
 <a href="assets/videos/anonimizado.mp4"><img src="assets/videos/anonimizacao.gif" width="800" alt="Original à esquerda e anonimizado à direita"></a>
 
