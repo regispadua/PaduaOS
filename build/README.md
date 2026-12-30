@@ -24,4 +24,4 @@ A ISO sai em `~/paduaos-kali-build/output` (mude a pasta com `PADUAOS_DIR`).
 
 ## Versões
 
-Os ambientes Python de IA e visão têm versões fixadas; os pacotes do Kali vêm na versão mais recente do repositório no momento da geração.
+Os ambientes Python de IA e visão incluídos na ISO têm versões fixadas; os pacotes do Kali vêm na versão mais recente do repositório no momento da geração.
