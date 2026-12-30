@@ -1,159 +1,192 @@
-<p align="center">
-  <img src="assets/logo.png" width="180" alt="Logo PaduaOS">
-</p>
+<div align="center">
 
-<h1 align="center">PaduaOS IA &amp; Security</h1>
+<img src="assets/logo.png" width="170" alt="Logo PaduaOS">
 
-<p align="center"><b>🧪 Versão 2.2 BETA:</b> em fase de testes. Não use em produção sem validar.</p>
+# PaduaOS IA &amp; Security
 
-<h2 align="center">A sua IA. O seu laboratório de segurança. No seu pendrive.</h2>
+### Linux livre e gratuito para quem cria com Inteligência Artificial e protege o que cria
 
-<p align="center"><b>Ligue o computador e comece.</b> Inteligência artificial local, visão computacional e cibersegurança em um único Linux, gratuito e em português.</p>
+<a href="LICENSE"><img alt="Licença GPL-3.0" src="https://img.shields.io/badge/projeto%20livre-GPL--3.0-2563eb?style=for-the-badge"></a>
+<img alt="Gratuito" src="https://img.shields.io/badge/uso-gratuito-16a34a?style=for-the-badge">
+<img alt="Versão 2.2 BETA" src="https://img.shields.io/badge/vers%C3%A3o-2.2%20BETA-f97316?style=for-the-badge">
+<img alt="64 bits" src="https://img.shields.io/badge/pc-64%20bits-475569?style=for-the-badge">
 
-<p align="center"><b>🚀 Nova versão 2.2 BETA</b></p>
+<br><br>
 
-<p align="center">
-  <a href="LICENSE"><img alt="Licença GPL-3.0" src="https://img.shields.io/badge/licen%C3%A7a-GPL--3.0-blue"></a>
-  <img alt="Preço" src="https://img.shields.io/badge/pre%C3%A7o-gratuito-16a34a">
-  <img alt="Base" src="https://img.shields.io/badge/base-Kali%20Rolling-1f6feb">
-  <img alt="Desktop" src="https://img.shields.io/badge/desktop-KDE%20Plasma%206.7-00b4d8">
-  <img alt="Arquitetura" src="https://img.shields.io/badge/arch-amd64-444">
-  <img alt="Status" src="https://img.shields.io/badge/vers%C3%A3o%202.2-BETA-orange">
-</p>
+<a href="#-baixe-e-teste"><img alt="Baixar o PaduaOS" src="https://img.shields.io/badge/%E2%AC%87%20BAIXAR%20O%20PADUAOS-00b4d8?style=for-the-badge"></a>
 
-<p align="center"><a href="#download-e-instalação"><b>Baixar</b></a> · <a href="#veja-em-ação"><b>Ver em ação</b></a> · <a href="#veja-funcionando"><b>Ver telas</b></a> · <a href="#o-que-vem-pronto"><b>O que vem pronto</b></a></p>
+<a href="#-veja-em-ação">Vídeos</a> · <a href="#-conheça-o-sistema">Telas</a> · <a href="#-o-que-vem-dentro">O que vem dentro</a> · <a href="#-requisitos">Requisitos</a>
 
-![PaduaOS](assets/banner.jpg)
+<br>
 
-## Por que você vai querer testar
+<img src="assets/telas/area-de-trabalho.jpg" width="900" alt="Área de trabalho do PaduaOS">
 
-| 🧠 IA só sua | 👁️ Ela enxerga | 🛡️ Ataque e defesa | ⚖️ Privacidade no DNA |
-|---|---|---|---|
-| Converse com modelos que rodam na sua máquina. Sem mensalidade, e seus dados ficam com você. | Detecte pessoas e veículos em vídeo com YOLO, já instalado. | Nmap, Metasploit, Wireshark e um arsenal pronto para o seu laboratório. | Anonimização de vídeo e kit LGPD para começar certo. |
+</div>
 
-- ⚡ **Sem horas de configuração:** IA e ferramentas esperando por você.
-- 💾 **Experimente sem medo:** rode pelo pendrive sem tocar no disco.
-- 🎯 **Instalou, usou:** assistente gráfico em português.
-- ✨ **Com a cara do PaduaOS:** visual próprio, do boot à área de trabalho.
-- 🧩 **Cresça quando quiser:** Open WebUI e OpenBot a um atalho de distância (requer internet).
+<br>
 
-## Veja em ação
+<div align="center">
 
-### 👁️ Ele conta pessoas e veículos
+## ✨ Um pendrive. Um laboratório completo.
 
-[![Detecção com YOLO](assets/videos/yolo.gif)](assets/videos/yolo-deteccao.mp4)
+O PaduaOS é uma **distribuição Linux** em português que reúne inteligência artificial local, visão computacional e cibersegurança.<br>
+**Ligue pelo pendrive, experimente sem instalar** e, se gostar, instale em poucos cliques.
 
-[▶ Vídeo completo](assets/videos/yolo-deteccao.mp4)
+| 🧠<br>IA na sua máquina | 👁️<br>Visão computacional | 🛡️<br>Cibersegurança | ⚖️<br>Privacidade e LGPD |
+|:---:|:---:|:---:|:---:|
+| Modelos de linguagem rodando<br>no seu computador,<br>sem mensalidade | YOLO para detectar<br>pessoas e veículos<br>em vídeo | Nmap, Metasploit,<br>Wireshark e muito mais<br>para o seu laboratório | Anonimização de vídeo<br>e modelos<br>de base legal |
 
-### 🕶️ E protege a identidade de quem aparece
+</div>
 
-![Original à esquerda, anonimizado à direita](assets/videos/anonimizacao.gif)
+<br>
 
-[▶ Original](assets/videos/original.mp4) · [▶ Anonimizado](assets/videos/anonimizado.mp4)
+<div align="center">
 
-> A anonimização é automática e pode falhar, principalmente com pessoas distantes. Placas de veículos não são desfocadas. Revise o resultado antes de compartilhar.
+## 🎬 Veja em ação
 
-<sub>Cena: [Diagonal Crosswalk Yonge Dundas](https://commons.wikimedia.org/wiki/File:DiagonalCrosswalkYongeDundas.webm), Wikimedia Commons, CC0. Trecho recortado.</sub>
+### Detecção de pessoas e veículos
 
-## Veja funcionando
+<a href="assets/videos/yolo-deteccao.mp4"><img src="assets/videos/yolo.gif" width="800" alt="Detecção de pessoas e veículos com YOLO"></a>
 
-![Área de trabalho do PaduaOS](assets/telas/area-de-trabalho.jpg)
+**[▶ Assistir ao vídeo completo](assets/videos/yolo-deteccao.mp4)**
 
-| Tela de inicialização | Monitor do sistema (btop) |
-|---|---|
-| ![Tela de inicialização](assets/telas/inicializacao.jpg) | ![btop](assets/telas/monitor-btop.jpg) |
+<br>
 
-| Kit LGPD | Instalador gráfico |
-|---|---|
-| ![Kit LGPD](assets/telas/kit-lgpd.jpg) | ![Instalador](assets/telas/instalador.jpg) |
+### Anonimização de vídeo
 
-| Menu de inicialização | Menu de aplicativos |
-|---|---|
-| ![Menu de inicialização](assets/telas/menu-de-boot.jpg) | ![Menu de aplicativos](assets/telas/menu-de-aplicativos.jpg) |
+<a href="assets/videos/anonimizado.mp4"><img src="assets/videos/anonimizacao.gif" width="800" alt="Original à esquerda e anonimizado à direita"></a>
 
-<sub>Capturas da versão 2.2 BETA, feitas em máquina virtual.</sub>
+Original à esquerda, anonimizado à direita
 
-## O que vem pronto
+**[▶ Vídeo original](assets/videos/original.mp4)** &nbsp;·&nbsp; **[▶ Vídeo anonimizado](assets/videos/anonimizado.mp4)**
 
-### Inteligência artificial
+<sub>A detecção automática pode falhar: revise o vídeo antes de compartilhar.<br>
+Cena: <a href="https://commons.wikimedia.org/wiki/File:DiagonalCrosswalkYongeDundas.webm">Diagonal Crosswalk Yonge Dundas</a>, Wikimedia Commons, CC0. Trecho recortado.</sub>
 
-| Software | Para que serve |
-|---|---|
-| [Ollama](https://ollama.com) | Executa modelos de linguagem localmente |
-| [Open WebUI](https://openwebui.com) 0.14.3 | Chat no navegador. Instalado sob demanda, licença própria |
-| [OpenBot](https://openbot.run) | Assistente e agentes. Instalado sob demanda |
-| Python 3.12 + uv | Ambiente isolado do Open WebUI |
-| Configurar IA da PaduaOS | Atalho de configuração inicial |
+</div>
 
-> Os modelos não vêm na ISO. Baixe-os depois de instalar (requer internet e espaço em disco).
+<br>
 
-### Visão computacional (YOLO)
+<div align="center">
 
-| Software | Para que serve |
-|---|---|
-| Ultralytics YOLO + PyTorch (CPU) | Detecção de objetos: treinar e testar |
-| OpenCV e Supervision | Processamento de imagem e vídeo |
-| librosa, sounddevice, faster-whisper | Captura, análise e transcrição de áudio |
-| JupyterLab, ONNX Runtime | Experimentos e exportação de modelos |
-| guvcview, VLC, Audacity, FFmpeg | Câmera, reprodução e edição |
-| Driver NVIDIA e PyTorch CUDA | Fora da imagem (proprietários). Instalação opcional, com internet |
-| btop | Monitor de CPU, memória e processos |
-| Anonimizar vídeo e kit LGPD | Desfoca pessoas e traz modelos de base legal |
+## 🖥️ Conheça o sistema
 
-### Cibersegurança
+### Identidade própria, do primeiro segundo
 
-| Área | Exemplos incluídos |
-|---|---|
+| Menu de inicialização | Tela de abertura |
+|:---:|:---:|
+| <img src="assets/telas/menu-de-boot.jpg" width="420" alt="Menu de inicialização"> | <img src="assets/telas/inicializacao.jpg" width="420" alt="Tela de abertura"> |
+
+### Instale com um assistente em português
+
+<img src="assets/telas/instalador.jpg" width="800" alt="Instalador gráfico">
+
+### Tudo organizado e à mão
+
+| Menu de aplicativos | Monitor do sistema |
+|:---:|:---:|
+| <img src="assets/telas/menu-de-aplicativos.jpg" width="420" alt="Menu de aplicativos"> | <img src="assets/telas/monitor-btop.jpg" width="420" alt="Monitor btop"> |
+
+### Kit LGPD incluído
+
+<img src="assets/telas/kit-lgpd.jpg" width="800" alt="Kit LGPD">
+
+<sub>Aviso de privacidade, termo de consentimento e registro de tratamento. São modelos: valide com o seu jurídico.</sub>
+
+</div>
+
+<br>
+
+<div align="center">
+
+## 📦 O que vem dentro
+
+### 🧠 Inteligência artificial
+
+| Programa | Para que serve |
+|:---:|:---:|
+| [Ollama](https://ollama.com) | Executa modelos de linguagem no seu computador |
+| [Open WebUI](https://openwebui.com) | Chat no navegador, instalado por atalho |
+| [OpenBot](https://openbot.run) | Assistente e agentes, instalado por atalho |
+| Configurar IA da PaduaOS | Primeiros passos em um clique |
+
+<sub>Os modelos e os instaladores por atalho usam a internet.</sub>
+
+### 👁️ Visão, vídeo e áudio
+
+| Programa | Para que serve |
+|:---:|:---:|
+| Ultralytics YOLO e PyTorch | Treinar e testar detecção de objetos |
+| OpenCV e Supervision | Processar imagem e vídeo |
+| faster-whisper, librosa | Transcrever e analisar áudio |
+| JupyterLab e ONNX Runtime | Experimentar e exportar modelos |
+| VLC, Audacity, FFmpeg | Reproduzir e editar |
+
+### 🛡️ Cibersegurança
+
+| Área | Ferramentas |
+|:---:|:---:|
 | Reconhecimento | Nmap, theHarvester, Recon-ng, Amass |
 | Web | sqlmap, ffuf, Feroxbuster, Nuclei |
 | Exploração | Metasploit, SET |
-| Pós-exploração | NetExec, Evil-WinRM, Impacket, Mimikatz, PowerShell Empire |
+| Pós-exploração | NetExec, Evil-WinRM, Impacket, PowerShell Empire |
 | Senhas | John the Ripper, Hashcat, Hydra |
 | Redes e Wi-Fi | Wireshark, Aircrack-ng, Kismet, Ettercap, Responder |
-| Forense e engenharia reversa | Autopsy, Sleuth Kit, Binwalk, Radare2 |
+| Forense | Autopsy, Sleuth Kit, Binwalk, Radare2 |
 
-Permanece o firmware redistribuível, necessário para Wi-Fi e outros componentes. Outras ferramentas do Kali podem ser instaladas depois, pelo gerenciador de pacotes.
+### ⚙️ Base do sistema
 
-### Base do sistema
+Linux 7.3 · KDE Plasma 6.7 · Firefox ESR · Instalador Calamares · Base Kali Rolling / Debian
 
-Kali Linux Rolling · Linux 7.3.7 · KDE Plasma 6.7.4 · Firefox ESR 153 · instalador Calamares
+</div>
 
-## Requisitos
+<br>
+
+<div align="center">
+
+## 💻 Requisitos
 
 | Item | Mínimo | Recomendado |
-|---|---|---|
+|:---:|:---:|:---:|
 | Memória | 8 GB | 16 GB ou mais |
 | Disco | 60 GB | 120 GB ou mais |
-| Pendrive | 16 GB | 32 GB |
-| Processador | 64 bits, 4 núcleos | 8 núcleos, GPU para IA |
+| Pendrive | 16 GB | 32 GB, USB 3.0 |
+| Processador | 64 bits, 4 núcleos | 8 núcleos |
 
-## Download e instalação
+<br>
 
-**PaduaOS 2.2 BETA:** link e código de conferência entram aqui após a validação.
+## 🚀 Baixe e teste
 
-Enquanto isso, a versão anterior continua disponível: [PaduaOS 2.1](https://drive.google.com/file/d/1_8a6P4MMTW5R3jmX2cJiqRfnxG79s1dq/view?usp=sharing) (SHA256 `668160a67a1aa7494e7e13815c3b06e7bd057911464ec6ae4c3bf12b11ece0be`). Na 2.1, confira os repositórios antes de atualizar o sistema instalado.
+<a href="https://drive.google.com/file/d/1j94HcoUMox4aWkYO5VO3ajSASpYbiCYE/view?usp=sharing"><img alt="Baixar PaduaOS 2.2 BETA" src="https://img.shields.io/badge/%E2%AC%87%20Baixar%20PaduaOS%202.2%20BETA-cerca%20de%209%2C4%20GB-00b4d8?style=for-the-badge"></a>
 
-1. Baixe a ISO.
-2. Grave em um pendrive de no mínimo 16 GB.
-3. Ligue o computador pelo pendrive e escolha experimentar ou instalar.
+**Código de conferência (SHA256)**
 
-### Pendrive para instalação
+`82de3189e3f8a35c3692529d8e0ddcde9d56769bfbe317e1f958ab291615fc23`
 
-- **Tamanho mínimo: 16 GB** (a ISO 2.2 tem cerca de 9,4 GB). Recomendado: 32 GB, USB 3.0 ou superior.
-- A gravação **apaga todo o pendrive**. Faça cópia do que precisar antes.
-- Grave o arquivo como imagem, com uma ferramenta como [Rufus](https://rufus.ie) ou [balenaEtcher](https://etcher.balena.io), e não apenas copiando o arquivo.
-- Se o computador não iniciar pelo pendrive, desative o **Secure Boot** na BIOS/UEFI.
+| 1️⃣<br>Baixe | 2️⃣<br>Grave | 3️⃣<br>Ligue |
+|:---:|:---:|:---:|
+| Faça o download da ISO | Use [Rufus](https://rufus.ie) ou [balenaEtcher](https://etcher.balena.io)<br>em um pendrive de 16 GB ou mais | Inicie pelo pendrive e escolha<br>experimentar ou instalar |
 
-## Como a ISO é construída
+<sub>A gravação apaga o pendrive: copie antes o que quiser guardar. Se o computador não iniciar por ele, desative o Secure Boot.<br>
+Versão BETA: valide antes de usar em produção.</sub>
 
-Os scripts e as configurações estão na pasta [build](build).
+</div>
 
-## Uso responsável
+<br>
 
-Use as ferramentas de segurança **somente** em sistemas próprios ou com autorização formal por escrito. O uso indevido é de responsabilidade de quem o pratica.
+<div align="center">
 
-## Créditos e licenças
+## 🤝 Software livre
 
-Os scripts, configurações e textos deste repositório são software livre sob a licença [GPL-3.0](LICENSE).
+Os scripts, as configurações e os textos do projeto são publicados sob a licença **[GPL-3.0](LICENSE)**: use, estude, modifique e compartilhe.<br>
+Veja como a ISO é construída na pasta **[build](build)**.
 
-PaduaOS é um projeto independente, construído sobre o [Kali Linux](https://www.kali.org) e o Debian. Não é afiliado nem endossado por OffSec, Kali Linux, Debian, Ollama, Open WebUI ou OpenBot. Cada software mantém sua própria licença e marca.
+**Gostou? Deixe uma ⭐ e compartilhe.**
+
+</div>
+
+---
+
+<sub><b>Uso responsável:</b> utilize as ferramentas de segurança somente em sistemas próprios ou com autorização formal por escrito.</sub>
+
+<sub><b>Licenças:</b> cada programa mantém sua própria licença e marca. A ISO é composta majoritariamente por software livre e inclui firmware proprietário redistribuível, para o funcionamento do hardware; Open WebUI e OpenBot são opcionais e têm licenças próprias (OpenBot: uso não comercial). PaduaOS é um projeto independente, sem vínculo com OffSec, Kali Linux, Debian, Ollama, Open WebUI ou OpenBot.</sub>
