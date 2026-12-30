@@ -78,7 +78,7 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 <div class="card"><div class="ico">🧠</div><h3>IA na sua máquina</h3><p>Modelos de linguagem rodando no seu computador, sem mensalidade.</p></div>
 <div class="card"><div class="ico">👁️</div><h3>Visão computacional</h3><p>YOLO para detectar pessoas e veículos em vídeo.</p></div>
 <div class="card"><div class="ico">🛡️</div><h3>Cibersegurança</h3><p>Nmap, Metasploit, Wireshark e muito mais para o seu laboratório.</p></div>
-<div class="card"><div class="ico">⚖️</div><h3>Privacidade e LGPD</h3><p>Anonimização de vídeo e modelos de base legal.</p></div>
+<div class="card"><div class="ico">⚖️</div><h3>Privacidade e LGPD</h3><p>Desfoque de pessoas em vídeo e modelos de base legal.</p></div>
 </div>
 </section>
 <section id="videos">
@@ -88,7 +88,7 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 <h3 style="margin-top:34px">Desfoque de pessoas, com revisão obrigatória</h3>
 <div class="grid two">
 <figure><video src="assets/videos/original.mp4" controls muted playsinline preload="metadata"></video><figcaption>Vídeo original</figcaption></figure>
-<figure><video src="assets/videos/anonimizado.mp4?v=2" poster="assets/videos/anonimizado.jpg" title="Desfoque de pessoas em vídeo, com revisão obrigatória" controls muted playsinline preload="metadata"></video><figcaption>Vídeo anonimizado. Demonstração com ajustes reforçados de detecção.</figcaption></figure>
+<figure><video src="assets/videos/anonimizado.mp4?v=2" poster="assets/videos/anonimizado.jpg" title="Desfoque de pessoas em vídeo, com revisão obrigatória" controls muted playsinline preload="metadata"></video><figcaption>Vídeo com desfoque. Demonstração com ajustes reforçados de detecção.</figcaption></figure>
 </div>
 <small>A detecção automática pode falhar: revise o vídeo antes de compartilhar. Cena: <a href="https://commons.wikimedia.org/wiki/File:DiagonalCrosswalkYongeDundas.webm">Diagonal Crosswalk Yonge Dundas</a>, Wikimedia Commons, CC0. Trecho recortado.</small>
 </section>
@@ -154,6 +154,7 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 <tr><td>Pendrive</td><td>16 GB</td><td>32 GB, USB 3.0</td></tr>
 <tr><td>Processador</td><td>64 bits, 4 núcleos</td><td>8 núcleos</td></tr>
 <tr><td>Placa de vídeo</td><td>Vídeo integrado do processador</td><td>GPU dedicada, para melhor desempenho</td></tr></table>
+<p><b>Placas NVIDIA na 2.3 BETA:</b> instalar o driver proprietário da NVIDIA, sem ajustes manuais, pode impedir a abertura da área gráfica. Use o driver livre que já vem no sistema e responda "não" quando o assistente de IA oferecer a instalação.</p>
 </section>
 <section id="perguntas">
 <h2>Perguntas frequentes</h2>
@@ -172,26 +173,14 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 </div>
 <p style="margin-top:22px">Modo Live: usuário <b>paduaos</b>, senha <b>paduaos</b>.<br>Por padrão, o Ollama e o Open WebUI aceitam acesso somente do próprio computador, e o Open WebUI exige login.</p>
 <div class="card" style="max-width:760px;margin:22px auto"><h3>Proteção já ligada</h3><p>O firewall vem ativado e bloqueia conexões que chegam pela rede. Se um programa precisar receber conexões, libere só a porta necessária:</p><code style="margin-top:8px">sudo ufw allow NUMERO_DA_PORTA</code><p style="margin-top:10px">A senha para testar pelo pendrive é conhecida por todos: não guarde nada importante nesse modo.</p></div>
-<div class="card" style="max-width:760px;margin:22px auto"><h3>Instalou no computador? Mantenha atualizado</h3><p>Pelo menos uma vez por semana, abra o terminal, cole o comando abaixo e digite a sua senha:</p><code style="margin-top:8px">sudo apt update &amp;&amp; sudo apt full-upgrade</code><p style="margin-top:10px">A base é o Kali Rolling, que muda com frequência: leia a lista antes de confirmar e cancele se ela for remover programas que você usa.</p></div>
+<div class="card" style="max-width:760px;margin:22px auto"><h3>Instalou no computador? Mantenha atualizado</h3><p>Pelo menos uma vez por semana, abra o terminal, cole o comando abaixo e digite a sua senha:</p><code style="margin-top:8px">sudo apt update &amp;&amp; sudo apt full-upgrade</code><p style="margin-top:10px">A base é o Kali Rolling, que muda com frequência: leia a lista antes de confirmar e cancele se ela for remover programas que você usa. Esse comando atualiza o que foi instalado pelo apt. Ollama, Open WebUI, OpenBot e uv não são atualizados por ele.</p></div>
 <small>A gravação apaga o pendrive: copie antes o que quiser guardar. Se o computador não iniciar por ele, desative o Secure Boot. Versão BETA: valide antes de usar em produção.</small>
 <a class="btn alt" href="https://github.com/regispadua/PaduaOS">Ver o projeto no GitHub</a>
 </section>
 <section id="contato">
 <h2>Fale comigo</h2>
 <p>Testou e não concordou com alguma coisa? Pode falar, eu aguento.</p>
-<form class="card contato" action="https://api.web3forms.com/submit" method="POST">
-<input type="hidden" name="access_key" value="2526fac4-18c0-4211-88c2-651cd0a3b73d">
-<input type="hidden" name="subject" value="Contato pelo site do PaduaOS">
-<input type="hidden" name="from_name" value="Site PaduaOS">
-<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
-<label>Nome<input name="name" required maxlength="80" autocomplete="name"></label>
-<label>Seu e-mail<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
-<label>Mensagem<textarea name="message" rows="5" required maxlength="2000"></textarea></label>
-<div class="h-captcha" data-captcha="true"></div>
-<button class="btn" type="submit">Enviar</button>
-<output aria-live="polite"></output>
-<small>Os dados são usados somente para responder o seu contato e enviados pelo serviço <a href="https://web3forms.com/privacy">Web3Forms</a>. Para evitar spam, o domínio do seu e-mail é consultado no DNS público do Google e a verificação anti-robô é feita pelo <a href="https://www.hcaptcha.com/privacy">hCaptcha</a>. O serviço de envio também registra o endereço IP de quem envia. Não informe senhas nem dados sensíveis.</small>
-</form>
+<a class="btn alt" href="contato.html">Abrir o formulário de contato</a>
 </section>
 </main>
 <footer>
@@ -215,34 +204,5 @@ const box=document.getElementById('telas');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const r=t.getBoundingClientRect();if(!hold&&r.top<innerHeight&&r.bottom>0)go(i+1)},5000);
 mark()})();
 </script>
-<script>
-(()=>{const f=document.querySelector('form.contato'),o=f.querySelector('output'),b=f.querySelector('button');
-const temp=['mailinator.com','yopmail.com','guerrillamail.com','10minutemail.com','temp-mail.org','tempmail.com','trashmail.com','sharklasers.com','getnada.com','maildrop.cc','throwawaymail.com','dispostable.com','fakeinbox.com','mohmal.com','emailondeck.com','example.com','example.org','example.net','teste.com','teste.com.br','test.com','exemplo.com','exemplo.com.br','email.com.br','dominio.com','dominio.com.br','asdf.com','abc.com','xxx.com','aaa.com','mail.tm','tempmailo.com','moakt.com','mintemail.com','spam4.me','grr.la','mailnesia.com','tmpmail.org','discard.email'];
-const semResposta=/^(no[._-]?reply|nao[._-]?responda|naoresponder|do[._-]?not[._-]?reply|mailer-daemon|teste?\d*|asdf+|qwerty|abc|xxx+|aaa+)$/i;
-const typo={'gmial.com':'gmail.com','gmai.com':'gmail.com','gmail.co':'gmail.com','gmail.com.br':'gmail.com','hotmial.com':'hotmail.com','hotmai.com':'hotmail.com','outlok.com':'outlook.com','yaho.com':'yahoo.com'};
-const dns=async(d,t)=>(await fetch('https://dns.google/resolve?type='+t+'&name='+encodeURIComponent(d),{signal:AbortSignal.timeout(4000)})).json();
-const problem=async email=>{const [u,h='']=email.trim().split('@'),d=h.toLowerCase();
-if(!u||!/^[^\s@]+\.[^\s@.]{2,}$/.test(d))return 'Confira o e-mail informado.';
-if(typo[d])return 'Você quis dizer '+u+'@'+typo[d]+'?';
-if(temp.includes(d)||/\.(test|invalid|example|localhost|local)$/.test(d))return 'Use um e-mail verdadeiro, para que eu possa responder.';
-if(semResposta.test(u))return 'Esse endereço não permite resposta. Informe o seu e-mail.';
-try{const m=await dns(d,'MX');
-if(m.Status===3)return 'O domínio do e-mail não existe.';
-if(m.Status===0){const mx=(m.Answer||[]).filter(r=>r.type===15);
-if(!mx.length||mx.every(r=>/ (\.|localhost\.)$/.test(r.data)))return 'Esse domínio não recebe e-mails.'}}catch{}
-return ''};
-const em=f.elements.email,dica=document.createElement('small');dica.className='dica';dica.setAttribute('aria-live','polite');em.after(dica);
-em.addEventListener('input',()=>dica.textContent='');
-em.addEventListener('change',async()=>{const v=em.value,p=v?await problem(v):'';if(em.value===v)dica.textContent=p});
-f.addEventListener('submit',async e=>{e.preventDefault();b.disabled=true;o.textContent='Verificando...';
-const erro=await problem(f.elements.email.value),c=f.querySelector('[name="h-captcha-response"]');
-if(erro||!c||!c.value){o.textContent=erro||'Marque a verificação "Sou humano" antes de enviar.';b.disabled=false;return}
-o.textContent='Enviando...';
-try{const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});const j=await r.json();
-if(!j.success)throw 0;f.reset();o.textContent='Mensagem enviada. Obrigado!'}
-catch{o.textContent='Não foi possível enviar agora. Tente novamente em instantes.'}
-window.hcaptcha?.reset();b.disabled=false})})();
-</script>
-<script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>

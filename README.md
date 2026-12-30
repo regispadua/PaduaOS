@@ -40,7 +40,7 @@ O PaduaOS é uma **distribuição Linux** em português que reúne inteligência
 
 | 🧠<br>IA na sua máquina | 👁️<br>Visão computacional | 🛡️<br>Cibersegurança | ⚖️<br>Privacidade e LGPD |
 |:---:|:---:|:---:|:---:|
-| Modelos de linguagem rodando<br>no seu computador,<br>sem mensalidade | YOLO para detectar<br>pessoas e veículos<br>em vídeo | Nmap, Metasploit,<br>Wireshark e muito mais<br>para o seu laboratório | Anonimização de vídeo<br>e modelos<br>de base legal |
+| Modelos de linguagem rodando<br>no seu computador,<br>sem mensalidade | YOLO para detectar<br>pessoas e veículos<br>em vídeo | Nmap, Metasploit,<br>Wireshark e muito mais<br>para o seu laboratório | Desfoque de vídeo<br>e modelos<br>de base legal |
 
 </div>
 
@@ -60,11 +60,11 @@ O PaduaOS é uma **distribuição Linux** em português que reúne inteligência
 
 ### Desfoque de pessoas, com revisão obrigatória
 
-<a href="assets/videos/anonimizado.mp4"><img src="assets/videos/anonimizacao.gif" width="800" alt="Original à esquerda e anonimizado à direita"></a>
+<a href="assets/videos/anonimizado.mp4"><img src="assets/videos/anonimizacao.gif" width="800" alt="Original à esquerda e com desfoque à direita"></a>
 
-Original à esquerda, anonimizado à direita. Demonstração com ajustes reforçados de detecção.
+Original à esquerda, com desfoque à direita. Demonstração com ajustes reforçados de detecção.
 
-**[▶ Vídeo original](assets/videos/original.mp4)** &nbsp;·&nbsp; **[▶ Vídeo anonimizado](assets/videos/anonimizado.mp4)**
+**[▶ Vídeo original](assets/videos/original.mp4)** &nbsp;·&nbsp; **[▶ Vídeo com desfoque](assets/videos/anonimizado.mp4)**
 
 <sub>A detecção automática pode falhar: revise o vídeo antes de compartilhar.<br>
 Cena: <a href="https://commons.wikimedia.org/wiki/File:DiagonalCrosswalkYongeDundas.webm">Diagonal Crosswalk Yonge Dundas</a>, Wikimedia Commons, CC0. Trecho recortado.</sub>
@@ -160,6 +160,8 @@ Linux 7.3 · KDE Plasma 6.7 · Firefox ESR · Instalador Calamares · Base Kali 
 | Processador | 64 bits, 4 núcleos | 8 núcleos |
 | Placa de vídeo | Vídeo integrado do processador | GPU dedicada, para melhor desempenho |
 
+> **Placas NVIDIA na 2.3 BETA:** instalar o driver proprietário da NVIDIA, sem ajustes manuais, pode impedir a abertura da área gráfica. Use o driver livre que já vem no sistema e responda "não" quando o assistente de IA oferecer a instalação.
+
 <br>
 
 ## 🚀 Baixe e teste
@@ -188,7 +190,7 @@ A senha para testar pelo pendrive é conhecida por todos: não guarde nada impor
 
 Pelo menos uma vez por semana, atualize o sistema:<br>
 `sudo apt update && sudo apt full-upgrade`<br>
-A base é o Kali Rolling, que muda com frequência: leia a lista antes de confirmar e cancele se ela for remover programas que você usa.
+A base é o Kali Rolling, que muda com frequência: leia a lista antes de confirmar e cancele se ela for remover programas que você usa. Esse comando atualiza o que foi instalado pelo apt. Ollama, Open WebUI, OpenBot e uv não são atualizados por ele.
 
 <sub>A gravação apaga o pendrive: copie antes o que quiser guardar. Se o computador não iniciar por ele, desative o Secure Boot.<br>
 Versão BETA: valide antes de usar em produção.</sub>
