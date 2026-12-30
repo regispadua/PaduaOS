@@ -53,7 +53,7 @@ footer{border-top:1px solid var(--line);padding:36px 20px}
 .four{grid-template-columns:repeat(4,1fr);gap:14px}.four .card{display:flex;flex-direction:column;padding:18px;font-size:15px}.four .card a{margin-top:auto}
 @media(max-width:900px){.four{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.four{grid-template-columns:1fr}}
 nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
-.contato{max-width:620px;margin:24px auto 0;text-align:left}.contato label{display:block;margin-bottom:14px}.contato input,.contato textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font:inherit}.contato .btn{border:0;cursor:pointer;font:700 17px "Segoe UI",system-ui,sans-serif;display:block;margin:6px auto}.contato output{display:block;text-align:center}
+.contato{max-width:620px;margin:24px auto 0;text-align:left}.contato label{display:block;margin-bottom:14px}.contato input,.contato textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font:inherit}.contato .btn{border:0;cursor:pointer;font:700 17px "Segoe UI",system-ui,sans-serif;display:block;margin:6px auto}.contato output{display:block;text-align:center}.contato .h-captcha{display:flex;justify-content:center;min-height:78px;margin:6px 0}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PaduaOS IA & Security", "operatingSystem": "Linux", "applicationCategory": "OperatingSystem", "softwareVersion": "2.2 BETA", "inLanguage": "pt-BR", "url": "https://regispadua.github.io/PaduaOS/", "description": "Linux gratuito em português com IA local (Ollama), detecção com YOLO, ferramentas de cibersegurança e modelos de LGPD. Baixe a ISO e teste pelo pendrive.", "image": "https://regispadua.github.io/PaduaOS/assets/telas/area-de-trabalho.jpg", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "Detecção de pessoas e veículos com YOLO no PaduaOS", "description": "Demonstração de visão computacional detectando pessoas e veículos em vídeo.", "thumbnailUrl": "https://regispadua.github.io/PaduaOS/assets/videos/yolo-deteccao.jpg", "uploadDate": "2026-12-30T10:00:00-03:00", "contentUrl": "https://regispadua.github.io/PaduaOS/assets/videos/yolo-deteccao.mp4"}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Desfoque de pessoas em vídeo, com revisão obrigatória", "description": "Demonstração de desfoque de pessoas com ajustes reforçados de detecção.", "thumbnailUrl": "https://regispadua.github.io/PaduaOS/assets/videos/anonimizado.jpg", "uploadDate": "2026-12-30T10:00:00-03:00", "contentUrl": "https://regispadua.github.io/PaduaOS/assets/videos/anonimizado.mp4?v=2"}]</script>
@@ -168,7 +168,7 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 </section>
 <section id="contato">
 <h2>Fale comigo</h2>
-<p>Tirou uma dúvida ou quer dar uma sugestão? Envie sua mensagem.</p>
+<p>Testou e não concordou com alguma coisa? Pode falar, eu aguento.</p>
 <form class="card contato" action="https://api.web3forms.com/submit" method="POST">
 <input type="hidden" name="access_key" value="2526fac4-18c0-4211-88c2-651cd0a3b73d">
 <input type="hidden" name="subject" value="Contato pelo site do PaduaOS">
@@ -177,9 +177,10 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 <label>Nome<input name="name" required maxlength="80" autocomplete="name"></label>
 <label>Seu e-mail<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
 <label>Mensagem<textarea name="message" rows="5" required maxlength="2000"></textarea></label>
+<div class="h-captcha" data-captcha="true"></div>
 <button class="btn" type="submit">Enviar</button>
 <output aria-live="polite"></output>
-<small>Os dados são usados somente para responder o seu contato e enviados pelo serviço <a href="https://web3forms.com/privacy">Web3Forms</a>. Não informe senhas nem dados sensíveis.</small>
+<small>Os dados são usados somente para responder o seu contato e enviados pelo serviço <a href="https://web3forms.com/privacy">Web3Forms</a>. Para evitar spam, o domínio do seu e-mail é consultado no DNS público do Google e a verificação anti-robô é feita pelo <a href="https://www.hcaptcha.com/privacy">hCaptcha</a>. Não informe senhas nem dados sensíveis.</small>
 </form>
 </section>
 </main>
@@ -205,11 +206,27 @@ mark()})();
 </script>
 <script>
 (()=>{const f=document.querySelector('form.contato'),o=f.querySelector('output'),b=f.querySelector('button');
-f.addEventListener('submit',async e=>{e.preventDefault();b.disabled=true;o.textContent='Enviando...';
+const temp=['mailinator.com','yopmail.com','guerrillamail.com','10minutemail.com','temp-mail.org','tempmail.com','trashmail.com','sharklasers.com','getnada.com','maildrop.cc','throwawaymail.com','dispostable.com','fakeinbox.com','mohmal.com','emailondeck.com','example.com','teste.com'];
+const typo={'gmial.com':'gmail.com','gmai.com':'gmail.com','gmail.co':'gmail.com','gmail.com.br':'gmail.com','hotmial.com':'hotmail.com','hotmai.com':'hotmail.com','outlok.com':'outlook.com','yaho.com':'yahoo.com'};
+const dns=async(d,t)=>(await fetch('https://dns.google/resolve?type='+t+'&name='+encodeURIComponent(d),{signal:AbortSignal.timeout(4000)})).json();
+const problem=async email=>{const [u,h='']=email.trim().split('@'),d=h.toLowerCase();
+if(!u||!/^[^\s@]+\.[^\s@.]{2,}$/.test(d))return 'Confira o e-mail informado.';
+if(typo[d])return 'Você quis dizer '+u+'@'+typo[d]+'?';
+if(temp.includes(d))return 'Use um e-mail permanente, não um temporário.';
+try{const m=await dns(d,'MX');
+if(m.Status===3)return 'O domínio do e-mail não existe.';
+if(m.Status===0){const mx=(m.Answer||[]).filter(r=>r.type===15);
+if(mx.length?mx.every(r=>/ \.$/.test(r.data)):!(await dns(d,'A')).Answer)return 'Esse domínio não recebe e-mails.'}}catch{}
+return ''};
+f.addEventListener('submit',async e=>{e.preventDefault();b.disabled=true;o.textContent='Verificando...';
+const erro=await problem(f.elements.email.value),c=f.querySelector('[name="h-captcha-response"]');
+if(erro||!c||!c.value){o.textContent=erro||'Marque a verificação "Sou humano" antes de enviar.';b.disabled=false;return}
+o.textContent='Enviando...';
 try{const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});const j=await r.json();
 if(!j.success)throw 0;f.reset();o.textContent='Mensagem enviada. Obrigado!'}
 catch{o.textContent='Não foi possível enviar agora. Tente novamente em instantes.'}
-b.disabled=false})})();
+window.hcaptcha?.reset();b.disabled=false})})();
 </script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>
