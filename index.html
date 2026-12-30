@@ -53,7 +53,7 @@ footer{border-top:1px solid var(--line);padding:36px 20px}
 .four{grid-template-columns:repeat(4,1fr);gap:14px}.four .card{display:flex;flex-direction:column;padding:18px;font-size:15px}.four .card a{margin-top:auto}
 @media(max-width:900px){.four{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.four{grid-template-columns:1fr}}
 nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
-.contato{max-width:620px;margin:24px auto 0;text-align:left}.contato label{display:block;margin-bottom:14px}.contato input,.contato textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font:inherit}.contato .btn{border:0;cursor:pointer;font:700 17px "Segoe UI",system-ui,sans-serif;display:block;margin:6px auto}.contato output{display:block;text-align:center}.contato .h-captcha{display:flex;justify-content:center;min-height:78px;margin:6px 0}
+.contato{max-width:620px;margin:24px auto 0;text-align:left}.contato label{display:block;margin-bottom:14px}.contato input,.contato textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font:inherit}.contato .btn{border:0;cursor:pointer;font:700 17px "Segoe UI",system-ui,sans-serif;display:block;margin:6px auto}.contato output{display:block;text-align:center}.contato .dica{display:block;color:#ffb4b4}.contato .h-captcha{display:flex;justify-content:center;min-height:78px;margin:6px 0}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PaduaOS IA & Security", "operatingSystem": "Linux", "applicationCategory": "OperatingSystem", "softwareVersion": "2.2 BETA", "inLanguage": "pt-BR", "url": "https://regispadua.github.io/PaduaOS/", "description": "Linux gratuito em português com IA local (Ollama), detecção com YOLO, ferramentas de cibersegurança e modelos de LGPD. Baixe a ISO e teste pelo pendrive.", "image": "https://regispadua.github.io/PaduaOS/assets/telas/area-de-trabalho.jpg", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "Detecção de pessoas e veículos com YOLO no PaduaOS", "description": "Demonstração de visão computacional detectando pessoas e veículos em vídeo.", "thumbnailUrl": "https://regispadua.github.io/PaduaOS/assets/videos/yolo-deteccao.jpg", "uploadDate": "2026-12-30T10:00:00-03:00", "contentUrl": "https://regispadua.github.io/PaduaOS/assets/videos/yolo-deteccao.mp4"}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Desfoque de pessoas em vídeo, com revisão obrigatória", "description": "Demonstração de desfoque de pessoas com ajustes reforçados de detecção.", "thumbnailUrl": "https://regispadua.github.io/PaduaOS/assets/videos/anonimizado.jpg", "uploadDate": "2026-12-30T10:00:00-03:00", "contentUrl": "https://regispadua.github.io/PaduaOS/assets/videos/anonimizado.mp4?v=2"}]</script>
@@ -206,18 +206,23 @@ mark()})();
 </script>
 <script>
 (()=>{const f=document.querySelector('form.contato'),o=f.querySelector('output'),b=f.querySelector('button');
-const temp=['mailinator.com','yopmail.com','guerrillamail.com','10minutemail.com','temp-mail.org','tempmail.com','trashmail.com','sharklasers.com','getnada.com','maildrop.cc','throwawaymail.com','dispostable.com','fakeinbox.com','mohmal.com','emailondeck.com','example.com','teste.com'];
+const temp=['mailinator.com','yopmail.com','guerrillamail.com','10minutemail.com','temp-mail.org','tempmail.com','trashmail.com','sharklasers.com','getnada.com','maildrop.cc','throwawaymail.com','dispostable.com','fakeinbox.com','mohmal.com','emailondeck.com','example.com','example.org','example.net','teste.com','teste.com.br','test.com','exemplo.com','exemplo.com.br','email.com.br','dominio.com','dominio.com.br','asdf.com','abc.com','xxx.com','aaa.com','mail.tm','tempmailo.com','moakt.com','mintemail.com','spam4.me','grr.la','mailnesia.com','tmpmail.org','discard.email'];
+const semResposta=/^(no[._-]?reply|nao[._-]?responda|naoresponder|do[._-]?not[._-]?reply|mailer-daemon|teste?\d*|asdf+|qwerty|abc|xxx+|aaa+)$/i;
 const typo={'gmial.com':'gmail.com','gmai.com':'gmail.com','gmail.co':'gmail.com','gmail.com.br':'gmail.com','hotmial.com':'hotmail.com','hotmai.com':'hotmail.com','outlok.com':'outlook.com','yaho.com':'yahoo.com'};
 const dns=async(d,t)=>(await fetch('https://dns.google/resolve?type='+t+'&name='+encodeURIComponent(d),{signal:AbortSignal.timeout(4000)})).json();
 const problem=async email=>{const [u,h='']=email.trim().split('@'),d=h.toLowerCase();
 if(!u||!/^[^\s@]+\.[^\s@.]{2,}$/.test(d))return 'Confira o e-mail informado.';
 if(typo[d])return 'Você quis dizer '+u+'@'+typo[d]+'?';
-if(temp.includes(d))return 'Use um e-mail permanente, não um temporário.';
+if(temp.includes(d)||/\.(test|invalid|example|localhost|local)$/.test(d))return 'Use um e-mail verdadeiro, para que eu possa responder.';
+if(semResposta.test(u))return 'Esse endereço não permite resposta. Informe o seu e-mail.';
 try{const m=await dns(d,'MX');
 if(m.Status===3)return 'O domínio do e-mail não existe.';
 if(m.Status===0){const mx=(m.Answer||[]).filter(r=>r.type===15);
-if(mx.length?mx.every(r=>/ \.$/.test(r.data)):!(await dns(d,'A')).Answer)return 'Esse domínio não recebe e-mails.'}}catch{}
+if(!mx.length||mx.every(r=>/ (\.|localhost\.)$/.test(r.data)))return 'Esse domínio não recebe e-mails.'}}catch{}
 return ''};
+const em=f.elements.email,dica=document.createElement('small');dica.className='dica';dica.setAttribute('aria-live','polite');em.after(dica);
+em.addEventListener('input',()=>dica.textContent='');
+em.addEventListener('change',async()=>{const v=em.value,p=v?await problem(v):'';if(em.value===v)dica.textContent=p});
 f.addEventListener('submit',async e=>{e.preventDefault();b.disabled=true;o.textContent='Verificando...';
 const erro=await problem(f.elements.email.value),c=f.querySelector('[name="h-captcha-response"]');
 if(erro||!c||!c.value){o.textContent=erro||'Marque a verificação "Sou humano" antes de enviar.';b.disabled=false;return}
