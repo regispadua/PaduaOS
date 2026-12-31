@@ -21,7 +21,7 @@ Vem na ISO: Ollama, detecção com YOLO e ferramentas de segurança. Com interne
 
 <a href="#-baixe-e-teste"><img alt="Baixar o PaduaOS" src="https://img.shields.io/badge/%E2%AC%87%20BAIXAR%20O%20PADUAOS-00b4d8?style=for-the-badge"></a>
 
-<a href="#-veja-em-ação">Vídeos</a> · <a href="#-conheça-o-sistema">Telas</a> · <a href="#-kit-lgpd-incluído">LGPD</a> · <a href="#-o-que-vem-dentro">O que vem dentro</a> · <a href="#-requisitos">Requisitos</a> · <a href="#-fale-comigo">Contato</a>
+<a href="#-veja-em-ação">Vídeos</a> · <a href="#-conheça-o-sistema">Telas</a> · <a href="#-kit-lgpd-incluído">LGPD</a> · <a href="#%EF%B8%8F-referências-de-cibersegurança">Ciber</a> · <a href="#-o-que-vem-dentro">O que vem dentro</a> · <a href="#-requisitos">Requisitos</a> · <a href="#-fale-comigo">Contato</a>
 
 <br>
 
@@ -148,6 +148,47 @@ Modelos de apoio para quem trata imagem e voz. Veja um trecho de cada documento 
 <sub>Valide os modelos com o jurídico ou o encarregado (DPO) antes do uso.</sub>
 
 <br>
+
+<div align="center">
+
+## 🛡️ Referências de cibersegurança
+
+Leis, regulamentos e normas para quem estuda ou trabalha com segurança. Os links levam às fontes oficiais.
+
+</div>
+
+**Leis**
+
+- [Lei nº 13.709/2018](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm): Lei Geral de Proteção de Dados Pessoais (LGPD)
+- [Lei nº 12.965/2014](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm): Marco Civil da Internet
+- [Lei nº 12.737/2012](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12737.htm): Crimes informáticos, como a invasão de dispositivo
+- [Lei nº 14.155/2021](https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14155.htm): Penas mais graves para invasão, furto e fraude eletrônicos
+
+**Decretos e política nacional**
+
+- [Decreto nº 8.771/2016](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8771.htm): Regulamenta o Marco Civil (alterado pelo Decreto nº 12.975/2026)
+- [Decreto nº 11.856/2023](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11856.htm): Política Nacional de Cibersegurança (PNCiber)
+- [Decreto nº 12.573/2025](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12573.htm): Estratégia Nacional de Cibersegurança (E-Ciber)
+
+**Regulamentos**
+
+- [Resolução CD/ANPD nº 15/2024](https://www.in.gov.br/en/web/dou/-/resolucao-cd/anpd-n-15-de-24-de-abril-de-2024-556243024): Comunicação de incidente de segurança
+- [Resolução CMN nº 4.893/2021](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Resolu%C3%A7%C3%A3o%20CMN&numero=4893): Cibersegurança no setor financeiro, com alterações posteriores
+- [Resolução Anatel nº 740/2020](https://informacoes.anatel.gov.br/legislacao/resolucoes/2020/1497-resolucao-740): Cibersegurança em telecomunicações, com alterações posteriores
+- [Resolução Normativa ANEEL nº 964/2021](https://www.gov.br/aneel/pt-br/assuntos/seguranca/seguranca-cibernetica): Cibersegurança no setor elétrico
+
+**Normas e frameworks**
+
+- [ISO/IEC 27001:2022](https://committee.iso.org/standard/27001): Sistema de gestão de segurança da informação (norma paga)
+- [ISO/IEC 27002:2022](https://committee.iso.org/standard/75652.html): Controles de segurança da informação (norma paga)
+- [ISO/IEC 27701:2025](https://committee.iso.org/standard/27701): Gestão de privacidade da informação (norma paga)
+- [NIST CSF 2.0](https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20): Framework de cibersegurança do NIST
+- [CIS Controls v8.1](https://www.cisecurity.org/controls): Controles críticos de segurança
+- [OWASP Top 10:2025](https://top10.owasp.org/2025): Principais riscos em aplicações web
+
+> Atenção: Use as ferramentas de segurança somente em sistemas com autorização: invasão de dispositivo é crime.
+
+<sub>São referências de consulta e não indicam certificação ou conformidade do PaduaOS. Confirme a versão vigente e valide a aplicação com o jurídico.</sub>
 
 <div align="center">
 
