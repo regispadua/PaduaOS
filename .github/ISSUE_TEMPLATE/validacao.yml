@@ -24,7 +24,7 @@ body:
     id: secureboot
     attributes:
       label: Secure Boot
-      options: [Ligado, Desligado, Não sei]
+      options: [Não informado, Ligado, Desligado, Não sei]
     validations:
       required: true
   - type: input
@@ -38,7 +38,7 @@ body:
     id: resultado
     attributes:
       label: Resultado
-      options: [Funcionou, Funcionou com ajuste, Não funcionou]
+      options: [Não informado, Funcionou, Funcionou com ajuste, Não funcionou]
     validations:
       required: true
   - type: textarea
