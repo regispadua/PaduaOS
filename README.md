@@ -100,6 +100,8 @@ Identidade própria, do primeiro segundo ao uso diário.
 
 Modelos de apoio para quem trata imagem e voz. Veja um trecho de cada documento que acompanha o sistema.
 
+**Referência legal:** [Lei nº 13.709/2018 (LGPD), texto integral e atualizado no portal do Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm)
+
 </div>
 
 **Guia: leia primeiro**
