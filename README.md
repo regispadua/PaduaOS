@@ -255,7 +255,15 @@ Modelos recomendados de acordo com a memória da placa de vídeo (VRAM). Para in
 | Processador | 64 bits, 4 núcleos | 8 núcleos |
 | Placa de vídeo | Vídeo integrado do processador | GPU dedicada com 8 GB de VRAM ou mais |
 
-> **Placas NVIDIA:** driver validado, testado e aprovado em testes de bancada em máquina real. O assistente "Configurar IA" instala e mostra como desfazer, se precisar.
+> **Placas NVIDIA:** driver validado em testes de bancada em máquina real. O assistente "Configurar IA" instala e mostra como desfazer, se precisar. **Usa outra placa? [Teste e conte pra gente](https://github.com/regispadua/PaduaOS/issues/new?template=validacao.yml).**
+
+### Hardware confirmado
+
+| Placa | Computador | Secure Boot | Versão | Resultado |
+|---|---|---|---|---|
+| NVIDIA GeForce GTX 1050 Ti (4 GB) | 16 GB de RAM, UEFI | Desligado | 2.3.1 BETA | Aprovado |
+
+<sub>Teste em uma máquina e uma placa, com Secure Boot desligado. [Ver o registro do teste](TESTES.md).</sub>
 
 ### Consumo de cada IA
 

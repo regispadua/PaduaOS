@@ -1,0 +1,55 @@
+name: Validação de hardware
+description: Conte como o PaduaOS funcionou no seu computador
+title: "[Validação] "
+labels: ["validacao"]
+body:
+  - type: markdown
+    attributes:
+      value: "Este relato é público. Não inclua nome, e-mail, endereço IP, número de série ou outros dados pessoais, inclusive em fotos e registros."
+  - type: input
+    id: placa
+    attributes:
+      label: Placa de vídeo
+      description: Modelo e memória (VRAM)
+    validations:
+      required: true
+  - type: input
+    id: computador
+    attributes:
+      label: Computador
+      description: Processador, memória RAM e se é desktop ou notebook
+    validations:
+      required: true
+  - type: dropdown
+    id: secureboot
+    attributes:
+      label: Secure Boot
+      options: [Ligado, Desligado, Não sei]
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do PaduaOS
+      placeholder: 2.3.1 BETA
+    validations:
+      required: true
+  - type: dropdown
+    id: resultado
+    attributes:
+      label: Resultado
+      options: [Funcionou, Funcionou com ajuste, Não funcionou]
+    validations:
+      required: true
+  - type: textarea
+    id: detalhes
+    attributes:
+      label: Detalhes
+      description: O que você testou e o que precisou ajustar
+  - type: checkboxes
+    id: privacidade
+    attributes:
+      label: Privacidade
+      options:
+        - label: Conferi que o relato não contém dados pessoais ou sigilosos
+          required: true

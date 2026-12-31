@@ -183,7 +183,10 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 <tr><td>Pendrive</td><td>16 GB</td><td>32 GB, USB 3.0</td></tr>
 <tr><td>Processador</td><td>64 bits, 4 núcleos</td><td>8 núcleos</td></tr>
 <tr><td>Placa de vídeo</td><td>Vídeo integrado do processador</td><td>GPU dedicada com 8 GB de VRAM ou mais</td></tr></table>
-<p><b>Placas NVIDIA:</b> driver validado, testado e aprovado em testes de bancada em máquina real. O assistente "Configurar IA" instala e mostra como desfazer, se precisar.</p>
+<p><b>Placas NVIDIA:</b> driver validado em testes de bancada em máquina real. O assistente "Configurar IA" instala e mostra como desfazer, se precisar. <b>Usa outra placa? <a href="https://github.com/regispadua/PaduaOS/issues/new?template=validacao.yml">Teste e conte pra gente</a>.</b></p>
+<h3 id="hardware">Hardware confirmado</h3>
+<div style="overflow-x:auto"><table><tr><th>Placa</th><th>Computador</th><th>Secure Boot</th><th>Versão</th><th>Resultado</th></tr><tr><td>NVIDIA GeForce GTX 1050 Ti (4 GB)</td><td>16 GB de RAM, UEFI</td><td>Desligado</td><td>2.3.1 BETA</td><td>Aprovado</td></tr></table></div>
+<small>Teste em uma máquina e uma placa, com Secure Boot desligado. <a href="https://github.com/regispadua/PaduaOS/blob/main/TESTES.md">Ver o registro do teste</a>.</small>
 <h3 id="consumo">Consumo de cada IA</h3>
 <p>Valores medidos no PaduaOS 2.3.1 BETA em uma máquina real com GeForce GTX 1050 Ti (4 GB) e 16 GB de RAM, em 31/12/2026. Servem como referência: o resultado varia conforme o computador.</p>
 <p><img loading="lazy" style="max-width:100%;height:auto" src="assets/graficos/vram.svg" alt="Pico de memória da placa de vídeo (VRAM) por carga de IA"></p>
