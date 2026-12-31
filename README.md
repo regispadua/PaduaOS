@@ -257,6 +257,41 @@ Modelos recomendados de acordo com a memória da placa de vídeo (VRAM). Para in
 
 > **Placas NVIDIA:** driver validado, testado e aprovado em testes de bancada em máquina real. O assistente "Configurar IA" instala e mostra como desfazer, se precisar.
 
+### Consumo de cada IA
+
+Valores medidos no PaduaOS 2.3.1 BETA em uma máquina real com GeForce GTX 1050 Ti (4 GB) e 16 GB de RAM, em 31/12/2026. Servem como referência: o resultado varia conforme o computador.
+
+![Pico de memória da placa de vídeo (VRAM)](assets/graficos/vram.svg)
+
+![Pico de memória do computador (RAM)](assets/graficos/ram.svg)
+
+![Velocidade dos modelos de texto](assets/graficos/llm.svg)
+
+![Detecção de objetos com YOLO11n](assets/graficos/yolo.svg)
+
+| Carga | RAM | VRAM | Modelo na placa | Processador | Velocidade |
+|---|---|---|---|---|---|
+| Sistema parado | 1,6 GB | 0,1 GB | - | 6% | - |
+| qwen3.5:2b | 2,0 GB | 2,3 GB | 100% | 4% | 42,0 tokens/s |
+| granite4.2:3b | 1,8 GB | 2,5 GB | 100% | 3% | 30,1 tokens/s |
+| qwen3.5:4b | 2,3 GB | 3,4 GB | 86% | 16% | 18,6 tokens/s |
+| qwen2.5:7b | 2,1 GB | 3,1 GB | 83% | 31% | 9,9 tokens/s |
+| bge-m3:567m | 1,7 GB | 0,7 GB | - | 3% | 17,8 trechos/s |
+| YOLO11n (CPU) | 1,7 GB | 0,1 GB | - | 50% | 36,8 quadros/s |
+| YOLO11n (GPU) | 2,1 GB | 0,3 GB | - | 8% | 81,0 quadros/s |
+
+<sub>Como medimos: RAM e VRAM são o pico do sistema inteiro durante a carga; o processador é o uso médio. Textos: Ollama 0.40.26, contexto de 4096, 300 tokens por resposta, média de 3 respostas, sem modo de raciocínio nos modelos Qwen 3.5. Busca em documentos: lotes de 64 trechos. YOLO11n: imagem de exemplo em 640 px, PyTorch, por 30 segundos.</sub>
+
+### Comparação com os dados dos desenvolvedores
+
+| Item | Informado pelo desenvolvedor | Medido aqui |
+|---|---|---|
+| Granite 4.2 3B (Q4) | [IBM: cerca de 3 GB de VRAM, estimativa para contexto de 4096](https://www.ibm.com/granite/playground/model-selector/models) | 2,5 GB de VRAM no sistema inteiro |
+| Qwen2.5 7B (Int4) | [Qwen: 5,5 GB de memória em GPU A100 com Transformers](https://qwen.readthedocs.io/en/v2.5/benchmark/speed_benchmark.html) | 3,1 GB de VRAM com Ollama, 83% do modelo na placa |
+| YOLO11n no processador | [Ultralytics: 56,1 ms por imagem com ONNX, no equipamento de referência da versão 8.3](https://raw.githubusercontent.com/ultralytics/ultralytics/v8.3.0/docs/en/models/yolo11.md) | 36,8 quadros/s (cerca de 27 ms) com PyTorch |
+
+<sub>Os equipamentos e programas são diferentes, por isso os números não são uma comparação direta.</sub>
+
 <br>
 
 ## ❓ Perguntas frequentes
