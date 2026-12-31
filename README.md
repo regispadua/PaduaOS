@@ -236,7 +236,7 @@ Linux 7.3, KDE Plasma 6.7, Firefox ESR, instalador Calamares. Base Kali Rolling 
 | Processador | 64 bits, 4 núcleos | 8 núcleos |
 | Placa de vídeo | Vídeo integrado do processador | GPU dedicada, para melhor desempenho |
 
-> **Placas NVIDIA:** testado na GeForce GTX 1050 Ti. O assistente "Configurar IA" instala o driver e mostra como desfazer, se precisar.
+> **Placas NVIDIA:** driver validado, testado e aprovado em testes de bancada em máquina real. O assistente "Configurar IA" instala e mostra como desfazer, se precisar.
 
 <br>
 
