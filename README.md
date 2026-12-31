@@ -21,7 +21,7 @@ Vem na ISO: Ollama, detecção com YOLO e ferramentas de segurança. Com interne
 
 <a href="#-baixe-e-teste"><img alt="Baixar o PaduaOS" src="https://img.shields.io/badge/%E2%AC%87%20BAIXAR%20O%20PADUAOS-00b4d8?style=for-the-badge"></a>
 
-<a href="#-veja-em-ação">Vídeos</a> · <a href="#-conheça-o-sistema">Telas</a> · <a href="#-kit-lgpd-incluído">LGPD</a> · <a href="#%EF%B8%8F-referências-de-cibersegurança">Ciber</a> · <a href="#-o-que-vem-dentro">O que vem dentro</a> · <a href="#-requisitos">Requisitos</a> · <a href="#-fale-comigo">Contato</a>
+<a href="#-veja-em-ação">Vídeos</a> · <a href="#-conheça-o-sistema">Telas</a> · <a href="#-kit-lgpd-incluído">LGPD</a> · <a href="#%EF%B8%8F-referências-de-cibersegurança">Ciber</a> · <a href="#-o-que-vem-dentro">O que vem dentro</a> · <a href="#-modelos-e-requisitos">Modelos e requisitos</a> · <a href="#-fale-comigo">Contato</a>
 
 <br>
 
@@ -226,7 +226,26 @@ Linux 7.3, KDE Plasma 6.7, Firefox ESR, instalador Calamares. Base Kali Rolling 
 
 <div align="center">
 
-## 💻 Requisitos
+## 💻 Modelos e requisitos
+
+Modelos recomendados de acordo com a memória da placa de vídeo (VRAM). Para instalar, use `ollama pull` seguido do nome do modelo.
+
+| Placa (VRAM) | Uso | Modelo | Download | Licença |
+|---|---|---|---|---|
+| Sem GPU ou 4 GB | Conversa e imagens | [`qwen3.5:2b-q4_K_M`](https://ollama.com/library/qwen3.5:2b-q4_K_M) | 1,9 GB | Apache 2.0 |
+| Sem GPU ou 4 GB | Programação e estudo de segurança | [`granite4.2:3b`](https://ollama.com/library/granite4.2:3b) | 2,2 GB | Apache 2.0 |
+| 6 a 8 GB | Conversa e imagens | [`qwen3.5:4b-q4_K_M`](https://ollama.com/library/qwen3.5:4b-q4_K_M) | 3,3 GB | Apache 2.0 |
+| 6 a 8 GB | Programação e estudo de segurança | [`granite4.2:8b`](https://ollama.com/library/granite4.2:8b) | 5,3 GB | Apache 2.0 |
+| 12 a 16 GB | Conversa, programação e segurança | [`qwen3.5:9b-q4_K_M`](https://ollama.com/library/qwen3.5:9b-q4_K_M) | 6,6 GB | Apache 2.0 |
+| 12 a 16 GB | Imagens e conversa | [`gemma4:12b-it-qat`](https://ollama.com/library/gemma4:12b-it-qat) | 7,2 GB | Apache 2.0 |
+| 16 GB | Programação e segurança (só texto) | [`gpt-oss:20b`](https://ollama.com/library/gpt-oss:20b) | 14 GB | Apache 2.0 |
+| 24 GB ou mais | Uso geral e imagens | [`qwen3.8:27b-q4_K_M`](https://ollama.com/library/qwen3.8:27b-q4_K_M) | 18 GB | Apache 2.0 |
+| 24 GB ou mais | Alternativa para conversa e imagens | [`gemma4:26b-a4b-it-qat`](https://ollama.com/library/gemma4:26b-a4b-it-qat) | 16 GB | Apache 2.0 |
+| Todas | Busca em documentos (RAG) | [`bge-m3:567m`](https://ollama.com/library/bge-m3:567m) | 1,2 GB | MIT |
+
+<sub>Referência revisada em 31/12/2026, com base no tamanho e na licença informados na biblioteca do Ollama. O download não é o consumo total de memória, e o desempenho varia conforme o computador. Confira a licença antes do uso corporativo.</sub>
+
+### Requisitos de hardware
 
 | Item | Mínimo | Recomendado |
 |:---:|:---:|:---:|
@@ -234,7 +253,7 @@ Linux 7.3, KDE Plasma 6.7, Firefox ESR, instalador Calamares. Base Kali Rolling 
 | Disco | 60 GB | 120 GB ou mais |
 | Pendrive | 16 GB | 32 GB, USB 3.0 |
 | Processador | 64 bits, 4 núcleos | 8 núcleos |
-| Placa de vídeo | Vídeo integrado do processador | GPU dedicada, para melhor desempenho |
+| Placa de vídeo | Vídeo integrado do processador | GPU dedicada com 8 GB de VRAM ou mais |
 
 > **Placas NVIDIA:** driver validado, testado e aprovado em testes de bancada em máquina real. O assistente "Configurar IA" instala e mostra como desfazer, se precisar.
 

@@ -59,7 +59,7 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "Detecção de pessoas e veículos com YOLO no PaduaOS", "description": "Demonstração de visão computacional detectando pessoas e veículos em vídeo.", "thumbnailUrl": "https://regispadua.github.io/PaduaOS/assets/videos/yolo-deteccao.jpg", "uploadDate": "2026-12-30T10:00:00-03:00", "contentUrl": "https://regispadua.github.io/PaduaOS/assets/videos/yolo-deteccao.mp4"}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "Desfoque de pessoas em vídeo, com revisão obrigatória", "description": "Demonstração de desfoque de pessoas com ajustes reforçados de detecção.", "thumbnailUrl": "https://regispadua.github.io/PaduaOS/assets/videos/anonimizado.jpg", "uploadDate": "2026-12-30T10:00:00-03:00", "contentUrl": "https://regispadua.github.io/PaduaOS/assets/videos/anonimizado.mp4?v=2"}]</script>
 </head>
 <body>
-<nav><a href="#videos">Vídeos</a><a href="#telas">Telas</a><a href="#lgpd">LGPD</a><a href="#ciber">Ciber</a><a href="#dentro">O que vem dentro</a><a href="programas.html">Programas</a><a href="#requisitos">Requisitos</a><a href="#baixar"><b>Baixar</b></a><a href="#contato">Contato</a></nav>
+<nav><a href="#videos">Vídeos</a><a href="#telas">Telas</a><a href="#lgpd">LGPD</a><a href="#ciber">Ciber</a><a href="#dentro">O que vem dentro</a><a href="programas.html">Programas</a><a href="#requisitos">Modelos e requisitos</a><a href="#baixar"><b>Baixar</b></a><a href="#contato">Contato</a></nav>
 <header><div class="w">
 <img src="assets/logo.png" width="150" alt="Logotipo do PaduaOS">
 <h1>PaduaOS IA &amp; Security</h1>
@@ -160,13 +160,29 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 <a class="btn alt" href="programas.html">Ver todos os programas e sites oficiais</a>
 </section>
 <section id="requisitos">
-<h2>Requisitos</h2>
+<h2>Modelos e requisitos</h2>
+<p>Modelos recomendados de acordo com a memória da placa de vídeo (VRAM). Para instalar, use <code>ollama pull</code> seguido do nome do modelo.</p>
+<div style="overflow-x:auto">
+<table><tr><th>Placa (VRAM)</th><th>Uso</th><th>Modelo</th><th>Download</th><th>Licença</th></tr>
+<tr><td>Sem GPU ou 4 GB</td><td>Conversa e imagens</td><td><a href="https://ollama.com/library/qwen3.5:2b-q4_K_M">qwen3.5:2b-q4_K_M</a></td><td>1,9 GB</td><td>Apache 2.0</td></tr>
+<tr><td>Sem GPU ou 4 GB</td><td>Programação e estudo de segurança</td><td><a href="https://ollama.com/library/granite4.2:3b">granite4.2:3b</a></td><td>2,2 GB</td><td>Apache 2.0</td></tr>
+<tr><td>6 a 8 GB</td><td>Conversa e imagens</td><td><a href="https://ollama.com/library/qwen3.5:4b-q4_K_M">qwen3.5:4b-q4_K_M</a></td><td>3,3 GB</td><td>Apache 2.0</td></tr>
+<tr><td>6 a 8 GB</td><td>Programação e estudo de segurança</td><td><a href="https://ollama.com/library/granite4.2:8b">granite4.2:8b</a></td><td>5,3 GB</td><td>Apache 2.0</td></tr>
+<tr><td>12 a 16 GB</td><td>Conversa, programação e segurança</td><td><a href="https://ollama.com/library/qwen3.5:9b-q4_K_M">qwen3.5:9b-q4_K_M</a></td><td>6,6 GB</td><td>Apache 2.0</td></tr>
+<tr><td>12 a 16 GB</td><td>Imagens e conversa</td><td><a href="https://ollama.com/library/gemma4:12b-it-qat">gemma4:12b-it-qat</a></td><td>7,2 GB</td><td>Apache 2.0</td></tr>
+<tr><td>16 GB</td><td>Programação e segurança (só texto)</td><td><a href="https://ollama.com/library/gpt-oss:20b">gpt-oss:20b</a></td><td>14 GB</td><td>Apache 2.0</td></tr>
+<tr><td>24 GB ou mais</td><td>Uso geral e imagens</td><td><a href="https://ollama.com/library/qwen3.8:27b-q4_K_M">qwen3.8:27b-q4_K_M</a></td><td>18 GB</td><td>Apache 2.0</td></tr>
+<tr><td>24 GB ou mais</td><td>Alternativa para conversa e imagens</td><td><a href="https://ollama.com/library/gemma4:26b-a4b-it-qat">gemma4:26b-a4b-it-qat</a></td><td>16 GB</td><td>Apache 2.0</td></tr>
+<tr><td>Todas</td><td>Busca em documentos (RAG)</td><td><a href="https://ollama.com/library/bge-m3:567m">bge-m3:567m</a></td><td>1,2 GB</td><td>MIT</td></tr></table>
+</div>
+<small>Referência revisada em 31/12/2026, com base no tamanho e na licença informados na biblioteca do Ollama. O download não é o consumo total de memória, e o desempenho varia conforme o computador. Confira a licença antes do uso corporativo.</small>
+<h3>Requisitos de hardware</h3>
 <table><tr><th>Item</th><th>Mínimo</th><th>Recomendado</th></tr>
 <tr><td>Memória</td><td>8 GB</td><td>16 GB ou mais</td></tr>
 <tr><td>Disco</td><td>60 GB</td><td>120 GB ou mais</td></tr>
 <tr><td>Pendrive</td><td>16 GB</td><td>32 GB, USB 3.0</td></tr>
 <tr><td>Processador</td><td>64 bits, 4 núcleos</td><td>8 núcleos</td></tr>
-<tr><td>Placa de vídeo</td><td>Vídeo integrado do processador</td><td>GPU dedicada, para melhor desempenho</td></tr></table>
+<tr><td>Placa de vídeo</td><td>Vídeo integrado do processador</td><td>GPU dedicada com 8 GB de VRAM ou mais</td></tr></table>
 <p><b>Placas NVIDIA:</b> driver validado, testado e aprovado em testes de bancada em máquina real. O assistente "Configurar IA" instala e mostra como desfazer, se precisar.</p>
 </section>
 <section id="perguntas">
