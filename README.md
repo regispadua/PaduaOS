@@ -8,7 +8,7 @@
 
 ### Analise imagem e voz no seu próprio computador.
 
-Linux livre e gratuito, em português, com visão computacional, IA local e modelos de apoio à LGPD. Inclui ferramentas de cibersegurança. Versão BETA para laboratório e avaliação.
+O PaduaOS é um Linux gratuito com visão computacional, IA local e modelos de apoio à LGPD. Inclui ferramentas de cibersegurança. Versão BETA para laboratório e avaliação.
 
 Vem na ISO: Ollama, detecção com YOLO e ferramentas de segurança. Com internet, você adiciona os modelos de conversa, o Open WebUI e o OpenBot.
 
@@ -21,7 +21,7 @@ Vem na ISO: Ollama, detecção com YOLO e ferramentas de segurança. Com interne
 
 <a href="#-baixe-e-teste"><img alt="Baixar o PaduaOS" src="https://img.shields.io/badge/%E2%AC%87%20BAIXAR%20O%20PADUAOS-00b4d8?style=for-the-badge"></a>
 
-<a href="#-veja-em-ação">Vídeos</a> · <a href="#-conheça-o-sistema">Telas</a> · <a href="#-o-que-vem-dentro">O que vem dentro</a> · <a href="#-requisitos">Requisitos</a>
+<a href="#-veja-em-ação">Vídeos</a> · <a href="#-conheça-o-sistema">Telas</a> · <a href="#-kit-lgpd-incluído">LGPD</a> · <a href="#-o-que-vem-dentro">O que vem dentro</a> · <a href="#-requisitos">Requisitos</a> · <a href="#-fale-comigo">Contato</a>
 
 <br>
 
@@ -35,12 +35,11 @@ Vem na ISO: Ollama, detecção com YOLO e ferramentas de segurança. Com interne
 
 ## ✨ Um pendrive. Um laboratório completo.
 
-O PaduaOS é uma **distribuição Linux** em português que reúne inteligência artificial local, visão computacional e cibersegurança.<br>
 **Ligue pelo pendrive, experimente sem instalar** e, se gostar, instale em poucos cliques.
 
 | 🧠<br>IA na sua máquina | 👁️<br>Visão computacional | 🛡️<br>Cibersegurança | ⚖️<br>Privacidade e LGPD |
 |:---:|:---:|:---:|:---:|
-| Modelos de linguagem rodando<br>no seu computador,<br>sem mensalidade | YOLO para detectar<br>pessoas e veículos<br>em vídeo | Nmap, Metasploit,<br>Wireshark e muito mais<br>para o seu laboratório | Desfoque de vídeo<br>e modelos<br>de base legal |
+| Modelos de linguagem rodando<br>no seu computador,<br>sem mensalidade | YOLO para detectar<br>pessoas e veículos<br>em vídeo | Nmap, Metasploit,<br>Wireshark e muito mais<br>para o seu laboratório | Desfoque de pessoas<br>em vídeo e modelos<br>de base legal |
 
 </div>
 
@@ -77,29 +76,74 @@ Cena: <a href="https://commons.wikimedia.org/wiki/File:DiagonalCrosswalkYongeDun
 
 ## 🖥️ Conheça o sistema
 
-### Identidade própria, do primeiro segundo
+Identidade própria, do primeiro segundo ao uso diário.
 
-| Menu de inicialização | Tela de abertura |
+|  |  |
 |:---:|:---:|
-| <img src="assets/telas/menu-de-boot.jpg" width="420" alt="Menu de inicialização"> | <img src="assets/telas/inicializacao.jpg" width="420" alt="Tela de abertura"> |
+| <img src="assets/telas/area-de-trabalho.jpg" width="420" alt="Área de trabalho"><br><sub>Área de trabalho</sub> | <img src="assets/telas/menu-de-boot.jpg" width="420" alt="Menu de inicialização"><br><sub>Menu de inicialização</sub> |
+| <img src="assets/telas/instalador.jpg" width="420" alt="Instalador em português"><br><sub>Instalador em português</sub> | <img src="assets/telas/tela-de-login.jpg" width="420" alt="Tela de entrada"><br><sub>Tela de entrada</sub> |
+| <img src="assets/telas/menu-de-aplicativos.jpg" width="420" alt="Menu de aplicativos"><br><sub>Menu de aplicativos</sub> | <img src="assets/telas/metasploit.jpg" width="420" alt="Metasploit"><br><sub>Metasploit</sub> |
+| <img src="assets/telas/nmap.jpg" width="420" alt="Nmap"><br><sub>Nmap</sub> | <img src="assets/telas/wireshark.jpg" width="420" alt="Wireshark"><br><sub>Wireshark</sub> |
+| <img src="assets/telas/sqlmap.jpg" width="420" alt="sqlmap"><br><sub>sqlmap</sub> | <img src="assets/telas/hydra.jpg" width="420" alt="Hydra"><br><sub>Hydra</sub> |
+| <img src="assets/telas/hashcat.jpg" width="420" alt="Hashcat"><br><sub>Hashcat</sub> | <img src="assets/telas/autopsy.jpg" width="420" alt="Autopsy: análise forense"><br><sub>Autopsy: análise forense</sub> |
+| <img src="assets/telas/ollama.jpg" width="420" alt="Ollama: IA no próprio computador"><br><sub>Ollama: IA no próprio computador</sub> | <img src="assets/telas/monitor-btop.jpg" width="420" alt="Monitor do sistema"><br><sub>Monitor do sistema</sub> |
+| <img src="assets/telas/kit-lgpd.jpg" width="420" alt="Kit LGPD: modelos para validar com o seu jurídico"><br><sub>Kit LGPD: modelos para validar com o seu jurídico</sub> |   |
 
-### Instale com um assistente em português
-
-<img src="assets/telas/instalador.jpg" width="800" alt="Instalador gráfico">
-
-### Tudo organizado e à mão
-
-| Menu de aplicativos | Monitor do sistema |
-|:---:|:---:|
-| <img src="assets/telas/menu-de-aplicativos.jpg" width="420" alt="Menu de aplicativos"> | <img src="assets/telas/monitor-btop.jpg" width="420" alt="Monitor btop"> |
-
-### Kit LGPD incluído
-
-<img src="assets/telas/kit-lgpd.jpg" width="800" alt="Kit LGPD">
-
-<sub>Aviso de privacidade, termo de consentimento e registro de tratamento. São modelos: valide com o seu jurídico.</sub>
 
 </div>
+
+<br>
+
+<div align="center">
+
+## ⚖️ Kit LGPD incluído
+
+Modelos de apoio para quem trata imagem e voz. Veja um trecho de cada documento que acompanha o sistema.
+
+</div>
+
+**Guia: leia primeiro**
+
+> **Antes de gravar**
+> 1. Defina a finalidade e a base legal.
+> 2. Avise as pessoas (aviso de privacidade).
+> 3. Colete apenas o necessário e defina o prazo de descarte.
+> 4. Anonimize e restrinja o acesso.
+> 5. Avalie a necessidade de relatório de impacto (RIPD).
+>
+> Atenção: biometria é dado sensível. Vale o art. 11, que não admite legítimo interesse.
+
+[Ver documento completo](build/kali-overlay/includes.chroot/usr/share/paduaos/lgpd/1-leia-primeiro.md)
+
+**Aviso de gravação**
+
+> Este local/projeto **capta imagem e voz**.  
+> Responsável (controlador): [nome]  
+> Finalidade: [descrever]  
+> Base legal: [artigo da LGPD]  
+> Prazo de guarda: [prazo]
+
+[Ver documento completo](build/kali-overlay/includes.chroot/usr/share/paduaos/lgpd/2-aviso-de-privacidade.md)
+
+**Termo de consentimento**
+
+> Eu, [nome], autorizo [controlador] a captar e tratar minha imagem e voz para [finalidade específica], por [prazo].
+>
+> Posso revogar este consentimento a qualquer momento pelo contato [canal], sem prejuízo ao tratamento já realizado.
+
+[Ver documento completo](build/kali-overlay/includes.chroot/usr/share/paduaos/lgpd/3-termo-de-consentimento.md)
+
+**Registro de tratamento**
+
+> Planilha (CSV) com as colunas:
+> - Projeto, finalidade, dados e titulares
+> - Base legal, armazenamento e acesso
+> - Prazo e compartilhamento
+> - Medidas de segurança
+
+[Ver documento completo](build/kali-overlay/includes.chroot/usr/share/paduaos/lgpd/4-registro-de-tratamento.csv)
+
+<sub>Valide os modelos com o jurídico ou o encarregado (DPO) antes do uso.</sub>
 
 <br>
 
@@ -109,26 +153,17 @@ Cena: <a href="https://commons.wikimedia.org/wiki/File:DiagonalCrosswalkYongeDun
 
 ### 🧠 Inteligência artificial
 
-| Programa | Para que serve |
-|:---:|:---:|
-| [Ollama](https://ollama.com) | Executa modelos de linguagem no seu computador |
-| [Open WebUI](https://openwebui.com) | Chat no navegador, instalado por atalho |
-| [OpenBot](https://openbot.run) | Assistente e agentes, instalado por atalho |
-| Configurar IA da PaduaOS | Primeiros passos em um clique |
-
-<sub>Os modelos e os instaladores por atalho usam a internet.</sub>
+[Ollama](https://ollama.com) incluído. [Open WebUI](https://openwebui.com) e [OpenBot](https://openbot.run) instalados por atalho, com internet.
 
 ### 👁️ Visão, vídeo e áudio
 
-| Programa | Para que serve |
-|:---:|:---:|
-| Ultralytics YOLO e PyTorch | Treinar e testar detecção de objetos |
-| OpenCV e Supervision | Processar imagem e vídeo |
-| faster-whisper, librosa | Transcrever e analisar áudio |
-| JupyterLab e ONNX Runtime | Experimentar e exportar modelos |
-| VLC, Audacity, FFmpeg | Reproduzir e editar |
+Ultralytics YOLO, PyTorch, OpenCV, Supervision, faster-whisper, JupyterLab, VLC, Audacity, FFmpeg.
 
-### 🛡️ Cibersegurança
+### ⚙️ Base do sistema
+
+Linux 7.3, KDE Plasma 6.7, Firefox ESR, instalador Calamares. Base Kali Rolling / Debian.
+
+### 🛡️ Ferramentas de segurança
 
 | Área | Ferramentas |
 |:---:|:---:|
@@ -140,9 +175,7 @@ Cena: <a href="https://commons.wikimedia.org/wiki/File:DiagonalCrosswalkYongeDun
 | Redes e Wi-Fi | Wireshark, Aircrack-ng, Kismet, Ettercap, Responder |
 | Forense | Autopsy, Sleuth Kit, Binwalk, Radare2 |
 
-### ⚙️ Base do sistema
-
-Linux 7.3 · KDE Plasma 6.7 · Firefox ESR · Instalador Calamares · Base Kali Rolling / Debian
+**[Ver todos os programas e sites oficiais](https://regispadua.github.io/PaduaOS/programas.html)**
 
 </div>
 
@@ -161,6 +194,22 @@ Linux 7.3 · KDE Plasma 6.7 · Firefox ESR · Instalador Calamares · Base Kali 
 | Placa de vídeo | Vídeo integrado do processador | GPU dedicada, para melhor desempenho |
 
 > **Placas NVIDIA na 2.3.1 BETA:** instalar o driver proprietário da NVIDIA pelo assistente de IA é um recurso novo desta versão e pode impedir a abertura da área gráfica. O driver livre que já vem no sistema é o recomendado; se instalar o proprietário, o assistente mostra como desfazer.
+
+<br>
+
+## ❓ Perguntas frequentes
+
+**O que é o PaduaOS?**<br>
+Uma distribuição Linux livre, em português, baseada em Debian e Kali, que reúne ferramentas de inteligência artificial, visão computacional e cibersegurança.
+
+**O PaduaOS é gratuito?**<br>
+Sim. O download e o uso são gratuitos. Cada programa mantém a sua própria licença.
+
+**Posso testar sem instalar?**<br>
+Sim. Grave a ISO em um pendrive, inicie o computador por ele e escolha experimentar.
+
+**A inteligência artificial roda no próprio computador?**<br>
+Sim. O Ollama vem na ISO e executa os modelos na sua máquina. Os modelos de conversa são baixados pela internet.
 
 <br>
 
@@ -188,7 +237,7 @@ A senha para testar pelo pendrive é conhecida por todos: não guarde nada impor
 
 **Instalou no computador? Mantenha atualizado**
 
-Pelo menos uma vez por semana, atualize o sistema:<br>
+Pelo menos uma vez por semana, abra o terminal, cole o comando abaixo e digite a sua senha:<br>
 `sudo apt update && sudo apt full-upgrade`<br>
 A base é o Kali Rolling, que muda com frequência: leia a lista antes de confirmar e cancele se ela for remover programas que você usa. Esse comando atualiza o que foi instalado pelo apt. Ollama, Open WebUI, OpenBot e uv não são atualizados por ele.
 
@@ -201,19 +250,18 @@ Versão BETA: valide antes de usar em produção.</sub>
 
 <div align="center">
 
-## 🤝 Software livre
+## ✉️ Fale comigo
 
-Os scripts, as configurações e os textos do projeto são publicados sob a licença **[GPL-3.0](LICENSE)**: use, estude, modifique e compartilhe.<br>
-Veja como a ISO é construída na pasta **[build](build)**.
+Testou e não concordou com alguma coisa? Pode falar, eu aguento.
 
-Encontrou uma falha de segurança? Veja como relatar em **[SECURITY.md](SECURITY.md)**.
-
-**Gostou? Deixe uma ⭐ e compartilhe.**
+**[Abrir o formulário de contato](https://regispadua.github.io/PaduaOS/contato.html)**
 
 </div>
 
 ---
 
 <sub><b>Uso responsável:</b> utilize as ferramentas de segurança somente em sistemas próprios ou com autorização formal por escrito.</sub>
+
+<sub>Encontrou uma falha de segurança? <a href="SECURITY.md">Veja como relatar</a>.</sub>
 
 <sub><b>Licenças:</b> cada programa mantém sua própria licença e marca. A ISO é composta majoritariamente por software livre e inclui firmware proprietário redistribuível, para o funcionamento do hardware; Open WebUI e OpenBot são opcionais e têm licenças próprias (OpenBot: uso não comercial). A detecção usa o Ultralytics YOLO, sob licença AGPL-3.0. Veja <a href="THIRD-PARTY-NOTICES.md">licenças e código-fonte</a>. PaduaOS é um projeto independente, sem vínculo com OffSec, Kali Linux, Debian, Ollama, Open WebUI ou OpenBot.</sub>
