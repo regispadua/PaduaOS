@@ -49,6 +49,14 @@ Vem na ISO: Ollama, detecção com YOLO e ferramentas de segurança. Com interne
 
 ## 🎬 Veja em ação
 
+### Conheça o PaduaOS
+
+<a href="assets/videos/apresentacao.mp4"><img src="assets/videos/apresentacao.jpg" width="420" alt="Apresentação do PaduaOS IA &amp; Security 2.3.1 BETA"></a>
+
+**[▶ Assistir à apresentação](assets/videos/apresentacao.mp4)**
+
+<br>
+
 ### Detecção de pessoas e veículos
 
 <a href="assets/videos/yolo-deteccao.mp4"><img src="assets/videos/yolo.gif" width="800" alt="Detecção de pessoas e veículos com YOLO"></a>
