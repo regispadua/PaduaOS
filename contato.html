@@ -45,7 +45,7 @@ footer{border-top:1px solid var(--line);padding:36px 20px}
 .four{grid-template-columns:repeat(4,1fr);gap:14px}.four .card{display:flex;flex-direction:column;padding:18px;font-size:15px}.four .card a{margin-top:auto}
 @media(max-width:900px){.four{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.four{grid-template-columns:1fr}}
 nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
-.contato{max-width:620px;margin:24px auto 0;text-align:left}.contato label{display:block;margin-bottom:14px}.contato input,.contato textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font:inherit}.contato .btn{border:0;cursor:pointer;font:700 17px "Segoe UI",system-ui,sans-serif;display:block;margin:6px auto}.contato output{display:block;text-align:center}.contato .dica{display:block;color:#ffb4b4}.contato .h-captcha{display:flex;justify-content:center;min-height:78px;margin:6px 0}
+.contato{max-width:620px;margin:24px auto 0;text-align:left}.contato label{display:block;margin-bottom:14px}.contato [hidden]{display:none!important}.contato input,.contato textarea,.contato select{display:block;width:100%;margin-top:4px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font:inherit}.contato .btn{border:0;cursor:pointer;font:700 17px "Segoe UI",system-ui,sans-serif;display:block;margin:6px auto}.contato output{display:block;text-align:center}.contato .dica{display:block;color:#ffb4b4}.contato .h-captcha{display:flex;justify-content:center;min-height:78px;margin:6px 0}
 </style>
 </head>
 <body>
@@ -61,11 +61,29 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
 <label>Nome<input name="name" required maxlength="80" autocomplete="name"></label>
 <label>Seu e-mail<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+<label>Tipo de contato<select name="Tipo" required>
+<option value="">Selecione...</option>
+<option data-tag="BUG">Bug / erro</option>
+<option data-tag="SEGURANÇA">Falha de segurança</option>
+<option data-tag="SUPORTE">Dúvida / suporte</option>
+<option data-tag="SOLICITAÇÃO">Sugestão / solicitação</option>
+<option data-tag="ELOGIO">Elogio</option>
+<option data-tag="PRIVACIDADE">Privacidade (LGPD)</option>
+<option data-tag="PARCERIA">Parceria / imprensa</option>
+<option data-tag="OUTROS">Outros</option>
+</select></label>
+<small class="dica" id="aviso-seg" hidden>Para detalhes sensíveis de uma falha, use o <a href="https://github.com/regispadua/PaduaOS/security/advisories/new">relato privado no GitHub</a>.</small>
+<div id="campos-bug" hidden><label>Versão do PaduaOS<input name="Versão" maxlength="40" placeholder="Ex.: 2.3.1 BETA" disabled></label>
+<label>Equipamento<input name="Equipamento" maxlength="200" placeholder="Processador, memória, placa de vídeo" disabled></label></div>
 <label>Mensagem<textarea name="message" rows="5" required maxlength="2000"></textarea></label>
+<div id="campos-evid" hidden><label>Logs ou mensagem de erro (opcional)<textarea name="Logs" rows="5" maxlength="4000" disabled></textarea></label>
+<label>Link para evidências: prints ou vídeo (opcional)<input type="url" name="Evidências" maxlength="500" placeholder="https://" disabled></label>
+<small class="dica">Antes de enviar, apague senhas, chaves, endereços IP e dados pessoais dos logs e prints.</small></div>
+<p id="aviso-issue" hidden>Quer anexar arquivos? Abra uma <a href="https://github.com/regispadua/PaduaOS/issues/new">issue no GitHub</a>. O conteúdo é público.</p>
 <div class="h-captcha" data-captcha="true"></div>
 <button class="btn" type="submit">Enviar</button>
 <output aria-live="polite"></output>
-<small><b>Privacidade.</b> Responsável pelos dados: o mantenedor do projeto PaduaOS (github.com/regispadua). Nome, e-mail e mensagem são usados somente para responder o seu contato e são guardados por até 6 meses após a resposta. O envio é feito pelo serviço <a href="https://web3forms.com/privacy">Web3Forms</a>, que também registra o endereço IP; o domínio do e-mail é consultado no DNS público do Google, e a verificação anti-robô é do <a href="https://www.hcaptcha.com/privacy">hCaptcha</a>. Esses serviços podem tratar os dados fora do Brasil. Você pode pedir acesso, correção ou exclusão dos seus dados por este mesmo formulário (LGPD, art. 18). Não informe senhas nem dados sensíveis.</small>
+<small><b>Privacidade.</b> Responsável pelos dados: o mantenedor do projeto PaduaOS (github.com/regispadua). Nome, e-mail, tipo de contato, mensagem e, se informados, versão, equipamento, logs e link de evidências são usados somente para analisar e responder o seu contato e são guardados por até 6 meses após a resposta. O envio é feito pelo serviço <a href="https://web3forms.com/privacy">Web3Forms</a>, que também registra o endereço IP; o domínio do e-mail é consultado no DNS público do Google, e a verificação anti-robô é do <a href="https://www.hcaptcha.com/privacy">hCaptcha</a>. Esses serviços podem tratar os dados fora do Brasil. Você pode pedir acesso, correção ou exclusão dos seus dados por este mesmo formulário (LGPD, art. 18). Não informe senhas nem dados sensíveis.</small>
 </form>
 </section>
 </main>
@@ -85,6 +103,11 @@ if(m.Status===3)return 'O domínio do e-mail não existe.';
 if(m.Status===0){const mx=(m.Answer||[]).filter(r=>r.type===15);
 if(!mx.length||mx.every(r=>/ (\.|localhost\.)$/.test(r.data)))return 'Esse domínio não recebe e-mails.'}}catch{}
 return ''};
+const tipo=f.elements.Tipo,tag=()=>tipo.selectedOptions[0].dataset.tag||'';
+const ajustar=()=>{const t=tag(),bug=t==='BUG',evid=bug||t==='SEGURANÇA'||t==='SUPORTE';
+for(const [id,on] of [['campos-bug',bug||t==='SEGURANÇA'],['campos-evid',evid],['aviso-issue',bug],['aviso-seg',t==='SEGURANÇA']]){const el=f.querySelector('#'+id);el.hidden=!on;el.querySelectorAll('input,textarea').forEach(i=>i.disabled=!on)}
+f.elements.subject.value='[PaduaOS]'+(t?'['+t+']':'')+' Contato pelo site'};
+tipo.addEventListener('change',ajustar);f.addEventListener('reset',()=>setTimeout(ajustar));ajustar();
 const em=f.elements.email,dica=document.createElement('small');dica.className='dica';dica.setAttribute('aria-live','polite');em.after(dica);
 em.addEventListener('input',()=>dica.textContent='');
 em.addEventListener('change',async()=>{const v=em.value,p=v?await problem(v):'';if(em.value===v)dica.textContent=p});
