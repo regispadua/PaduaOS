@@ -330,6 +330,8 @@ Sim. O Ollama vem na ISO e executa os modelos na sua máquina. Os modelos de con
 
 <a href="https://drive.google.com/file/d/1pi-LilLSdIOaEBBEVDqqNizTlBCMxpyr/view?usp=sharing"><img alt="Baixar PaduaOS 2.3.1 BETA" src="https://img.shields.io/badge/%E2%AC%87%20Baixar%20PaduaOS%202.3.1%20BETA-cerca%20de%209%2C4%20GB-00b4d8?style=for-the-badge"></a>
 
+<a href="https://archive.org/download/paduaos-ia-security-2.3.1-beta/paduaos-ia-security-v2.3.1-beta-amd64.iso">Link alternativo para download (Internet Archive)</a>
+
 **Código de conferência (SHA256)**
 
 `1dda1556065f88f2d85ad5801649fa607cedf33a489a29b97c9ce2c56289d7ec`
