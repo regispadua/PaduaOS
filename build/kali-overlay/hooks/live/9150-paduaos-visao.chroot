@@ -60,38 +60,61 @@ X
 
 cat > /usr/local/bin/paduaos-anonimizar <<'X'
 #!/opt/paduaos-visao/cpu/bin/python
-# Desfoca pessoas detectadas em um video e gera copia sem audio
+# Cobre com tarja as pessoas detectadas em um video e gera copia sem audio
 import os, subprocess, sys
 import cv2
 from ultralytics import YOLO
 
+MARGEM = 0.15   # folga em volta de cada deteccao
+MANTER = 15     # quadros em que a tarja continua se a deteccao falhar
+
 def aviso(msg, tipo="--msgbox"):
     subprocess.run(["kdialog", tipo, msg])
 
-src = sys.argv[1] if len(sys.argv) > 1 else subprocess.run(
-    ["kdialog", "--getopenfilename", os.path.expanduser("~")], capture_output=True, text=True).stdout.strip()
-if not src:
-    sys.exit(0)
-dst = os.path.splitext(src)[0] + "-anonimizado.mp4"
-if os.path.exists(dst):
-    aviso(f"Ja existe: {dst}", "--error"); sys.exit(1)
-cap = cv2.VideoCapture(src)
-size = (int(cap.get(3)), int(cap.get(4)))
-out = cv2.VideoWriter(dst, cv2.VideoWriter_fourcc(*"mp4v"), cap.get(5) or 30, size)
-model, n = YOLO("/opt/paduaos-visao/modelos/yolo11n.pt"), 0
-while True:
-    ok, frame = cap.read()
-    if not ok:
-        break
-    for x1, y1, x2, y2 in model(frame, classes=[0], conf=0.15, imgsz=1280, verbose=False)[0].boxes.xyxy.int().tolist():
-        roi = frame[y1:y2, x1:x2]
-        if roi.size:
-            frame[y1:y2, x1:x2] = cv2.GaussianBlur(roi, (0, 0), 25)
-    out.write(frame); n += 1
-out.release(); cap.release()
-if not n:
-    os.remove(dst); aviso("Nao foi possivel ler o video.", "--error"); sys.exit(1)
-aviso(f"Copia gerada: {dst}\n\nRevise o video antes de compartilhar: a deteccao pode falhar.")
+def main():
+    src = sys.argv[1] if len(sys.argv) > 1 else subprocess.run(
+        ["kdialog", "--getopenfilename", os.path.expanduser("~")], capture_output=True, text=True).stdout.strip()
+    if not src:
+        return 0
+    base = os.path.splitext(src)[0]
+    dst, tmp = base + "-desfocado.mp4", base + "-desfocado.parcial.mp4"
+    if os.path.exists(dst):
+        aviso(f"Ja existe: {dst}", "--error"); return 1
+    cap = cv2.VideoCapture(src)
+    w, h = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    out = cv2.VideoWriter(tmp, cv2.VideoWriter_fourcc(*"mp4v"), cap.get(cv2.CAP_PROP_FPS) or 30, (w, h))
+    if not out.isOpened():
+        cap.release(); aviso("Nao foi possivel criar o video.", "--error"); return 1
+    model, recentes, n, ok_fim = YOLO("/opt/paduaos-visao/modelos/yolo11n.pt"), [], 0, False
+    try:
+        while True:
+            ok, frame = cap.read()
+            if not ok:
+                break
+            caixas = []
+            for x1, y1, x2, y2 in model(frame, classes=[0], conf=0.15, imgsz=1280, verbose=False)[0].boxes.xyxy.int().tolist():
+                mx, my = int((x2 - x1) * MARGEM), int((y2 - y1) * MARGEM)
+                caixas.append((max(x1 - mx, 0), max(y1 - my, 0), min(x2 + mx, w), min(y2 + my, h)))
+            recentes = (recentes + [caixas])[-MANTER:]
+            for grupo in recentes:
+                for x1, y1, x2, y2 in grupo:
+                    frame[y1:y2, x1:x2] = 0
+            out.write(frame); n += 1
+        # tolera pequena imprecisao na contagem informada pelo arquivo
+        ok_fim = total > 0 and n >= total * 0.98
+    finally:
+        out.release(); cap.release()
+        if ok_fim:
+            os.replace(tmp, dst)
+        elif os.path.exists(tmp):
+            os.remove(tmp)
+    if not ok_fim:
+        aviso(f"Falha: processados {n} de {total} quadros. Nenhuma copia foi gerada.", "--error"); return 1
+    aviso(f"Copia gerada: {dst}\n\nRevise o video antes de compartilhar: a deteccao pode falhar.")
+    return 0
+
+sys.exit(main())
 X
 chmod 0755 /usr/local/bin/paduaos-yolo-instalar-gpu /usr/local/bin/paduaos-yolo /usr/local/bin/paduaos-anonimizar
 
@@ -101,5 +124,5 @@ atalho() { # arquivo nome comando
 }
 atalho paduaos-yolo-cpu "YOLO (CPU)" "konsole -e /usr/local/bin/paduaos-yolo cpu"
 atalho paduaos-yolo-gpu "YOLO (NVIDIA)" "konsole -e /usr/local/bin/paduaos-yolo gpu"
-atalho paduaos-anonimizar "Anonimizar video" "/usr/local/bin/paduaos-anonimizar"
+atalho paduaos-anonimizar "Desfocar pessoas em video" "/usr/local/bin/paduaos-anonimizar"
 atalho paduaos-lgpd "LGPD - Base legal" "xdg-open /usr/share/paduaos/lgpd"

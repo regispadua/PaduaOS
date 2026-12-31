@@ -14,7 +14,7 @@ Vem na ISO: Ollama, detecção com YOLO e ferramentas de segurança. Com interne
 
 <a href="LICENSE"><img alt="Licença GPL-3.0" src="https://img.shields.io/badge/projeto%20livre-GPL--3.0-2563eb?style=for-the-badge"></a>
 <img alt="Gratuito" src="https://img.shields.io/badge/uso-gratuito-16a34a?style=for-the-badge">
-<img alt="Versão 2.3 BETA" src="https://img.shields.io/badge/vers%C3%A3o-2.3%20BETA-f97316?style=for-the-badge">
+<img alt="Versão 2.3.1 BETA" src="https://img.shields.io/badge/vers%C3%A3o-2.3.1%20BETA-f97316?style=for-the-badge">
 <img alt="64 bits" src="https://img.shields.io/badge/pc-64%20bits-475569?style=for-the-badge">
 
 <br><br>
@@ -160,19 +160,19 @@ Linux 7.3 · KDE Plasma 6.7 · Firefox ESR · Instalador Calamares · Base Kali 
 | Processador | 64 bits, 4 núcleos | 8 núcleos |
 | Placa de vídeo | Vídeo integrado do processador | GPU dedicada, para melhor desempenho |
 
-> **Placas NVIDIA na 2.3 BETA:** instalar o driver proprietário da NVIDIA, sem ajustes manuais, pode impedir a abertura da área gráfica. Use o driver livre que já vem no sistema e responda "não" quando o assistente de IA oferecer a instalação.
+> **Placas NVIDIA na 2.3.1 BETA:** instalar o driver proprietário da NVIDIA pelo assistente de IA é um recurso novo desta versão e pode impedir a abertura da área gráfica. O driver livre que já vem no sistema é o recomendado; se instalar o proprietário, o assistente mostra como desfazer.
 
 <br>
 
 ## 🚀 Baixe e teste
 
-<a href="https://drive.google.com/file/d/1bal8dk0KvT3Js3YmGHWAjDYZt1CvB5zI/view?usp=sharing"><img alt="Baixar PaduaOS 2.3 BETA" src="https://img.shields.io/badge/%E2%AC%87%20Baixar%20PaduaOS%202.3%20BETA-cerca%20de%209%2C4%20GB-00b4d8?style=for-the-badge"></a>
+<a href="https://drive.google.com/file/d/1pi-LilLSdIOaEBBEVDqqNizTlBCMxpyr/view?usp=sharing"><img alt="Baixar PaduaOS 2.3.1 BETA" src="https://img.shields.io/badge/%E2%AC%87%20Baixar%20PaduaOS%202.3.1%20BETA-cerca%20de%209%2C4%20GB-00b4d8?style=for-the-badge"></a>
 
 **Código de conferência (SHA256)**
 
-`34f4497798cd36ef79f0365b053a1ee608b4234ea58d95a1dac05db06e99e81f`
+`1dda1556065f88f2d85ad5801649fa607cedf33a489a29b97c9ce2c56289d7ec`
 
-<sub>Assinatura do código: <a href="assets/assinatura/paduaos-ia-security-v2.3-beta-amd64.iso.sha256">arquivo SHA256</a>, <a href="assets/assinatura/paduaos-ia-security-v2.3-beta-amd64.iso.sha256.asc">assinatura</a> e <a href="assets/assinatura/paduaos-chave-publica.asc">chave pública</a>.<br>Impressão digital da chave: 63CD 9305 067C 8E26 DE4A  FCF0 C2D9 44FB A555 0077</sub>
+<sub>Assinatura do código: <a href="assets/assinatura/paduaos-ia-security-v2.3.1-beta-amd64.iso.sha256">arquivo SHA256</a>, <a href="assets/assinatura/paduaos-ia-security-v2.3.1-beta-amd64.iso.sha256.asc">assinatura</a> e <a href="assets/assinatura/paduaos-chave-publica.asc">chave pública</a>.<br>Impressão digital da chave: 63CD 9305 067C 8E26 DE4A  FCF0 C2D9 44FB A555 0077</sub>
 
 | 1️⃣<br>Baixe | 2️⃣<br>Grave | 3️⃣<br>Ligue |
 |:---:|:---:|:---:|

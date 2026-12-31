@@ -1,8 +1,8 @@
 #!/bin/bash
 # Instala as camadas de IA e identidade visual dentro da variante paduaos do projeto Kali.
 set -euo pipefail
-SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-V="${PADUAOS_DIR:-$HOME/paduaos-kali-build}"/kali-config/variant-paduaos
+SRC=/mnt/c/Users/regis/OpenBot/Agents/agent-cf08a680-931f-4d38-9100-e075b8cecf09/paduaos-build
+V=/home/regispadua/paduaos-kali-build/kali-config/variant-paduaos
 G="$SRC/brand/generated"
 
 mkdir -p "$V"

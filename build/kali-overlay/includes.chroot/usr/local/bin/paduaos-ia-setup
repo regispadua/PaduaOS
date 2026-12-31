@@ -3,7 +3,7 @@
 # Baixa os modelos do Ollama na primeira execucao e, opcionalmente, instala o driver NVIDIA.
 set -u
 
-VER="2.3 Beta"
+VER="2.3.1 Beta"
 PROFILE=""
 AUTO=0
 SKIP_MODELS=0
@@ -32,7 +32,9 @@ EOF
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    -p|--profile) PROFILE="${2:-}"; shift 2 ;;
+    -p|--profile)
+      [ $# -ge 2 ] || { err "--profile exige um valor: leve, equilibrado ou completo"; exit 2; }
+      PROFILE="$2"; shift 2 ;;
     -y|--auto) AUTO=1; shift ;;
     --skip-models) SKIP_MODELS=1; shift ;;
     --skip-driver) SKIP_DRIVER=1; shift ;;
@@ -53,8 +55,8 @@ mem_mb() {
 
 suggest_profile() {
   local m; m=$(mem_mb)
-  if [ "$m" -lt 7500 ]; then echo leve
-  elif [ "$m" -lt 23000 ]; then echo equilibrado
+  if [ "$m" -lt 12000 ]; then echo leve
+  elif [ "$m" -lt 28000 ]; then echo equilibrado
   else echo completo
   fi
 }
@@ -87,6 +89,14 @@ if command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi >/dev/null 2>&1; then
   printf 'GPU NVIDIA ativa: %s\n' "$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1)"
 fi
 
+# Modo pendrive (Live): o sistema fica na memoria e se perde ao reiniciar
+LIVE=0
+if grep -qw 'boot=live' /proc/cmdline 2>/dev/null; then
+  LIVE=1
+  SKIP_DRIVER=1
+  warn "Modo pendrive: o driver NVIDIA nao sera oferecido e somente o perfil leve e indicado."
+fi
+
 # ---------------------------------------------------------------------------
 # 1. Servicos
 # ---------------------------------------------------------------------------
@@ -113,28 +123,48 @@ if ! wait_ollama; then
   if [ -d /run/systemd/system ]; then "${SUDO[@]}" systemctl restart ollama.service || true; fi
   if ! wait_ollama; then
     err "O servico Ollama nao respondeu. Verifique com: systemctl status ollama"
+    [ "$SKIP_MODELS" -eq 1 ] || exit 1
   fi
 fi
 
 # ---------------------------------------------------------------------------
 # 2. Driver NVIDIA (opcional, apenas se houver GPU NVIDIA sem driver ativo)
 # ---------------------------------------------------------------------------
+install_nvidia() {
+  local list=/etc/apt/sources.list.d/paduaos-nvidia.list
+  echo "deb http://http.kali.org/kali kali-rolling contrib non-free non-free-firmware" \
+    | "${SUDO[@]}" tee "$list" >/dev/null || return 1
+  "${SUDO[@]}" apt-get update || return 1
+  if ! apt-cache policy nvidia-driver | grep -Eq '(Candidate|Candidato): [0-9]'; then
+    err "O pacote nvidia-driver nao esta disponivel no repositorio."; return 1
+  fi
+  # A opcao precisa existir antes do initramfs; sem modeset=1 o login entra em loop
+  echo "options nvidia-drm modeset=1 fbdev=0" \
+    | "${SUDO[@]}" tee /etc/modprobe.d/paduaos-nvidia-drm.conf >/dev/null || return 1
+  "${SUDO[@]}" apt-get install -y linux-headers-amd64 nvidia-driver firmware-misc-nonfree || return 1
+  "${SUDO[@]}" update-initramfs -u
+}
+
 if [ "$SKIP_DRIVER" -eq 0 ] && [ -d /run/systemd/system ]; then
   if command -v lspci >/dev/null 2>&1 && lspci 2>/dev/null | grep -qi 'nvidia' \
      && ! (command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi >/dev/null 2>&1); then
     if [ "$AUTO" -eq 1 ] || [ ! -t 0 ]; then
-      printf 'GPU NVIDIA sem driver ativo. Use "sudo apt-get install nvidia-driver" se quiser aceleracao por GPU.\n'
+      printf 'GPU NVIDIA sem driver ativo. Rode "paduaos-ia-setup" no terminal para instalar.\n'
     else
-      printf '\nGPU NVIDIA detectada sem driver proprietario ativo (software nao livre, fora da ISO).\n'
-      printf 'O Ollama funciona sem ela (em CPU), mas fica bem mais rapido com o driver.\n'
-      printf 'O driver pode ser instalado agora; e preciso reiniciar depois.\n'
-      read -r -p "Instalar o driver NVIDIA agora? [s/N] " ans
+      printf '\nGPU NVIDIA detectada sem driver proprietario.\n'
+      printf 'Para instalar, o repositorio "non-free" (software proprietario) sera ativado.\n'
+      printf 'Com Secure Boot ativado, o driver pode nao carregar.\n'
+      printf 'Se a tela grafica nao abrir, entre por Ctrl+Alt+F3 e rode:\n'
+      printf "  sudo apt-get purge 'nvidia-driver*' 'nvidia-kernel*' && sudo rm /etc/modprobe.d/paduaos-nvidia-drm.conf && sudo update-initramfs -u\n"
+      read -r -p "Ativar non-free e instalar o driver agora? [s/N] " ans
       case "${ans:-N}" in
         s|S|sim|SIM|y|Y)
           msg "Instalando driver NVIDIA (pode demorar e baixar bastante)..."
-          "${SUDO[@]}" apt-get update && "${SUDO[@]}" apt-get install -y nvidia-driver firmware-misc-nonfree \
-            || warn "A instalacao do driver falhou. O Ollama continua funcionando em CPU."
-          printf 'Se o driver foi instalado, reinicie o computador antes de usar a GPU.\n'
+          if install_nvidia; then
+            printf 'Driver instalado. Reinicie o computador antes de usar a GPU.\n'
+          else
+            warn "A instalacao do driver falhou. Verifique as mensagens acima antes de reiniciar."
+          fi
           ;;
         *) printf 'Ok, seguindo sem instalar o driver NVIDIA.\n' ;;
       esac
@@ -147,6 +177,7 @@ fi
 # ---------------------------------------------------------------------------
 if [ "$SKIP_MODELS" -eq 0 ]; then
   SUGGESTED="$(suggest_profile)"
+  [ "$LIVE" -eq 1 ] && SUGGESTED=leve
   if [ -z "$PROFILE" ]; then
     if [ "$AUTO" -eq 1 ] || [ ! -t 0 ]; then
       PROFILE="$SUGGESTED"
@@ -180,6 +211,14 @@ EOF
   avail_gb=$(( ${avail_kb:-0} / 1024 / 1024 ))
   printf '\nPerfil escolhido: %s\nModelos: %s\nEspaco livre em /: aproximadamente %s GiB\n' "$PROFILE" "$MODELS" "$avail_gb"
 
+  case "$PROFILE" in leve) need_gb=4 ;; equilibrado) need_gb=7 ;; *) need_gb=17 ;; esac
+  if [ "$LIVE" -eq 1 ] && [ "$PROFILE" != leve ]; then
+    err "No modo pendrive use o perfil leve. Instale o sistema para usar modelos maiores."; exit 1
+  fi
+  if [ "$avail_gb" -lt "$need_gb" ]; then
+    err "Espaco insuficiente: o perfil ${PROFILE} precisa de cerca de ${need_gb} GiB livres."; exit 1
+  fi
+
   if [ "$AUTO" -eq 0 ] && [ -t 0 ]; then
     read -r -p "Baixar os modelos agora? [S/n] " go
     case "${go:-S}" in n|N|nao|NAO) SKIP_MODELS=1 ;; esac
@@ -197,6 +236,7 @@ if [ "$SKIP_MODELS" -eq 0 ]; then
   done
   if [ -n "$FAILED" ]; then
     warn "Modelos com falha:${FAILED}. Verifique a internet e rode novamente: paduaos-ia-setup --profile ${PROFILE}"
+    exit 1
   else
     msg "Modelos do perfil ${PROFILE} prontos."
   fi

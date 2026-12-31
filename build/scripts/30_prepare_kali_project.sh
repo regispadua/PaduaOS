@@ -1,18 +1,14 @@
 #!/bin/bash
 set -euo pipefail
 SRC=/opt/kali-live
-DST="${PADUAOS_DIR:-$HOME/paduaos-kali-build}"
+DST=/home/regispadua/paduaos-kali-build
 if [ ! -d "$DST/.git" ]; then
-  if [ -e "$DST" ] && { [ ! -d "$DST" ] || [ -n "$(ls -A "$DST")" ]; }; then
-    echo "ERRO: $DST ja existe e nao e um projeto de build. Nada foi apagado." >&2
-    exit 1
-  fi
-  mkdir -p "$DST"
-  cp -a "$SRC/." "$DST/"
+  rm -rf "$DST"
+  cp -a "$SRC" "$DST"
 fi
 cd "$DST"
 # Host keyring + debian-cd symlink required by Kali auto/config
-install -D -m 0644 "${KALI_KEYRING:?informe o caminho do kali-archive-keyring.gpg}" /usr/share/keyrings/kali-archive-keyring.gpg
+install -D -m 0644 /opt/paduaos-probe/extract/usr/share/keyrings/kali-archive-keyring.gpg /usr/share/keyrings/kali-archive-keyring.gpg
 mkdir -p /usr/share/live/build/data/debian-cd
 # live-build segue um link absoluto do chroot: o host precisa do chaveiro Kali tambem como .pgp
 install -m 0644 /usr/share/keyrings/kali-archive-keyring.gpg /usr/share/keyrings/kali-archive-keyring.pgp
